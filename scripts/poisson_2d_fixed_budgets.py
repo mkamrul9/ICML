@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.linalg import cho_factor, cho_solve
 
 from poisson_2d import (
     coordinate, join_regions, local_system, make_sensors, pack_summary, pooled_fit,
@@ -56,12 +57,14 @@ def jacobi_eliminations(A, rhs, budgets):
     return checkpoints
 
 
-def local_experiments(system, lift, dtype, budgets):
+def local_experiments(system, lift, dtype, budgets, direct_spd=False):
     B = system.B @ lift
     C = lift.T @ system.C @ lift
     e = lift.T @ system.e
     rhs = np.column_stack((B, system.d))
-    candidates = {0: np.linalg.solve(system.A, rhs), **jacobi_eliminations(system.A, rhs, budgets)}
+    direct = (cho_solve(cho_factor(system.A, lower=True), rhs) if direct_spd
+              else np.linalg.solve(system.A, rhs))
+    candidates = {0: direct, **jacobi_eliminations(system.A, rhs, budgets)}
     return {
         step: (
             pack_summary(C - B.T @ eliminated[:, :-1], e - B.T @ eliminated[:, -1], dtype),
@@ -86,7 +89,7 @@ def evaluate_case(case, source_modes, low_counts, budgets):
     yield from evaluate_policies(case, problem, policies, budgets)
 
 
-def evaluate_policies(case, problem, policies, budgets):
+def evaluate_policies(case, problem, policies, budgets, direct_spd=False):
     """Compare supplied fixed interface bases on an identical prepared inverse problem."""
     grid, truth = problem.grid, problem.truth
     q = grid.ny - 1
@@ -98,7 +101,7 @@ def evaluate_policies(case, problem, policies, budgets):
                    for region, site in zip(regions, sensors, strict=True)]
         for label, lift, dtype in policies:
             retained = lift.shape[1] // 2
-            local = [local_experiments(system, lift, dtype, budgets) for system in systems]
+            local = [local_experiments(system, lift, dtype, budgets, direct_spd) for system in systems]
             for step in (0, *budgets):
                 messages, eliminated = zip(*(site[step] for site in local))
                 reduced_z, sent = exchange(messages, retained, dtype)

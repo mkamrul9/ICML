@@ -101,14 +101,41 @@ def modulated_line_matrices(ny, base, terms):
     return stiffness, mass
 
 
-def assemble_modulated_q1(length, conductivity, support, y_load, modulation):
+def tensor_source_loads(length, support, y_load, x_modes, reverse, coefficients):
+    """Integrate stripwise cosine-by-sine sources, in x-mode then y-mode order."""
+    nx = support.shape[0]
+    points, weights = np.polynomial.legendre.leggauss(8)
+    xi = (points + 1) / 2
+    columns = []
+    combined = np.zeros((len(y_load), nx + 1))
+    for side, indicator in enumerate(support.T):
+        cells = np.flatnonzero(indicator)
+        start, stop = cells[0], cells[-1] + 1
+        x = (np.arange(len(cells))[:, None] + xi) / len(cells)
+        if reverse[side]:
+            x = 1 - x
+        values = np.cos(np.pi * x[:, :, None] * x_modes) * weights[None, :, None] * (length / (2 * nx))
+        load = np.zeros((nx + 1, len(x_modes)))
+        load[start:stop] += np.einsum("eqm,q->em", values, 1 - xi)
+        load[start + 1:stop + 1] += np.einsum("eqm,q->em", values, xi)
+        if coefficients is None:
+            columns.extend(np.kron(y_load, load[:, mode:mode + 1]) for mode in range(len(x_modes)))
+        else:
+            combined += y_load @ coefficients[side].reshape(len(x_modes), -1).T @ load.T
+    return np.column_stack(columns) if coefficients is None else combined.reshape(-1, 1)
+
+
+def assemble_modulated_q1(length, conductivity, support, y_load, modulation,
+                          x_modes=None, reverse=None, coefficients=None):
     """Assemble x-strip indicators times y-dependent material profiles."""
     terms = []
     for indicator, base, profile in zip(support.T, conductivity, modulation, strict=True):
         kx, mx = line_matrices(length, indicator.astype(float))
         ky, my = modulated_line_matrices(y_load.shape[0] - 1, base, profile)
         terms.append(kron(my, kx, format="csc") + kron(ky, mx, format="csc"))
-    return sum(terms).tocsc(), assemble_loads(length, support, y_load)
+    loads = (assemble_loads(length, support, y_load) if x_modes is None
+             else tensor_source_loads(length, support, y_load, x_modes, reverse, coefficients))
+    return sum(terms).tocsc(), loads
 
 
 def exact_field(grid, conductivity, modes, sources):
@@ -138,14 +165,16 @@ def join_regions(regions):
     return np.column_stack((regions[0], regions[1][:, -2::-1]))
 
 
-def global_responses(grid, conductivity, y_load, modulation=None):
+def global_responses(grid, conductivity, y_load, modulation=None, x_modes=None, coefficients=None):
     """Solve globally assembled Dirichlet PDEs for each unit source."""
     support = np.arange(grid.nx) >= grid.split
     source_support = np.column_stack((~support, support))
-    if modulation is None:
+    if modulation is None and x_modes is None:
         operator, loads = assemble_q1(1.0, conductivity[support.astype(int)], source_support, y_load)
     else:
-        operator, loads = assemble_modulated_q1(1.0, conductivity, source_support, y_load, modulation)
+        profiles = ((), ()) if modulation is None else modulation
+        operator, loads = assemble_modulated_q1(1.0, conductivity, source_support, y_load, profiles,
+                                                x_modes, (False, True), coefficients)
     nodes = np.arange((grid.ny + 1) * (grid.nx + 1)).reshape(grid.ny + 1, grid.nx + 1)
     interior = nodes[1:-1, 1:-1].ravel()
     response = np.zeros_like(loads)
@@ -173,14 +202,16 @@ class Region:
         return self.reaction_rows @ source - self.reaction_loads, self.reaction_rows @ trace
 
 
-def regional_response(nx, width, conductivity, y_load, modulation=None):
+def regional_response(nx, width, conductivity, y_load, modulation=None, x_modes=None):
     """Solve a region with all internal interface values retained as degrees of freedom."""
     ny = y_load.shape[0] - 1
     support = np.ones((nx, 1))
-    if modulation is None:
+    if modulation is None and x_modes is None:
         operator, loads = assemble_q1(width, np.full(nx, conductivity), support, y_load)
     else:
-        operator, loads = assemble_modulated_q1(width, [conductivity], support, y_load, [modulation])
+        profiles = [()] if modulation is None else [modulation]
+        operator, loads = assemble_modulated_q1(width, [conductivity], support, y_load, profiles,
+                                                x_modes, (False,))
     nodes = np.arange((ny + 1) * (nx + 1)).reshape(ny + 1, nx + 1)
     interior = nodes[1:-1, 1:-1].ravel()
     interface = nodes[1:-1, -1]
@@ -308,14 +339,20 @@ def read_modulation(case):
     return profiles
 
 
-def fine_reference(case, conductivity, modes, sources, modulation):
+def forward_field(grid, conductivity, modes, sources, modulation, x_modes):
+    y_load = sine_loads(grid.ny, modes)
+    if x_modes is not None:
+        return global_responses(grid, conductivity, y_load, modulation, x_modes, sources)[..., 0]
+    return global_responses(grid, conductivity, y_load, modulation) @ sources.ravel()
+
+
+def fine_reference(case, conductivity, modes, sources, modulation, x_modes=None):
     """Solve the forward problem at the true sources on a nested fine Q1 mesh."""
     factor = case["reference_factor"]
     if type(factor) is not int or factor < 2:
         raise ValueError("The fine reference factor must be an integer of at least two.")
     grid = Grid(*(factor * cells for cells in case["mesh"]))
-    field = global_responses(grid, conductivity, sine_loads(grid.ny, modes), modulation) @ sources.ravel()
-    return grid, field
+    return grid, forward_field(grid, conductivity, modes, sources, modulation, x_modes)
 
 
 def sample_reference(grid, fine_grid, field):
@@ -334,26 +371,45 @@ class PreparedCase:
     regions: list[Region]
 
 
+def source_space(case, modes):
+    """Read supplied sources or generate the larger tensor-basis source pair."""
+    if "source_x_modes" not in case:
+        return None, np.array(case["true_sources"], dtype=float)
+    raw_modes = case["source_x_modes"]
+    if (not raw_modes or any(type(mode) is not int or mode < 0 for mode in raw_modes)
+            or len(set(raw_modes)) != len(raw_modes)):
+        raise ValueError("The x-direction cosine modes must be distinct nonnegative integers.")
+    x_modes = np.array(raw_modes)
+    rng = np.random.default_rng(case["source_seed"])
+    scales = np.asarray(case["source_scale"], dtype=float)
+    if scales.shape != (2,) or not np.all(np.isfinite(scales)) or np.any(scales <= 0):
+        raise ValueError("The tensor source scale must be positive at both sites.")
+    coefficients = rng.normal(size=(2, len(x_modes), len(modes)))
+    decay = (1 + x_modes[:, None])**0.7 * np.sqrt(modes)
+    return x_modes, (coefficients * scales[:, None, None] / decay).reshape(2, -1)
+
+
 def prepare_case(case, modes):
     """Use the same discrete problem and sensor reference for both 2D entry points."""
     grid = Grid(*case["mesh"])
     conductivity = np.array(case["conductivity"], dtype=float)
-    truth_sources = np.array(case["true_sources"], dtype=float)
+    x_modes, truth_sources = source_space(case, modes)
+    source_count = len(modes) if x_modes is None else len(modes) * len(x_modes)
     ridge = case["ridge"]
     if (conductivity.shape != (2,) or not np.all(np.isfinite(conductivity))
             or np.any(conductivity <= 0) or not np.isfinite(ridge) or ridge < 0
-            or truth_sources.shape != (2, len(modes)) or not np.all(np.isfinite(truth_sources))
+            or truth_sources.shape != (2, source_count) or not np.all(np.isfinite(truth_sources))
             or not np.any(truth_sources)):
         raise ValueError("Require positive conductivities, nonnegative ridge, and two nonzero-source profiles.")
     modulation = read_modulation(case)
-    if modulation is None:
+    if modulation is None and x_modes is None:
         truth = exact_field(grid, conductivity, modes, truth_sources)
     else:
-        truth = sample_reference(grid, *fine_reference(case, conductivity, modes, truth_sources, modulation))
+        truth = sample_reference(grid, *fine_reference(case, conductivity, modes, truth_sources, modulation, x_modes))
     y_load = sine_loads(grid.ny, modes)
-    response = global_responses(grid, conductivity, y_load, modulation)
+    response = global_responses(grid, conductivity, y_load, modulation, x_modes)
     profiles = (None, None) if modulation is None else modulation
-    regions = [regional_response(nx, width, a, y_load, profile) for nx, width, a, profile in
+    regions = [regional_response(nx, width, a, y_load, profile, x_modes) for nx, width, a, profile in
                zip((grid.split, grid.nx - grid.split), grid.widths, conductivity, profiles, strict=True)]
     return PreparedCase(grid, truth_sources, truth, response, regions)
 
@@ -413,16 +469,17 @@ def evaluate_case(case, modes):
 def refine(case, meshes, modes):
     previous = None
     conductivity = np.array(case["conductivity"])
-    sources = np.array(case["true_sources"])
+    x_modes, sources = source_space(case, modes)
     modulation = read_modulation(case)
-    reference = None if modulation is None else fine_reference(case, conductivity, modes, sources, modulation)
+    reference = (None if modulation is None and x_modes is None else
+                 fine_reference(case, conductivity, modes, sources, modulation, x_modes))
     for mesh in meshes:
         grid = Grid(*mesh)
         if reference is not None and (grid.nx >= reference[0].nx or grid.ny >= reference[0].ny):
             raise ValueError("Refinement grids must be coarser than the fine reference.")
         truth = (exact_field(grid, conductivity, modes, sources)
                  if reference is None else sample_reference(grid, *reference))
-        field = global_responses(grid, conductivity, sine_loads(grid.ny, modes), modulation) @ sources.ravel()
+        field = forward_field(grid, conductivity, modes, sources, modulation, x_modes)
         error = np.linalg.norm(field - truth) / np.linalg.norm(truth)
         h = max(1 / grid.nx, 1 / grid.ny)
         rate = None if previous is None else np.log(previous[1] / error) / np.log(previous[0] / h)

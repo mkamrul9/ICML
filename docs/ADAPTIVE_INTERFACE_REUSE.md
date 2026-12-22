@@ -13,7 +13,7 @@ python scripts/poisson_2d_adaptive.py --config configs/poisson_2d_modulated.json
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the thread variable with export OPENBLAS_NUM_THREADS=1. The flag runs the reuse and full-upload protocols on the same configuration, checks that the fixed-control rows agree, and writes the joined comparison. Expect 21 passing tests and these output files:
+On Linux or macOS set the thread variable with export OPENBLAS_NUM_THREADS=1. The flag runs the reuse and full-upload protocols on the same configuration, checks that the fixed-control rows agree, and writes the joined comparison. Expect the full repository test suite to pass and these output files:
 
 | Checked output | Contents |
 | --- | --- |

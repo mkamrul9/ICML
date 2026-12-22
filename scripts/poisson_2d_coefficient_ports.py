@@ -90,7 +90,7 @@ def coefficient_setup(regions, q, source_count):
 def benchmark_case(case, modes, ranks, steps):
     problem = prepare_case(case, modes)
     q = problem.grid.ny - 1
-    setup = coefficient_setup(problem.regions, q, len(modes))
+    setup = coefficient_setup(problem.regions, q, problem.truth_sources.shape[1])
     policies = list(interface_policies(q, modes, ranks))
     costs = {}
     spectrum = []
@@ -166,12 +166,12 @@ def report_setup_timing(case, modes, repeats):
     """Time setup after the common finite-element regional responses exist."""
     problem = prepare_case(case, modes)
     q = problem.grid.ny - 1
-    setup = coefficient_setup(problem.regions, q, len(modes))
+    setup = coefficient_setup(problem.regions, q, problem.truth_sources.shape[1])
     rank = setup.basis.shape[1]
     elapsed = []
     for _ in range(repeats):
         started = perf_counter()
-        coefficient_setup(problem.regions, q, len(modes)).send_basis(rank)
+        coefficient_setup(problem.regions, q, problem.truth_sources.shape[1]).send_basis(rank)
         elapsed.append(perf_counter() - started)
     print(f"Median rank-{rank} setup over {repeats} warmed runs: {1e3 * median(elapsed):.3f} ms")
 

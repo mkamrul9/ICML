@@ -13,7 +13,7 @@ python scripts/poisson_2d_adaptive.py --config configs/poisson_2d_modulated.json
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The checked run used Python 3.14.0 on Windows with NumPy 2.3.4 and SciPy 1.17.1. Use the virtual environment interpreter if appropriate. Expect [180 feasible adaptive fits](../examples/poisson_2d_adaptive_fits.csv), [1,308 decisions and stops](../examples/poisson_2d_adaptive_decisions.csv), a [96-row cap comparison](../examples/poisson_2d_adaptive_summary.csv), and 21 passing tests. Blank adaptive rows in the summary indicate that setup and the first checkpoint could not fit under the caps.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The checked run used Python 3.14.0 on Windows with NumPy 2.3.4 and SciPy 1.17.1. Use the virtual environment interpreter if appropriate. Expect [180 feasible adaptive fits](../examples/poisson_2d_adaptive_fits.csv), [1,308 decisions and stops](../examples/poisson_2d_adaptive_decisions.csv), a [96-row cap comparison](../examples/poisson_2d_adaptive_summary.csv), and a passing repository test suite. Blank adaptive rows in the summary indicate that setup and the first checkpoint could not fit under the caps.
 
 ## Controller
 

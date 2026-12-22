@@ -1,0 +1,5 @@
+{
+  "low_mode_counts": [1, 2, 3, 4, 8, 12, 16, 24],
+  "local_jacobi_steps": [1, 4, 16, 64, 128],
+  "summary_case": "hard_modulated_noisy"
+}

@@ -1,0 +1,24 @@
+{
+  "modes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "cases": [
+    {
+      "name": "hard_modulated_noisy",
+      "mesh": [48, 40, 20],
+      "conductivity": [1.0, 8.0],
+      "conductivity_modulation": [[[5, 0.55], [9, 0.20]], [[3, -0.45], [7, 0.25]]],
+      "reference_factor": 4,
+      "source_x_modes": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "source_seed": 770,
+      "source_scale": [1.0, 1.4],
+      "sensor_counts": [350, 170],
+      "sensor_seed": 97,
+      "noise_std": [0.00005, 0.00015],
+      "ridge": 0.00000001,
+      "seeds": [11, 23, 37, 41, 53]
+    }
+  ],
+  "refinement": {
+    "case": "hard_modulated_noisy",
+    "meshes": [[48, 40, 20], [96, 80, 40]]
+  }
+}

@@ -59,12 +59,14 @@ def online_bytes(rank, width=8):
     return SITES * width * (d * (d + 1) // 2 + 2 * d)
 
 
-def solve_products(q, m, rank, new_column_updates, direct=False):
+def solve_products(q, m, rank, new_column_updates, direct=False, direct_spd=False):
     """Per-site modeled scalar products in projection, elimination and recovery."""
     n, d = 2 * q, 2 * rank
     projection = m * n * d + d * n * n + d * d * n + n * d
     condensation_and_recovery = m * d * d + 2 * m * d
-    if direct:
+    if direct and direct_spd:
+        elimination = m * (m - 1) * (m + 1) // 6 + m * (m - 1) * (d + 1)
+    elif direct:
         elimination = m**3 + m * m * (d + 1)
     else:
         elimination = 2 * m * m + 2 * m * (d + 1) + new_column_updates * (m * m + m)
@@ -295,10 +297,10 @@ def setup_products(problem):
 
 def build_policies(problem, modes, ranks):
     q = problem.grid.ny - 1
-    setup = coefficient_setup(problem.regions, q, len(modes))
+    setup = coefficient_setup(problem.regions, q, problem.truth_sources.shape[1])
     products = setup_products(problem)
-    basis, downloads = setup.send_basis(setup.basis.shape[1])
-    coefficient_ranks = tuple(rank for rank in ranks if rank <= basis.shape[1])
+    coefficient_ranks = tuple(rank for rank in ranks if rank <= setup.basis.shape[1])
+    basis, downloads = setup.send_basis(max(coefficient_ranks))
     families = (
         Family("adaptive_sine", sine_basis(q, np.arange(1, q + 1)), tuple(sorted(set([*ranks, q]))), Cost(0, 0)),
         Family("adaptive_coefficient", basis, coefficient_ranks, Cost(setup.upload_bytes + downloads, products)),
@@ -312,10 +314,10 @@ def build_policies(problem, modes, ranks):
     return families, fixed, fixed_setup
 
 
-def summarize_fixed(case, problem, policies, steps, fixed_setup):
+def summarize_fixed(case, problem, policies, steps, fixed_setup, direct_spd=False):
     q, m = problem.grid.ny - 1, problem.truth_sources.shape[1]
     grouped = {}
-    for values in evaluate_policies(case, problem, policies, steps):
+    for values in evaluate_policies(case, problem, policies, steps, direct_spd):
         row = dict(zip(FIELDS, values, strict=True))
         key = (row["interface_policy"], row["retained_trace_dofs"], row["local_steps"])
         grouped.setdefault(key, []).append(row)
@@ -323,7 +325,7 @@ def summarize_fixed(case, problem, policies, steps, fixed_setup):
     for (label, rank, local_steps), rows in grouped.items():
         startup = fixed_setup[rank] if label == LABEL else Cost(0, 0)
         updates = (local_steps or 0) * (2 * rank + 1)
-        work = SITES * solve_products(q, m, rank, updates, direct=local_steps is None)
+        work = SITES * solve_products(q, m, rank, updates, direct=local_steps is None, direct_spd=direct_spd)
         candidates.append((label, rank, local_steps, startup, Cost(rows[0]["payload_bytes"], work),
                            np.median([row["relative_field_error_to_pooled"] for row in rows]),
                            np.median([row["relative_field_error_to_truth"] for row in rows]),
@@ -358,7 +360,8 @@ def prepare_fits(case, problem):
 def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False):
     problem = prepare_case(case, modes)
     families, policies, fixed_setup = build_policies(problem, modes, ranks)
-    fixed = summarize_fixed(case, problem, policies, steps, fixed_setup)
+    fixed = summarize_fixed(case, problem, policies, steps, fixed_setup,
+                            direct_spd=settings.get("direct_spd", False))
     fits = list(prepare_fits(case, problem))
     runs, log, summary = [], [], []
     for horizon in settings["reuse_counts"]:
@@ -443,6 +446,7 @@ def main():
     parser.add_argument("--ports", type=Path, required=True)
     parser.add_argument("--adaptive", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-stem", default="poisson_2d_adaptive")
     parser.add_argument("--reuse-interface-blocks", action="store_true",
                         help="Retain Schur entries on width increases and compare against full refreshes.")
     args = parser.parse_args()
@@ -455,7 +459,7 @@ def main():
     steps = sorted(budgets["local_jacobi_steps"])
     modes = np.array(config["modes"])
     runs, log, summary = run_sweep(case, modes, ranks, steps, settings, args.reuse_interface_blocks)
-    fit_fields, trace_fields, stem = FIT_FIELDS, TRACE_FIELDS, "poisson_2d_adaptive"
+    fit_fields, trace_fields, stem = FIT_FIELDS, TRACE_FIELDS, args.output_stem
     if args.reuse_interface_blocks:
         stem += "_reuse"
         fit_fields += ("reuse_expansions", "upload_bytes_avoided")
