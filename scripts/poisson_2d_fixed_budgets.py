@@ -11,6 +11,7 @@ from poisson_2d import (
     coordinate, join_regions, local_system, make_sensors, pack_summary, pooled_fit,
     prepare_case, write_csv,
 )
+from poisson_2d_pcg import pcg_eliminations, variational_summary
 
 
 FIELDS = (
@@ -57,17 +58,19 @@ def jacobi_eliminations(A, rhs, budgets):
     return checkpoints
 
 
-def local_experiments(system, lift, dtype, budgets, direct_spd=False):
+def local_experiments(system, lift, dtype, budgets, direct_spd=False, local_solver="jacobi"):
     B = system.B @ lift
     C = lift.T @ system.C @ lift
     e = lift.T @ system.e
     rhs = np.column_stack((B, system.d))
     direct = (cho_solve(cho_factor(system.A, lower=True), rhs) if direct_spd
               else np.linalg.solve(system.A, rhs))
-    candidates = {0: direct, **jacobi_eliminations(system.A, rhs, budgets)}
+    iterate = pcg_eliminations if local_solver == "pcg" else jacobi_eliminations
+    candidates = {0: direct, **iterate(system.A, rhs, budgets)}
     return {
         step: (
-            pack_summary(C - B.T @ eliminated[:, :-1], e - B.T @ eliminated[:, -1], dtype),
+            (variational_summary(system, lift, B, eliminated, dtype) if step and local_solver == "pcg"
+             else pack_summary(C - B.T @ eliminated[:, :-1], e - B.T @ eliminated[:, -1], dtype)),
             eliminated,
         )
         for step, eliminated in candidates.items()
@@ -89,7 +92,7 @@ def evaluate_case(case, source_modes, low_counts, budgets):
     yield from evaluate_policies(case, problem, policies, budgets)
 
 
-def evaluate_policies(case, problem, policies, budgets, direct_spd=False):
+def evaluate_policies(case, problem, policies, budgets, direct_spd=False, local_solver="jacobi"):
     """Compare supplied fixed interface bases on an identical prepared inverse problem."""
     grid, truth = problem.grid, problem.truth
     q = grid.ny - 1
@@ -101,7 +104,8 @@ def evaluate_policies(case, problem, policies, budgets, direct_spd=False):
                    for region, site in zip(regions, sensors, strict=True)]
         for label, lift, dtype in policies:
             retained = lift.shape[1] // 2
-            local = [local_experiments(system, lift, dtype, budgets, direct_spd) for system in systems]
+            local = [local_experiments(system, lift, dtype, budgets, direct_spd, local_solver)
+                     for system in systems]
             for step in (0, *budgets):
                 messages, eliminated = zip(*(site[step] for site in local))
                 reduced_z, sent = exchange(messages, retained, dtype)
@@ -127,7 +131,7 @@ def evaluate_policies(case, problem, policies, budgets, direct_spd=False):
                 rhs_columns = 2 * retained + 1
                 yield (
                     case["name"], seed, label, retained, "float64" if dtype == ">f8" else "float32",
-                    "jacobi" if step else "direct", step if step else None, rhs_columns,
+                    local_solver if step else "direct", step if step else None, rhs_columns,
                     2 * step * rhs_columns if step else None, sent, distance,
                     np.linalg.norm(field - truth) / np.linalg.norm(truth),
                     np.linalg.norm(sources - pooled_sources) / np.linalg.norm(pooled_sources),

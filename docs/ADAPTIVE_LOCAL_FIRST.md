@@ -22,7 +22,7 @@ On Linux or macOS use export OPENBLAS_NUM_THREADS=1. The run uses the same cases
 | [Decisions](../examples/poisson_2d_hard_adaptive_reuse_local_first_decisions.csv) | 835 checkpoint decisions and stops, including the guard reasons |
 | [Cap summary](../examples/poisson_2d_hard_adaptive_reuse_local_first_summary.csv) | 120 fixed and adaptive rows under the original caps |
 
-Expect 29 passing tests. The regression test reconstructs the original bad path on the hard case. A separate integration check on the smaller variable-conductivity case confirms that a stronger interface signal still permits the controller to widen.
+The full repository test suite should pass. The regression test reconstructs the original bad path on the hard case. A separate integration check on the smaller variable-conductivity case confirms that a stronger interface signal still permits the controller to widen.
 
 ## Decision rule
 
@@ -44,5 +44,7 @@ The values are median relative field errors to pooled over five seeds. Budget is
 | 5 | 320,000 | 24 million | Public sine | 9.44% | 9.44% | 9.44% | Roundoff |
 
 Local-first improved **15 of 42 feasible comparisons** against the previous reuse policy and tied in 27, using $10^{-12}$ as the relative-error tie tolerance. The two earlier regressions relative to the full-upload controller disappeared. At the five-fit, 150,000-byte cap and six million products per fit, the coefficient controller now stops at rank one after 16 local steps. The previous reuse policy ended at rank two after four. The corrected trajectory used **149,424 bytes** instead of **149,904 bytes**, including the unchanged **147,264-byte** setup, and spent more modeled local work within the cap.
+
+The [PCG benchmark](ADAPTIVE_PCG_2D.md) applies the same guard under the original budgets with a stronger local solver and a fixed PCG comparator.
 
 Local-first tied the best fixed Jacobi result in 30 feasible comparisons and tied the best fixed result including direct solves in 10. It did not improve on either fixed reference. Direct Cholesky still gives the strongest accuracy where affordable. These paired cases were used to diagnose the fallback, so they test a targeted fix. A claim about the guard on other PDEs or sensing regimes would require separate evaluation.

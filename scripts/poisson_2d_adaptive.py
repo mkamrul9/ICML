@@ -13,6 +13,7 @@ from poisson_2d import join_regions, local_system, make_sensors, pack_summary, p
 from poisson_2d_coefficient_ports import LABEL, coefficient_setup
 from poisson_2d_fixed_budgets import FIELDS, evaluate_policies, exchange, interface_policies, sine_basis
 from poisson_2d_interface_cache import InterfaceCache, encode_upload, is_expansion, packed_values
+from poisson_2d_pcg import PCGColumns, variational_summary
 
 
 CONTROL = struct.Struct("!HH")
@@ -47,6 +48,13 @@ LOCAL_FIRST_COMPARISON_FIELDS = (
     "local_first_median_field_error_to_pooled", "fixed_jacobi_median_field_error_to_pooled",
     "fixed_all_median_field_error_to_pooled",
 )
+PCG_COMPARISON_FIELDS = (
+    *SCENARIO, "family", "jacobi_total_bytes", "pcg_total_bytes",
+    "jacobi_total_local_products", "pcg_total_local_products",
+    "jacobi_median_field_error_to_pooled", "pcg_median_field_error_to_pooled",
+    "fixed_jacobi_median_field_error_to_pooled", "fixed_pcg_median_field_error_to_pooled",
+    "fixed_all_median_field_error_to_pooled",
+)
 
 
 @dataclass(frozen=True)
@@ -66,7 +74,7 @@ def online_bytes(rank, width=8):
     return SITES * width * (d * (d + 1) // 2 + 2 * d)
 
 
-def solve_products(q, m, rank, new_column_updates, direct=False, direct_spd=False):
+def solve_products(q, m, rank, new_column_updates, direct=False, direct_spd=False, local_solver="jacobi"):
     """Per-site modeled scalar products in projection, elimination and recovery."""
     n, d = 2 * q, 2 * rank
     projection = m * n * d + d * n * n + d * d * n + n * d
@@ -75,6 +83,10 @@ def solve_products(q, m, rank, new_column_updates, direct=False, direct_spd=Fals
         elimination = m * (m - 1) * (m + 1) // 6 + m * (m - 1) * (d + 1)
     elif direct:
         elimination = m**3 + m * m * (d + 1)
+    elif local_solver == "pcg":
+        initialization_and_residual = (2 * m + m * m) * (d + 1)
+        elimination = initialization_and_residual + new_column_updates * (m * m + 6 * m)
+        condensation_and_recovery += m * d * (d + 1) + d * d
     else:
         elimination = 2 * m * m + 2 * m * (d + 1) + new_column_updates * (m * m + m)
     return projection + condensation_and_recovery + elimination
@@ -88,14 +100,19 @@ def lift_basis(basis):
 class LocalState:
     """Keep the Jacobi columns already computed at each site."""
 
-    def __init__(self, region, system, basis):
+    def __init__(self, region, system, basis, local_solver="jacobi"):
         self.region = region
         self.system = system
         self.basis = basis
+        self.local_solver = local_solver
         m = len(system.d)
-        self.values = np.zeros((m, 2 * basis.shape[1] + 1))
-        self.steps_done = np.zeros(self.values.shape[1], dtype=int)
+        columns = 2 * basis.shape[1] + 1
         self.scale = 1 / np.sqrt(np.diag(system.A))
+        if local_solver == "pcg":
+            self.pcg = PCGColumns(system.A, columns)
+            return
+        self.values = np.zeros((m, columns))
+        self.steps_done = np.zeros(self.values.shape[1], dtype=int)
         self.scaled_A = self.scale[:, None] * system.A * self.scale
         self.omega = 1 / np.max(np.sum(np.abs(self.scaled_A), axis=1))
 
@@ -103,9 +120,13 @@ class LocalState:
         system = self.system
         lift = lift_basis(self.basis[:, :rank])
         B = system.B @ lift
-        rhs = self.scale[:, None] * np.column_stack((B, system.d))
+        rhs = np.column_stack((B, system.d))
         width = self.basis.shape[1]
         indices = np.r_[0:rank, width:width + rank, 2 * width]
+        if self.local_solver == "pcg":
+            eliminated, updates = self.pcg.advance(indices, rhs, steps)
+            return variational_summary(system, lift, B, eliminated), eliminated, updates
+        rhs = self.scale[:, None] * rhs
         missing = steps - self.steps_done[indices]
         if np.any(missing < 0):
             raise ValueError("Cached local solves cannot go backward.")
@@ -178,12 +199,13 @@ class Decision(NamedTuple):
                 self.probe.bytes, self.probe.products, self.local_score, self.port_score, self.reason)
 
 
-def checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m, reuse_blocks=False):
+def checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m,
+                    reuse_blocks=False, local_solver="jacobi"):
     updates = steps * (2 * rank + 1) - previous_steps * (2 * previous_rank + 1)
     retained = (SITES * 8 * packed_values(previous_rank)
                 if reuse_blocks and is_expansion(rank, steps, previous_rank, previous_steps) else 0)
     return Cost(online_bytes(rank) + SITES * CONTROL.size - retained,
-                SITES * solve_products(q, m, rank, updates))
+                SITES * solve_products(q, m, rank, updates, local_solver=local_solver))
 
 
 def make_checkpoint(states, rank, steps, previous_rank, previous_steps, cache=None):
@@ -202,8 +224,10 @@ def make_checkpoint(states, rank, steps, previous_rank, previous_steps, cache=No
     z = lift_basis(states[0].basis[:, :rank]) @ reduced
     sources = np.stack([block[:, -1] - block[:, :-1] @ reduced for block in elimination])
     q, m = states[0].basis.shape[0], sources.shape[1]
-    expected = checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m, cache is not None)
-    actual = Cost(sent + SITES * len(command), sum(solve_products(q, m, rank, u) for u in updates))
+    local_solver = states[0].local_solver
+    expected = checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m, cache is not None, local_solver)
+    actual = Cost(sent + SITES * len(command),
+                  sum(solve_products(q, m, rank, u, local_solver=local_solver) for u in updates))
     if expected != actual:
         raise ArithmeticError("Checkpoint work accounting disagrees with the cached updates.")
     return Checkpoint(rank, steps, sources, z), actual
@@ -264,13 +288,14 @@ def choose_local_first(states, point, actions, spent, cap):
     return chosen, local_score, port_score, probe, "score_per_budget"
 
 
-def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False, local_first=False):
+def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False,
+                 local_first=False, local_solver="jacobi"):
     """Run one fit. Decisions see local probes and caps, never a pooled solution."""
     q, m = family.basis.shape[0], len(systems[0].d)
     rank, iterations = family.ranks[0], steps[0]
-    if not checkpoint_cost(rank, iterations, 0, 0, q, m, reuse_blocks).fits(cap):
+    if not checkpoint_cost(rank, iterations, 0, 0, q, m, reuse_blocks, local_solver).fits(cap):
         return None
-    states = [LocalState(region, system, family.basis)
+    states = [LocalState(region, system, family.basis, local_solver)
               for region, system in zip(regions, systems, strict=True)]
     cache = InterfaceCache() if reuse_blocks else None
     point, spent = make_checkpoint(states, rank, iterations, 0, 0, cache)
@@ -282,7 +307,7 @@ def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False, local
         actions = []
         for label, target_r, target_s in (("local", r, next_steps), ("port", next_rank, s)):
             if target_r is not None and target_s is not None:
-                price = checkpoint_cost(target_r, target_s, r, s, q, m, reuse_blocks)
+                price = checkpoint_cost(target_r, target_s, r, s, q, m, reuse_blocks, local_solver)
                 if (spent + price).fits(cap):
                     actions.append((label, target_r, target_s, price))
         if not actions:
@@ -351,10 +376,10 @@ def build_policies(problem, modes, ranks):
     return families, fixed, fixed_setup
 
 
-def summarize_fixed(case, problem, policies, steps, fixed_setup, direct_spd=False):
+def summarize_fixed(case, problem, policies, steps, fixed_setup, direct_spd=False, local_solver="jacobi"):
     q, m = problem.grid.ny - 1, problem.truth_sources.shape[1]
     grouped = {}
-    for values in evaluate_policies(case, problem, policies, steps, direct_spd):
+    for values in evaluate_policies(case, problem, policies, steps, direct_spd, local_solver):
         row = dict(zip(FIELDS, values, strict=True))
         key = (row["interface_policy"], row["retained_trace_dofs"], row["local_steps"])
         grouped.setdefault(key, []).append(row)
@@ -362,8 +387,10 @@ def summarize_fixed(case, problem, policies, steps, fixed_setup, direct_spd=Fals
     for (label, rank, local_steps), rows in grouped.items():
         startup = fixed_setup[rank] if label == LABEL else Cost(0, 0)
         updates = (local_steps or 0) * (2 * rank + 1)
-        work = SITES * solve_products(q, m, rank, updates, direct=local_steps is None, direct_spd=direct_spd)
-        candidates.append((label, rank, local_steps, startup, Cost(rows[0]["payload_bytes"], work),
+        work = SITES * solve_products(q, m, rank, updates, direct=local_steps is None,
+                                      direct_spd=direct_spd, local_solver=local_solver)
+        policy = f"{label}_pcg" if local_solver == "pcg" and local_steps is not None else label
+        candidates.append((policy, rank, local_steps, startup, Cost(rows[0]["payload_bytes"], work),
                            np.median([row["relative_field_error_to_pooled"] for row in rows]),
                            np.median([row["relative_field_error_to_truth"] for row in rows]),
                            max(row["full_flux_residual_inf"] for row in rows)))
@@ -394,11 +421,18 @@ def prepare_fits(case, problem):
         yield seed, pooled, systems
 
 
-def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False, local_first=False):
+def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False,
+              local_first=False, local_solver="jacobi"):
     problem = prepare_case(case, modes)
     families, policies, fixed_setup = build_policies(problem, modes, ranks)
     fixed = summarize_fixed(case, problem, policies, steps, fixed_setup,
                             direct_spd=settings.get("direct_spd", False))
+    fixed_pcg = []
+    if local_solver == "pcg":
+        fixed_pcg = [row for row in summarize_fixed(
+            case, problem, policies, steps, fixed_setup,
+            direct_spd=settings.get("direct_spd", False), local_solver="pcg",
+        ) if row[2] is not None]
     fits = list(prepare_fits(case, problem))
     runs, log, summary = [], [], []
     for horizon in settings["reuse_counts"]:
@@ -406,15 +440,17 @@ def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False, local_fir
             for products_per_fit in settings["local_product_caps_per_fit"]:
                 scenario = (horizon, bytes_per_fit, products_per_fit)
                 cap = Cost(horizon * bytes_per_fit, horizon * products_per_fit)
-                for allow_direct, comparison in ((False, "fixed_jacobi"), (True, "fixed_all")):
-                    summary.append((*scenario, comparison, *fixed_choice(fixed, horizon, cap, allow_direct)))
+                summary.append((*scenario, "fixed_jacobi", *fixed_choice(fixed, horizon, cap, False)))
+                if fixed_pcg:
+                    summary.append((*scenario, "fixed_pcg", *fixed_choice(fixed_pcg, horizon, cap, False)))
+                summary.append((*scenario, "fixed_all", *fixed_choice(fixed + fixed_pcg, horizon, cap, True)))
                 for family in families:
                     rows = []
                     per_fit = Cost((cap.bytes - family.setup.bytes) // horizon,
                                    (cap.products - family.setup.products) // horizon)
                     for seed, pooled, systems in fits:
                         run = run_adaptive(problem.regions, systems, family, steps, per_fit,
-                                           reuse_blocks, local_first)
+                                           reuse_blocks, local_first, local_solver)
                         if run is None:
                             break
                         point, spent, trace = run
@@ -477,6 +513,22 @@ def compare_protocols(baseline, candidate, runs):
                fixed_jacobi["median_field_error_to_pooled"], fixed_all["median_field_error_to_pooled"])
 
 
+def compare_local_solvers(jacobi, pcg):
+    baseline = {row[:4]: dict(zip(SUMMARY_FIELDS, row, strict=True)) for row in jacobi}
+    current = {row[:4]: dict(zip(SUMMARY_FIELDS, row, strict=True)) for row in pcg}
+    for key, row in current.items():
+        if row["comparison"] == "fixed_jacobi" and row != baseline[key]:
+            raise ArithmeticError("The fixed Jacobi control changed in the PCG sweep.")
+        if not row["comparison"].startswith("adaptive"):
+            continue
+        before = baseline[key]
+        controls = [current[(*key[:3], label)] for label in ("fixed_jacobi", "fixed_pcg", "fixed_all")]
+        yield (*key, before["total_bytes"], row["total_bytes"],
+               before["total_local_products"], row["total_local_products"],
+               before["median_field_error_to_pooled"], row["median_field_error_to_pooled"],
+               *(control["median_field_error_to_pooled"] for control in controls))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -489,6 +541,8 @@ def main():
                         help="Retain Schur entries on width increases and compare against full refreshes.")
     parser.add_argument("--local-first", action="store_true",
                         help="Require a fresh probe before widening and compare with the prior reuse policy.")
+    parser.add_argument("--local-solver", choices=("jacobi", "pcg"), default="jacobi",
+                        help="Use diagonal PCG and compare with the corresponding Jacobi controller.")
     args = parser.parse_args()
     if args.local_first and not args.reuse_interface_blocks:
         parser.error("--local-first requires --reuse-interface-blocks for the paired comparison.")
@@ -501,7 +555,7 @@ def main():
     steps = sorted(budgets["local_jacobi_steps"])
     modes = np.array(config["modes"])
     runs, log, summary = run_sweep(case, modes, ranks, steps, settings,
-                                   args.reuse_interface_blocks, args.local_first)
+                                   args.reuse_interface_blocks, args.local_first, args.local_solver)
     fit_fields, trace_fields, stem = FIT_FIELDS, TRACE_FIELDS, args.output_stem
     if args.reuse_interface_blocks:
         stem += "_reuse"
@@ -509,6 +563,13 @@ def main():
         trace_fields += ("upload_bytes_avoided_this_decision",)
         if args.local_first:
             stem += "_local_first"
+    if args.local_solver == "pcg":
+        stem += "_pcg"
+        _, _, baseline = run_sweep(case, modes, ranks, steps, settings,
+                                   args.reuse_interface_blocks, args.local_first)
+        comparison = list(compare_local_solvers(baseline, summary))
+        write_csv(args.output_dir / f"{stem}_comparison.csv", PCG_COMPARISON_FIELDS, comparison)
+    elif args.reuse_interface_blocks:
         _, _, baseline = run_sweep(case, modes, ranks, steps, settings, reuse_blocks=args.local_first)
         comparison = list(compare_protocols(baseline, summary, runs))
         fields = LOCAL_FIRST_COMPARISON_FIELDS if args.local_first else REUSE_COMPARISON_FIELDS

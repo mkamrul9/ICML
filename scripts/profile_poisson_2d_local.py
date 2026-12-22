@@ -12,6 +12,7 @@ from scipy.linalg import cho_factor, cho_solve
 from poisson_2d import local_system, make_sensors, prepare_case
 from poisson_2d_adaptive import lift_basis
 from poisson_2d_fixed_budgets import jacobi_eliminations, sine_basis
+from poisson_2d_pcg import pcg_eliminations
 
 
 def median_ms(operation, repeats):
@@ -36,9 +37,16 @@ def report(path, case_name, repeats):
         eigenvalues = np.linalg.eigvalsh(system.A)
         factor_and_solve = median_ms(lambda: cho_solve(cho_factor(system.A, lower=True), rhs), repeats)
         jacobi = median_ms(lambda: jacobi_eliminations(system.A, rhs, [16]), repeats)
+        pcg = median_ms(lambda: pcg_eliminations(system.A, rhs, [16]), repeats)
+        exact = cho_solve(cho_factor(system.A, lower=True), rhs)
+        errors = []
+        for method in (jacobi_eliminations, pcg_eliminations):
+            difference = method(system.A, rhs, [16])[16] - exact
+            errors.append(np.sqrt(np.sum(difference * (system.A @ difference)) / np.sum(exact * rhs)))
         print(f"{case_name} site {side}: m={len(system.d)}, RHS={rhs.shape[1]}, "
-              f"condition={eigenvalues[-1] / eigenvalues[0]:.4g}, "
-              f"Cholesky={factor_and_solve:.4g} ms, Jacobi-16={jacobi:.4g} ms")
+              f"condition={eigenvalues[-1] / eigenvalues[0]:.4g}, Cholesky={factor_and_solve:.4g} ms, "
+              f"Jacobi-16={jacobi:.4g} ms (energy error {errors[0]:.4g}), "
+              f"PCG-16={pcg:.4g} ms (energy error {errors[1]:.4g})")
 
 
 def main():
