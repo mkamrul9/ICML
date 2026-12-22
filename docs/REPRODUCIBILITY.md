@@ -2,6 +2,8 @@
 
 ## Current artifacts
 
+The [fixed budget guide](FIXED_BUDGETS_2D.md) gives the CPU commands, definitions of byte and local work counts, and the scope of the fixed-precision, fixed-mode and inexact-elimination controls. Compare the run with [all seeds](../examples/poisson_2d_fixed_budgets.csv) and the [noisy contrast summary](../examples/poisson_2d_fixed_budgets_summary.csv).
+
 The [2D Poisson baseline guide](POISSON_2D.md) provides setup commands with pinned CPU dependencies, the mesh-refinement protocol, and expected pooled/full-interface agreement. The checked outputs are [inverse fits](../examples/poisson_2d.csv) and [forward refinement](../examples/poisson_2d_refinement.csv). Install the 2D dependencies to run the full repository test suite.
 
 The [1D Poisson baseline guide](POISSON_BASELINES.md) specifies the inverse problem, three reference solvers, byte accounting and expected results. It uses the same standard-library Python environment as the diagnostic below. Run the baseline from the repository root and compare with [its checked example](../examples/poisson_1d.csv).

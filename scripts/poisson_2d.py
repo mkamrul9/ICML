@@ -183,8 +183,17 @@ def pooled_fit(response, grid, sensors, ridge):
     return coefficients.reshape(2, -1), response @ coefficients
 
 
-def local_summary(region, sensors, ridge):
-    """Build the regional KKT Schur contribution and keep recovery data local."""
+@dataclass(frozen=True)
+class LocalSystem:
+    A: np.ndarray
+    B: np.ndarray
+    C: np.ndarray
+    d: np.ndarray
+    e: np.ndarray
+
+
+def local_system(region, sensors, ridge):
+    """Assemble the uncondensed inverse KKT blocks from one site's sensors."""
     U = region.source_field[sensors.y, sensors.x]
     H = region.trace_field[sensors.y, sensors.x]
     F = region.reaction_rows @ region.source_field.reshape(-1, U.shape[1]) - region.reaction_loads
@@ -192,12 +201,23 @@ def local_summary(region, sensors, ridge):
     A = U.T @ U + ridge * np.eye(U.shape[1])
     B = np.column_stack((U.T @ H, F.T))
     C = np.block([[H.T @ H, G.T], [G, np.zeros_like(G)]])
-    eliminated = np.linalg.solve(A, np.column_stack((B, U.T @ sensors.values)))
-    K = C - B.T @ eliminated[:, :-1]
-    rhs = np.concatenate((H.T @ sensors.values, np.zeros(H.shape[1]))) - B.T @ eliminated[:, -1]
+    return LocalSystem(A, B, C, U.T @ sensors.values,
+                       np.concatenate((H.T @ sensors.values, np.zeros(H.shape[1]))))
+
+
+def pack_summary(K, rhs, dtype=">f8"):
+    """Serialize an upper triangle followed by its right-hand side."""
     upper = np.triu_indices(K.shape[0])
-    payload = np.concatenate((K[upper], rhs)).astype(">f8").tobytes()
-    return payload, eliminated
+    return np.concatenate((K[upper], rhs)).astype(dtype).tobytes()
+
+
+def local_summary(region, sensors, ridge):
+    """Build the regional KKT Schur contribution and keep recovery data local."""
+    system = local_system(region, sensors, ridge)
+    eliminated = np.linalg.solve(system.A, np.column_stack((system.B, system.d)))
+    K = system.C - system.B.T @ eliminated[:, :-1]
+    rhs = system.e - system.B.T @ eliminated[:, -1]
+    return pack_summary(K, rhs), eliminated
 
 
 def coordinate(messages, trace_dofs):

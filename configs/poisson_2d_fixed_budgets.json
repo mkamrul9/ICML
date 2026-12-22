@@ -1,0 +1,5 @@
+{
+  "low_mode_counts": [1, 2, 3, 4, 8, 12],
+  "local_jacobi_steps": [1, 4, 16, 64, 128],
+  "summary_case": "contrast_noisy"
+}

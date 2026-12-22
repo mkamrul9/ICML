@@ -2,7 +2,7 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
-The project has reproducible numerical references for 1D and 2D inverse Poisson. It also includes a literature review, a comparison of the closest equations and a two-strip interface encoding diagnostic. The proposed allocation method and neural experiments are future work.
+The project has reproducible numerical references for 1D and 2D inverse Poisson and a controlled sweep of fixed communication and local solve budgets. It also includes a literature review, a comparison of the closest equations and a two-strip interface encoding diagnostic. The proposed allocation method and neural experiments are future work.
 
 | Start here | What it answers |
 | --- | --- |
@@ -12,6 +12,8 @@ The project has reproducible numerical references for 1D and 2D inverse Poisson.
 | [Roadmap](docs/ROADMAP.md) | The sequence of work, expected outputs, decision criteria, and venue timing |
 | [1D Poisson baselines](docs/POISSON_BASELINES.md) | The pooled, full-interface and local solvers for two intervals |
 | [2D Poisson baselines](docs/POISSON_2D.md) | A multi-mode interface, pooled and decomposed agreement, mesh refinement, and CPU reproduction |
+| [Fixed budget sweep](docs/FIXED_BUDGETS_2D.md) | How message precision, mode selection and local solve work change error |
+| [Step log](docs/STEP_LOG.md) | What we did at each step, how, why, and the result |
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the references and diagnostic, interpret outputs, and log later experiments |
 
 ## Run the references
@@ -23,7 +25,7 @@ python scripts/interface_diagnostic.py --config configs/interface_diagnostic.jso
 python scripts/poisson_1d.py --config configs/poisson_1d.json --output runs/poisson_1d.csv
 ```
 
-The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies, run the 2D experiment, and run all seven tests. The [reproduction guide](docs/REPRODUCIBILITY.md) links to the checked outputs and explains the scope of the experiments.
+The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies and run the 2D experiment. The [fixed budget guide](docs/FIXED_BUDGETS_2D.md) gives the sweep and nine-test commands. The [reproduction guide](docs/REPRODUCIBILITY.md) links to the checked outputs and explains the scope of the experiments.
 
 ## Collaborating
 
