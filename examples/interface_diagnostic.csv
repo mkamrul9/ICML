@@ -1,0 +1,37 @@
+case,policy,retained_modes,payload_bytes,one_based_modes,relative_trace_l2_error,relative_field_energy_error
+smooth_balanced,low_modes,1,16,1,0.3056231706,0.4124366126
+smooth_balanced,largest_magnitude,1,16,1,0.3056231706,0.4124366126
+smooth_balanced,energy_oracle,1,16,1,0.3056231706,0.4124366126
+smooth_balanced,low_modes,2,28,1 2,0.1086831148,0.1805156669
+smooth_balanced,largest_magnitude,2,28,1 2,0.1086831148,0.1805156669
+smooth_balanced,energy_oracle,2,28,1 2,0.1086831148,0.1805156669
+smooth_balanced,low_modes,4,52,1 2 3 4,0.02189950864,0.04622254331
+smooth_balanced,largest_magnitude,4,52,1 2 3 4,0.02189950864,0.04622254331
+smooth_balanced,energy_oracle,4,52,1 2 3 4,0.02189950864,0.04622254331
+smooth_balanced,low_modes,8,100,1 2 3 4 5 6 7 8,0,0
+smooth_balanced,largest_magnitude,8,100,1 2 3 4 5 6 7 8,0,0
+smooth_balanced,energy_oracle,8,100,1 2 3 4 5 6 7 8,0,0
+mixed_modes_balanced,low_modes,1,16,1,0.757097587,0.921017281
+mixed_modes_balanced,largest_magnitude,1,16,1,0.757097587,0.921017281
+mixed_modes_balanced,energy_oracle,1,16,5,0.8088815566,0.660616589
+mixed_modes_balanced,low_modes,2,28,1 2,0.6477249328,0.8646993324
+mixed_modes_balanced,largest_magnitude,2,28,1 5,0.4769550596,0.5335607834
+mixed_modes_balanced,energy_oracle,2,28,5 8,0.7655069259,0.5082257487
+mixed_modes_balanced,low_modes,4,52,1 2 3 4,0.6435934649,0.861474303
+mixed_modes_balanced,largest_magnitude,4,52,1 2 5 8,0.07448786591,0.07744899672
+mixed_modes_balanced,energy_oracle,4,52,1 2 5 8,0.07448786591,0.07744899672
+mixed_modes_balanced,low_modes,8,100,1 2 3 4 5 6 7 8,0,0
+mixed_modes_balanced,largest_magnitude,8,100,1 2 3 4 5 6 7 8,0,0
+mixed_modes_balanced,energy_oracle,8,100,1 2 3 4 5 6 7 8,0,0
+mixed_modes_contrast,low_modes,1,16,1,0.757097587,0.8615492804
+mixed_modes_contrast,largest_magnitude,1,16,1,0.757097587,0.8615492804
+mixed_modes_contrast,energy_oracle,1,16,5,0.8088815566,0.7234365795
+mixed_modes_contrast,low_modes,2,28,1 2,0.6477249328,0.7939214411
+mixed_modes_contrast,largest_magnitude,2,28,1 5,0.4769550596,0.5153907713
+mixed_modes_contrast,energy_oracle,2,28,1 5,0.4769550596,0.5153907713
+mixed_modes_contrast,low_modes,4,52,1 2 3 4,0.6435934649,0.7907036169
+mixed_modes_contrast,largest_magnitude,4,52,1 2 5 8,0.07448786591,0.07388989963
+mixed_modes_contrast,energy_oracle,4,52,1 2 5 8,0.07448786591,0.07388989963
+mixed_modes_contrast,low_modes,8,100,1 2 3 4 5 6 7 8,0,0
+mixed_modes_contrast,largest_magnitude,8,100,1 2 3 4 5 6 7 8,0,0
+mixed_modes_contrast,energy_oracle,8,100,1 2 3 4 5 6 7 8,0,0

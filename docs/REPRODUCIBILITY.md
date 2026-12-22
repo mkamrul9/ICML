@@ -1,0 +1,41 @@
+# Reproduction guide
+
+## Current artifact
+
+The executable diagnostic is a deterministic analytical experiment with three synthetic traces, four mode budgets and three policies. It has no third-party dependencies. It was verified on Windows with CPU Python 3.14.0. Python 3.11 or newer is supported by the code.
+
+From the repository root:
+
+~~~sh
+python scripts/interface_diagnostic.py --config configs/interface_diagnostic.json --output runs/interface_diagnostic.csv
+python -m unittest discover -s scripts -p "test_*.py"
+~~~
+
+Expect 36 data rows and three passing tests. Compare the run against [the committed example](../examples/interface_diagnostic.csv). Numerical comparisons should allow floating-point rounding at the printed precision. The tests cover independent quadrature of the field energy, the encoding and decoding of signed coefficients with mode indices, and the difference between trace and field error rankings.
+
+## What the diagnostic calculates
+
+Each subdomain is a strip of width L and unit height with constant positive conductivity a. Set the three outer edges of a strip to zero and prescribe the interface trace using sqrt(2) sin(n π y) modes. Using the coordinate x from the strip's outer edge to its interface, each trace coefficient multiplies sinh(n π x) / sinh(n π L) inside the strip. Orthogonality and integration by parts give the squared energy of a trace error coefficient e_n as a n π coth(n π L) e_n² in that strip. Add the energies over the two strips and take the square root. Relative trace error uses the ordinary L2 norm on the interface. Relative field energy error uses the conductivity-weighted gradient norm on the two extensions.
+
+The reference trace is a fixed, known input used to evaluate the encoder. Prescribing a trace does not enforce balance of the two outward fluxes. The calculation models how a trace perturbation propagates into two local harmonic extensions. It excludes inverse recovery, neural optimization, iterative convergence, and the cost of learning an interface basis.
+
+The format uses one unsigned 32-bit count and, per retained mode, an unsigned 32-bit mode index and a 64-bit float. For k retained modes the reported payload is exactly 4 + 12k bytes in one direction, measured from the serialized message. All three policies use the same format. In a deployed fixed-basis policy the indices could be implicit. The example excludes network framing, versioning, basis negotiation and replies. Include those costs for later comparisons where they are part of the protocol.
+
+## Verified example
+
+For the balanced mixed-mode case, the 28-byte magnitude policy keeps modes 1 and 5 and gives relative field energy error 0.5336. The energy oracle keeps 5 and 8 and gives 0.5082 at the same encoded size, while relative trace L2 error increases from 0.4770 to 0.7655. The smooth case has identical rankings at that budget. In the contrasting two-strip case, the oracle and magnitude policy select the same two modes. The oracle has access to the complete reference trace and exact weights, so the result is a demonstration of the metric trade-off. A distributed allocation rule would need a separate comparison.
+
+## Record for future training runs
+
+Store versioned configurations and generation scripts in the repository, with training outputs in ignored `runs/`. When the first training entry point is added, include its environment lock, Python and framework versions, and a CPU smoke configuration. Use local generated sensors for the reference tasks. For imported datasets or baselines, record origin, version, license, checksum and exact preprocessing or integration steps. Save per-run provenance alongside the metrics.
+
+| Record | Minimum information |
+| --- | --- |
+| Code and config | Git revision, dirty working tree flag, exact command, config digest and resolved config |
+| Task and split | Geometry, PDE and coefficient field, generator version, separate split and noise seeds, reference solver tolerance, train/validation/test sensor access |
+| Training | Method, model architecture and parameter count, initialization seed, optimizer and settings, local steps, stopping policy and dependency lock |
+| Compute | Device, framework version, numeric precision, local work counters and measured wall time |
+| Communication | Individual payload bytes with direction, message type and endpoints, setup costs, total bytes and rounds |
+| Evaluation | Per-seed field, sensor, source and interface errors, reference provenance and result aggregation command |
+
+Keep the tables and plots derivable from immutable run artifacts and scripts. For the final paper, rerun the documented command from a clean checkout and compare reported figures with outputs from a second machine or coworker.

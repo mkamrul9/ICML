@@ -1,0 +1,23 @@
+{
+  "retained_modes": [1, 2, 4, 8],
+  "cases": [
+    {
+      "name": "smooth_balanced",
+      "widths": [0.5, 0.5],
+      "conductivities": [1.0, 1.0],
+      "trace_coefficients": [1.0, -0.3, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002]
+    },
+    {
+      "name": "mixed_modes_balanced",
+      "widths": [0.5, 0.5],
+      "conductivities": [1.0, 1.0],
+      "trace_coefficients": [1.0, -0.6, 0.1, 0.05, 0.9, 0.02, 0.01, -0.4]
+    },
+    {
+      "name": "mixed_modes_contrast",
+      "widths": [0.15, 0.85],
+      "conductivities": [25.0, 1.0],
+      "trace_coefficients": [1.0, -0.6, 0.1, 0.05, 0.9, 0.02, 0.01, -0.4]
+    }
+  ]
+}

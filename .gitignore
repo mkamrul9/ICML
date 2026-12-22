@@ -1,0 +1,28 @@
+# Local data, output, and training state
+/runs/
+/data/
+/checkpoints/
+/scratch/
+*.pt
+*.pth
+*.ckpt
+
+# Local credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

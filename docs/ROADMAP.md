@@ -1,0 +1,42 @@
+# Research roadmap
+
+The project studies a trade-off in one setting first: how regional sites doing inverse PDE reconstruction divide a fixed budget between improving their local solutions and exchanging interface information. The [literature review](LITERATURE.md) and [problem definition](RESEARCH_GAP.md) record the rationale and the closest alternatives. Durations below are planning estimates in working days.
+
+| Order and estimate | Work and output | Evidence to continue |
+| --- | --- | --- |
+| 0 · Completed | Repository, documented search and gap assessment, reproduction guide, and executable two-strip interface diagnostic. | Coworker can re-run the diagnostic locally and trace each proposed claim to the relevant prior work. |
+| 1 · 3–5 days | Compare the proposed equations against the closest estimators, port methods, inverse solvers, and delayed PECANN exchanges. Record source version and equation, inputs, computable quantities and communication assumptions for each. Finish a one-page claim and falsification table. | Identify a technical difference that matters under the same information constraint. If an existing method subsumes the idea, narrow or change the claim before implementing an allocator. |
+| 2 · 5–8 days | Build a centralized reference and a full-trace decomposed reference for regularized elliptic source identification. Start with 1D Poisson and two clients. Add a 2D manufactured solution with a straight interface and known flux. Document the inverse basis, sensor design, regularization and reference mesh. | Validate the energy and flux conventions and check that the centralized and full-trace decomposed numerical solvers agree to solver tolerance at the same discrete objective. Show independent mesh-refinement or analytic-reference checks. |
+| 3 · 5–10 days | Implement the baseline matrix below, including compressed fixed policies. Replicate a FedPINN example with the upstream configuration and then adapt it to the same local sensor access as the prototype. Record upstream revisions, constraints, runtime and deviations. | Produce a stable accuracy–bytes–work comparison. Confirm there is a regime where local error dominates and another where interface error dominates, or revise the research question. |
+| 4 · 7–15 days | Derive and test the locally computable error estimates and allocation rule. Evaluate the bound or proxy against the exact quadratic oracle. Freeze the evaluation config, budgets, seed list and held-out task instances before the final sweep. | New estimate or limitation relative to close prior work, and an improvement over tuned fixed policies that survives accounting for probes, headers, setup and local work. |
+| 5 · 10–20 days | Stress-test across sensor and compute imbalance, coefficient contrast, region count and many trace modes. Run the same comparison with fixed-feature PINNs, then optional nonlinear local PINNs. Compile all outcomes, including unsuccessful cases and compute measurements. | Results hold on more than the simple diagnostic. Comparisons use the same data access, budget accounting and comparable tuning; uncertainty and failure regimes are visible. |
+| 6 · 5–10 days | Write and audit the paper. Recreate tables and plots from a fresh checkout and hand the repo to a coworker for independent reproduction. Match claims to the proof or experiment and prepare supplementary files. | Coauthor can reproduce the principal figure and trace each claim to evidence. Submit when the proof, comparisons and artifact are ready. |
+
+## Experiment protocol to freeze after Stage 3
+
+| Role | Initial comparison |
+| --- | --- |
+| Pooled reference | Centralized numerical inverse solution to the same regularized problem. Add a centralized PINN for neural comparisons. Treat pooled access as a reference and disclose the extra data access. |
+| Local reference | Independent regional models with a declared provisional artificial boundary condition. |
+| Standard federation | Shared-model FedAvg/FedPINN and one strong drift-aware or curvature-aware comparator where appropriate. Report trainable parameters and its message accounting. |
+| Strong interface baseline | Full-trace classical Schur solver and tuned fixed-cadence interface solver. Add a delayed PECANN-style exchange for the neural comparison and identify any differences from the published method. |
+| Limited interface budget | Fixed low-mode and magnitude-based truncation, a spectral or POD port, quantization where relevant, and independently tuned communication cadence and local solve tolerances. Include an offline error-balanced oracle if attainable. |
+| Ablations | Same local models and initial conditions with adaptive bytes only, adaptive local solves only, and both. Run equal-byte and equal-local-work comparisons and count all setup and auxiliary messages. |
+
+Use 1D for feasibility and diagnostics. Use 2D spatially variable material properties and sparse sensor observations as the main test. Start with two regions and add four and eight after the two-region reference is stable. Cross a balanced and a deliberately imbalanced sensor placement with low and high contrast and at least two noise levels. Use crossed or staged sweeps to fit the compute budget. Select budgets using development instances, then run a predeclared held-out set with at least five paired seeds where methods are stochastic. Add a public or realistic geometry if the synthetic tests support the claim. Burgers is optional because it changes the proof setting and addresses a different physical mechanism.
+
+The primary result is global relative field error against bytes transmitted, at matched local work. Also report energy error, source reconstruction error or identifiability limits, held-out sensor RMSE, interface value and flux mismatch, total local iterations or residual evaluations, model size, total runtime and time or bytes to a declared accuracy target. Report per-seed data and paired differences, with uncertainty across held-out tasks. For sparse communication, count index, value, scale, version and per-message fields, transfers in both directions and setup traffic. Where the run is simulated, report encoded payload and local wall time, and reserve network latency or bandwidth claims for measured network experiments.
+
+## Compute and venue
+
+The diagnostic runs with standard-library Python on a CPU. Stage 2 should start locally. Measure training time and memory on the smallest neural experiment before scheduling the full sweep. Kaggle or another GPU runtime is optional and can use the same experiment entry point once the training environment is pinned.
+
+ICML 2027 lists January 14, 2027 at 11:59 p.m. AoE for abstracts and January 22, 2027 at 11:59 p.m. AoE for papers. It suggests that authors create their OpenReview accounts by December 31, 2026 AoE. The estimates above make the 2027 main track a stretch for a new project with no prior implementation. Use the evidence milestones to decide when to submit, and confirm anonymization and artifact rules for the intended cycle. [ICML 2027 call for papers](https://icml.cc/Conferences/2027/CallForPapers).
+
+## Decision log
+
+| Date | Decision and rationale |
+| --- | --- |
+| 2026-12-22 | Begin with geographically partitioned inverse diffusion and known local conductivity. The regional data restriction gives a concrete use for federation, and an inverse source problem with a fixed basis gives an exact quadratic reference. |
+| 2026-12-22 | Prioritize interface representation and local solve fidelity. Generic interface exchange, adaptive interface conditions and error balancing each have close antecedents documented in the review. |
+| 2026-12-22 | Keep the current diagnostic independent of neural frameworks. Establish the sign conventions, energy weighting and payload unit with a small analytical case before committing to a training stack. |
