@@ -2,6 +2,8 @@
 
 ## Current artifacts
 
+The [local-first widening guide](ADAPTIVE_LOCAL_FIRST.md) uses the existing hard-case configuration and caps to compare guarded reuse, the original reuse policy, and the fixed controls. It links to the paired errors, traffic totals and logged widening decisions.
+
 The [harder 2D benchmark guide](POISSON_2D_HARD.md) defines the 192-coefficient local blocks, fine-grid reference, setup-aware caps and CPU timing command. It links to the equality checks, per-fit results, decision traces and matched comparisons. The timing command reports nondeterministic wall time separately from the checked CSVs.
 
 The [adaptive interface reuse guide](ADAPTIVE_INTERFACE_REUSE.md) reproduces cached uploads and their comparison against the full-upload controller at the original caps. It explains when entries remain valid and links to per-fit, per-decision, summary and paired comparison outputs.
@@ -10,7 +12,7 @@ The [adaptive budget guide](ADAPTIVE_2D.md) reproduces the local-work versus int
 
 The [coefficient-informed basis guide](COEFFICIENT_PORTS_2D.md) reproduces fixed port construction and compares the original policies at matched per-fit payloads and total byte caps. It links to the checked results, setup spectrum and cap comparison. Its optional timing flag reports local setup latency separately from the deterministic outputs.
 
-The [variable conductivity guide](POISSON_2D_MODULATED.md) runs the same 2D inverse solvers and fixed budgets with material properties varying along the interface. It documents the nested forward reference, pooled agreement checks, and four checked CSVs. Run the full repository test suite after installing the pinned 2D dependencies. It contains 24 tests.
+The [variable conductivity guide](POISSON_2D_MODULATED.md) runs the same 2D inverse solvers and fixed budgets with material properties varying along the interface. It documents the nested forward reference, pooled agreement checks, and four checked CSVs. Run the full repository test suite after installing the pinned 2D dependencies. It contains 29 tests.
 
 The [fixed budget guide](FIXED_BUDGETS_2D.md) gives the CPU commands, definitions of byte and local work counts, and the scope of the fixed-precision, fixed-mode and inexact-elimination controls. Compare the run with [all seeds](../examples/poisson_2d_fixed_budgets.csv) and the [noisy contrast summary](../examples/poisson_2d_fixed_budgets_summary.csv).
 

@@ -40,6 +40,13 @@ REUSE_COMPARISON_FIELDS = (
     "snapshot_median_field_error_to_pooled", "reuse_median_field_error_to_pooled",
     "fixed_jacobi_median_field_error_to_pooled", "fixed_all_median_field_error_to_pooled",
 )
+LOCAL_FIRST_COMPARISON_FIELDS = (
+    *SCENARIO, "family", "previous_total_bytes", "local_first_total_bytes",
+    "local_first_path_upload_bytes_avoided", "previous_total_local_products",
+    "local_first_total_local_products", "previous_median_field_error_to_pooled",
+    "local_first_median_field_error_to_pooled", "fixed_jacobi_median_field_error_to_pooled",
+    "fixed_all_median_field_error_to_pooled",
+)
 
 
 @dataclass(frozen=True)
@@ -233,7 +240,31 @@ def choose_action(actions, scores, remaining):
     return max(actions, key=priority)
 
 
-def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False):
+def choose_local_first(states, point, actions, spent, cap):
+    """Require fresh evidence that the interface matters before widening it."""
+    choices = {action[0]: action for action in actions}
+    local, port = choices.get("local"), choices.get("port")
+    no_probe = Cost(0, 0)
+    if port is None:
+        return local, None, None, no_probe, "one_affordable"
+    price = probe_cost(states, point.rank, port[1])
+    if not all((spent + price + action[3]).fits(cap) for action in actions):
+        reason = "local_without_probe" if local is not None else "widening_unverified"
+        return local, None, None, no_probe, reason
+
+    local_score, port_score, probe = probe_scores(states, point, port[1])
+    if max(local_score, port_score) <= 1e-12:
+        return None, local_score, port_score, probe, "small_proxies"
+    if local_score >= port_score:
+        reason = "local_dominates" if local is not None else "local_needed_unaffordable"
+        return local, local_score, port_score, probe, reason
+
+    remaining = Cost(cap.bytes - spent.bytes - probe.bytes, cap.products - spent.products - probe.products)
+    chosen = choose_action(actions, {"local": local_score, "port": port_score}, remaining)
+    return chosen, local_score, port_score, probe, "score_per_budget"
+
+
+def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False, local_first=False):
     """Run one fit. Decisions see local probes and caps, never a pooled solution."""
     q, m = family.basis.shape[0], len(systems[0].d)
     rank, iterations = family.ranks[0], steps[0]
@@ -261,7 +292,13 @@ def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False):
         local_score, port_score = None, None
         probe = Cost(0, 0)
         decision = "one_affordable"
-        if len(actions) == 2:
+        if local_first:
+            selected, local_score, port_score, probe, decision = choose_local_first(states, point, actions, spent, cap)
+            spent += probe
+            if selected is None:
+                history.append(Decision("stop", r, s, spent, probe, local_score, port_score, decision))
+                return point, spent, history
+        elif len(actions) == 2:
             price = probe_cost(states, r, next_rank)
             if all((spent + price + action[3]).fits(cap) for action in actions):
                 local_score, port_score, probe = probe_scores(states, point, next_rank)
@@ -357,7 +394,7 @@ def prepare_fits(case, problem):
         yield seed, pooled, systems
 
 
-def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False):
+def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False, local_first=False):
     problem = prepare_case(case, modes)
     families, policies, fixed_setup = build_policies(problem, modes, ranks)
     fixed = summarize_fixed(case, problem, policies, steps, fixed_setup,
@@ -376,7 +413,8 @@ def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False):
                     per_fit = Cost((cap.bytes - family.setup.bytes) // horizon,
                                    (cap.products - family.setup.products) // horizon)
                     for seed, pooled, systems in fits:
-                        run = run_adaptive(problem.regions, systems, family, steps, per_fit, reuse_blocks)
+                        run = run_adaptive(problem.regions, systems, family, steps, per_fit,
+                                           reuse_blocks, local_first)
                         if run is None:
                             break
                         point, spent, trace = run
@@ -416,22 +454,22 @@ def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False):
     return runs, log, summary
 
 
-def compare_reuse(snapshot, reuse, runs):
-    """Join paired scenarios and report upload savings on the realized reuse paths."""
-    snapshot_rows = {row[:4]: dict(zip(SUMMARY_FIELDS, row, strict=True)) for row in snapshot}
+def compare_protocols(baseline, candidate, runs):
+    """Join paired scenarios and report upload savings on the candidate's paths."""
+    baseline_rows = {row[:4]: dict(zip(SUMMARY_FIELDS, row, strict=True)) for row in baseline}
     savings = {}
     for row in runs:
         savings.setdefault(row[:4], []).append(row[-1])
-    for values in reuse:
+    for values in candidate:
         row = dict(zip(SUMMARY_FIELDS, values, strict=True))
         key = values[:4]
         if not row["comparison"].startswith("adaptive"):
-            if row != snapshot_rows[key]:
+            if row != baseline_rows[key]:
                 raise ArithmeticError("A fixed control changed between protocols.")
             continue
-        old = snapshot_rows[key]
-        fixed_jacobi = snapshot_rows[(*values[:3], "fixed_jacobi")]
-        fixed_all = snapshot_rows[(*values[:3], "fixed_all")]
+        old = baseline_rows[key]
+        fixed_jacobi = baseline_rows[(*values[:3], "fixed_jacobi")]
+        fixed_all = baseline_rows[(*values[:3], "fixed_all")]
         avoided = row["fit_count"] * np.mean(savings[key]) if key in savings else None
         yield (*key, old["total_bytes"], row["total_bytes"], avoided,
                old["total_local_products"], row["total_local_products"],
@@ -449,7 +487,11 @@ def main():
     parser.add_argument("--output-stem", default="poisson_2d_adaptive")
     parser.add_argument("--reuse-interface-blocks", action="store_true",
                         help="Retain Schur entries on width increases and compare against full refreshes.")
+    parser.add_argument("--local-first", action="store_true",
+                        help="Require a fresh probe before widening and compare with the prior reuse policy.")
     args = parser.parse_args()
+    if args.local_first and not args.reuse_interface_blocks:
+        parser.error("--local-first requires --reuse-interface-blocks for the paired comparison.")
     config, budgets, ports, settings = [
         json.loads(path.read_text(encoding="utf-8"))
         for path in (args.config, args.budgets, args.ports, args.adaptive)
@@ -458,15 +500,19 @@ def main():
     ranks = sorted(set(budgets["low_mode_counts"] + ports["extra_matched_ranks"]))
     steps = sorted(budgets["local_jacobi_steps"])
     modes = np.array(config["modes"])
-    runs, log, summary = run_sweep(case, modes, ranks, steps, settings, args.reuse_interface_blocks)
+    runs, log, summary = run_sweep(case, modes, ranks, steps, settings,
+                                   args.reuse_interface_blocks, args.local_first)
     fit_fields, trace_fields, stem = FIT_FIELDS, TRACE_FIELDS, args.output_stem
     if args.reuse_interface_blocks:
         stem += "_reuse"
         fit_fields += ("reuse_expansions", "upload_bytes_avoided")
         trace_fields += ("upload_bytes_avoided_this_decision",)
-        _, _, snapshot = run_sweep(case, modes, ranks, steps, settings)
-        comparison = list(compare_reuse(snapshot, summary, runs))
-        write_csv(args.output_dir / f"{stem}_comparison.csv", REUSE_COMPARISON_FIELDS, comparison)
+        if args.local_first:
+            stem += "_local_first"
+        _, _, baseline = run_sweep(case, modes, ranks, steps, settings, reuse_blocks=args.local_first)
+        comparison = list(compare_protocols(baseline, summary, runs))
+        fields = LOCAL_FIRST_COMPARISON_FIELDS if args.local_first else REUSE_COMPARISON_FIELDS
+        write_csv(args.output_dir / f"{stem}_comparison.csv", fields, comparison)
     for suffix, fields, rows in (("fits", fit_fields, runs), ("decisions", trace_fields, log),
                                   ("summary", SUMMARY_FIELDS, summary)):
         write_csv(args.output_dir / f"{stem}_{suffix}.csv", fields, rows)

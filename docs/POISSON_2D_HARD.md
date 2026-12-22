@@ -15,7 +15,7 @@ python scripts/profile_poisson_2d_local.py --case configs/poisson_2d_modulated.j
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS use export OPENBLAS_NUM_THREADS=1. Expect 24 passing tests and these checked outputs:
+On Linux or macOS use export OPENBLAS_NUM_THREADS=1. Expect a passing repository test suite and these checked outputs:
 
 | Output | Contents |
 | --- | --- |
@@ -24,6 +24,8 @@ On Linux or macOS use export OPENBLAS_NUM_THREADS=1. Expect 24 passing tests and
 | [Summary](../examples/poisson_2d_hard_adaptive_reuse_summary.csv) and [paired comparison](../examples/poisson_2d_hard_adaptive_reuse_comparison.csv) | 120 cap rows and 60 paired comparison rows, 42 of which are feasible |
 
 The profile command prints measured CPU times separately from the deterministic CSVs. Run it without other CPU-intensive commands if comparing timings.
+
+The [local-first rerun](ADAPTIVE_LOCAL_FIRST.md) fixes the widening decision exposed below and compares it under the same caps.
 
 ## Why the local solves are harder
 

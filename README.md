@@ -2,7 +2,7 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
-The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that can reuse transmitted interface blocks. The larger 2D case makes local solves more expensive and exposes a failure of the current adaptive fallback. Fixed policies gave the lowest error under the tested caps.
+The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that can reuse transmitted interface blocks. A local-first guard fixes premature widening on the larger 2D benchmark. Fixed policies still match or beat the guarded controller under the tested caps.
 
 | Start here | What it answers |
 | --- | --- |
@@ -18,6 +18,7 @@ The project has reproducible numerical references for 1D and 2D inverse Poisson,
 | [Adaptive budget experiment](docs/ADAPTIVE_2D.md) | The controller, decision log, setup accounting and comparison with the fixed controls |
 | [Adaptive interface reuse](docs/ADAPTIVE_INTERFACE_REUSE.md) | Incremental uploads, numerical equivalence checks and results under the original caps |
 | [Harder 2D benchmark](docs/POISSON_2D_HARD.md) | A larger inverse block, CPU solve timing and equal-budget comparisons including setup |
+| [Local-first widening guard](docs/ADAPTIVE_LOCAL_FIRST.md) | The corrected fallback, hard-case regression checks and matched fixed controls |
 | [Step log](docs/STEP_LOG.md) | What we did at each step, how, why, and the result |
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the references and diagnostic, interpret outputs, and log later experiments |
 
@@ -30,7 +31,7 @@ python scripts/interface_diagnostic.py --config configs/interface_diagnostic.jso
 python scripts/poisson_1d.py --config configs/poisson_1d.json --output runs/poisson_1d.csv
 ```
 
-The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies and run the 2D experiment. The [reproduction guide](docs/REPRODUCIBILITY.md) links to each sweep, the 24-test command and the checked outputs.
+The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies and run the 2D experiment. The [reproduction guide](docs/REPRODUCIBILITY.md) links to each sweep, the 29-test command and the checked outputs.
 
 ## Collaborating
 
