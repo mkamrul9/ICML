@@ -12,6 +12,7 @@ import numpy as np
 from poisson_2d import join_regions, local_system, make_sensors, pack_summary, pooled_fit, prepare_case, write_csv
 from poisson_2d_coefficient_ports import LABEL, coefficient_setup
 from poisson_2d_fixed_budgets import FIELDS, evaluate_policies, exchange, interface_policies, sine_basis
+from poisson_2d_interface_cache import InterfaceCache, encode_upload, is_expansion, packed_values
 
 
 CONTROL = struct.Struct("!HH")
@@ -32,6 +33,12 @@ SUMMARY_FIELDS = (
     *SCENARIO, "comparison", "policy", "rank", "local_steps", "setup_bytes",
     "total_bytes", "total_local_products", "median_field_error_to_pooled",
     "median_field_error_to_reference", "max_full_flux_residual_inf",
+)
+REUSE_COMPARISON_FIELDS = (
+    *SCENARIO, "family", "snapshot_total_bytes", "reuse_total_bytes",
+    "reuse_path_upload_bytes_avoided", "snapshot_total_local_products", "reuse_total_local_products",
+    "snapshot_median_field_error_to_pooled", "reuse_median_field_error_to_pooled",
+    "fixed_jacobi_median_field_error_to_pooled", "fixed_all_median_field_error_to_pooled",
 )
 
 
@@ -155,27 +162,38 @@ class Decision(NamedTuple):
     local_score: float | None
     port_score: float | None
     reason: str
+    upload_bytes_avoided: int = 0
 
     def csv_row(self):
         return (self.action, self.rank, self.steps, self.total.bytes, self.total.products,
                 self.probe.bytes, self.probe.products, self.local_score, self.port_score, self.reason)
 
 
-def checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m):
+def checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m, reuse_blocks=False):
     updates = steps * (2 * rank + 1) - previous_steps * (2 * previous_rank + 1)
-    return Cost(online_bytes(rank) + SITES * CONTROL.size,
+    retained = (SITES * 8 * packed_values(previous_rank)
+                if reuse_blocks and is_expansion(rank, steps, previous_rank, previous_steps) else 0)
+    return Cost(online_bytes(rank) + SITES * CONTROL.size - retained,
                 SITES * solve_products(q, m, rank, updates))
 
 
-def make_checkpoint(states, rank, steps, previous_rank, previous_steps):
+def make_checkpoint(states, rank, steps, previous_rank, previous_steps, cache=None):
+    if cache is not None and (cache.rank, cache.steps) != (previous_rank, previous_steps):
+        raise ValueError("Client and coordinator checkpoint state must agree.")
     command = CONTROL.pack(rank, steps)
     replies = [site.advance(*CONTROL.unpack(command)) for site in states]
     messages, elimination, updates = zip(*replies)
-    reduced, sent = exchange(messages, rank, ">f8")
+    if cache is None:
+        reduced, sent = exchange(messages, rank, ">f8")
+    else:
+        uploads = [encode_upload(message, rank, steps, previous_rank, previous_steps) for message in messages]
+        reply = cache.solve(uploads, rank, steps)
+        reduced = np.frombuffer(reply, dtype=">f8")
+        sent = sum(map(len, uploads)) + SITES * len(reply)
     z = lift_basis(states[0].basis[:, :rank]) @ reduced
     sources = np.stack([block[:, -1] - block[:, :-1] @ reduced for block in elimination])
     q, m = states[0].basis.shape[0], sources.shape[1]
-    expected = checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m)
+    expected = checkpoint_cost(rank, steps, previous_rank, previous_steps, q, m, cache is not None)
     actual = Cost(sent + SITES * len(command), sum(solve_products(q, m, rank, u) for u in updates))
     if expected != actual:
         raise ArithmeticError("Checkpoint work accounting disagrees with the cached updates.")
@@ -213,15 +231,16 @@ def choose_action(actions, scores, remaining):
     return max(actions, key=priority)
 
 
-def run_adaptive(regions, systems, family, steps, cap):
+def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False):
     """Run one fit. Decisions see local probes and caps, never a pooled solution."""
     q, m = family.basis.shape[0], len(systems[0].d)
     rank, iterations = family.ranks[0], steps[0]
-    if not checkpoint_cost(rank, iterations, 0, 0, q, m).fits(cap):
+    if not checkpoint_cost(rank, iterations, 0, 0, q, m, reuse_blocks).fits(cap):
         return None
     states = [LocalState(region, system, family.basis)
               for region, system in zip(regions, systems, strict=True)]
-    point, spent = make_checkpoint(states, rank, iterations, 0, 0)
+    cache = InterfaceCache() if reuse_blocks else None
+    point, spent = make_checkpoint(states, rank, iterations, 0, 0, cache)
     history = [Decision("initial", rank, iterations, spent, Cost(0, 0), None, None, "start")]
     while True:
         r, s = point.rank, point.steps
@@ -230,7 +249,7 @@ def run_adaptive(regions, systems, family, steps, cap):
         actions = []
         for label, target_r, target_s in (("local", r, next_steps), ("port", next_rank, s)):
             if target_r is not None and target_s is not None:
-                price = checkpoint_cost(target_r, target_s, r, s, q, m)
+                price = checkpoint_cost(target_r, target_s, r, s, q, m, reuse_blocks)
                 if (spent + price).fits(cap):
                     actions.append((label, target_r, target_s, price))
         if not actions:
@@ -258,11 +277,12 @@ def run_adaptive(regions, systems, family, steps, cap):
         else:
             selected = actions[0]
         label, rank, iterations, _ = selected
-        point, actual = make_checkpoint(states, rank, iterations, r, s)
+        point, actual = make_checkpoint(states, rank, iterations, r, s, cache)
         spent += actual
         if not spent.fits(cap):
             raise ArithmeticError("Adaptive fit exceeded its budget.")
-        history.append(Decision(label, rank, iterations, spent, probe, local_score, port_score, decision))
+        avoided = online_bytes(rank) + SITES * CONTROL.size - actual.bytes
+        history.append(Decision(label, rank, iterations, spent, probe, local_score, port_score, decision, avoided))
     history.append(Decision("stop", point.rank, point.steps, spent, Cost(0, 0), None, None, terminal))
     return point, spent, history
 
@@ -335,7 +355,7 @@ def prepare_fits(case, problem):
         yield seed, pooled, systems
 
 
-def run_sweep(case, modes, ranks, steps, settings):
+def run_sweep(case, modes, ranks, steps, settings, reuse_blocks=False):
     problem = prepare_case(case, modes)
     families, policies, fixed_setup = build_policies(problem, modes, ranks)
     fixed = summarize_fixed(case, problem, policies, steps, fixed_setup)
@@ -353,7 +373,7 @@ def run_sweep(case, modes, ranks, steps, settings):
                     per_fit = Cost((cap.bytes - family.setup.bytes) // horizon,
                                    (cap.products - family.setup.products) // horizon)
                     for seed, pooled, systems in fits:
-                        run = run_adaptive(problem.regions, systems, family, steps, per_fit)
+                        run = run_adaptive(problem.regions, systems, family, steps, per_fit, reuse_blocks)
                         if run is None:
                             break
                         point, spent, trace = run
@@ -366,13 +386,20 @@ def run_sweep(case, modes, ranks, steps, settings):
                         error = np.linalg.norm(field - pooled) / np.linalg.norm(pooled)
                         reference = np.linalg.norm(field - problem.truth) / np.linalg.norm(problem.truth)
                         rows.append((point, spent, error, reference, flux))
-                        runs.append((*scenario, family.name, seed, point.rank, point.steps,
-                                     family.setup.bytes, family.setup.products, spent.bytes, spent.products,
-                                     sum(entry.probe.bytes > 0 for entry in trace),
-                                     sum(entry.probe.bytes for entry in trace),
-                                     sum(entry.probe.products for entry in trace),
-                                     error, reference, flux))
-                        log.extend((*scenario, family.name, seed, *entry.csv_row()) for entry in trace)
+                        metrics = (*scenario, family.name, seed, point.rank, point.steps,
+                                   family.setup.bytes, family.setup.products, spent.bytes, spent.products,
+                                   sum(entry.probe.bytes > 0 for entry in trace),
+                                   sum(entry.probe.bytes for entry in trace),
+                                   sum(entry.probe.products for entry in trace), error, reference, flux)
+                        if reuse_blocks:
+                            skipped = [entry.upload_bytes_avoided for entry in trace if entry.upload_bytes_avoided]
+                            metrics += (len(skipped), sum(skipped))
+                        runs.append(metrics)
+                        for entry in trace:
+                            action = entry.csv_row()
+                            if reuse_blocks:
+                                action += (entry.upload_bytes_avoided,)
+                            log.append((*scenario, family.name, seed, *action))
                     if rows:
                         summary.append((
                             *scenario, family.name, family.name, None, None, family.setup.bytes,
@@ -386,6 +413,29 @@ def run_sweep(case, modes, ranks, steps, settings):
     return runs, log, summary
 
 
+def compare_reuse(snapshot, reuse, runs):
+    """Join paired scenarios and report upload savings on the realized reuse paths."""
+    snapshot_rows = {row[:4]: dict(zip(SUMMARY_FIELDS, row, strict=True)) for row in snapshot}
+    savings = {}
+    for row in runs:
+        savings.setdefault(row[:4], []).append(row[-1])
+    for values in reuse:
+        row = dict(zip(SUMMARY_FIELDS, values, strict=True))
+        key = values[:4]
+        if not row["comparison"].startswith("adaptive"):
+            if row != snapshot_rows[key]:
+                raise ArithmeticError("A fixed control changed between protocols.")
+            continue
+        old = snapshot_rows[key]
+        fixed_jacobi = snapshot_rows[(*values[:3], "fixed_jacobi")]
+        fixed_all = snapshot_rows[(*values[:3], "fixed_all")]
+        avoided = row["fit_count"] * np.mean(savings[key]) if key in savings else None
+        yield (*key, old["total_bytes"], row["total_bytes"], avoided,
+               old["total_local_products"], row["total_local_products"],
+               old["median_field_error_to_pooled"], row["median_field_error_to_pooled"],
+               fixed_jacobi["median_field_error_to_pooled"], fixed_all["median_field_error_to_pooled"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -393,6 +443,8 @@ def main():
     parser.add_argument("--ports", type=Path, required=True)
     parser.add_argument("--adaptive", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--reuse-interface-blocks", action="store_true",
+                        help="Retain Schur entries on width increases and compare against full refreshes.")
     args = parser.parse_args()
     config, budgets, ports, settings = [
         json.loads(path.read_text(encoding="utf-8"))
@@ -401,10 +453,19 @@ def main():
     case = next(case for case in config["cases"] if case["name"] == settings["case"])
     ranks = sorted(set(budgets["low_mode_counts"] + ports["extra_matched_ranks"]))
     steps = sorted(budgets["local_jacobi_steps"])
-    runs, log, summary = run_sweep(case, np.array(config["modes"]), ranks, steps, settings)
-    for suffix, fields, rows in (("fits", FIT_FIELDS, runs), ("decisions", TRACE_FIELDS, log),
+    modes = np.array(config["modes"])
+    runs, log, summary = run_sweep(case, modes, ranks, steps, settings, args.reuse_interface_blocks)
+    fit_fields, trace_fields, stem = FIT_FIELDS, TRACE_FIELDS, "poisson_2d_adaptive"
+    if args.reuse_interface_blocks:
+        stem += "_reuse"
+        fit_fields += ("reuse_expansions", "upload_bytes_avoided")
+        trace_fields += ("upload_bytes_avoided_this_decision",)
+        _, _, snapshot = run_sweep(case, modes, ranks, steps, settings)
+        comparison = list(compare_reuse(snapshot, summary, runs))
+        write_csv(args.output_dir / f"{stem}_comparison.csv", REUSE_COMPARISON_FIELDS, comparison)
+    for suffix, fields, rows in (("fits", fit_fields, runs), ("decisions", trace_fields, log),
                                   ("summary", SUMMARY_FIELDS, summary)):
-        write_csv(args.output_dir / f"poisson_2d_adaptive_{suffix}.csv", fields, rows)
+        write_csv(args.output_dir / f"{stem}_{suffix}.csv", fields, rows)
 
 
 if __name__ == "__main__":

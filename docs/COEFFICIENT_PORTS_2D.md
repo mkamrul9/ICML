@@ -13,7 +13,7 @@ python scripts/poisson_2d_coefficient_ports.py --config configs/poisson_2d_modul
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The [comparison config](../configs/poisson_2d_coefficient_ports.json) adds ranks 5 and 6 to provide matched sine controls and declares the byte caps and reuse counts. The run produces [612 per-seed fits](../examples/poisson_2d_coefficient_ports_fits.csv), a [102-row noisy-case summary](../examples/poisson_2d_coefficient_ports_summary.csv), the [12-row setup spectrum](../examples/poisson_2d_coefficient_ports_spectrum.csv) and a [21-row total-byte comparison](../examples/poisson_2d_coefficient_ports_caps.csv). Expect 18 passing tests. The optional timing prints separately from the deterministic CSVs.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The [comparison config](../configs/poisson_2d_coefficient_ports.json) adds ranks 5 and 6 to provide matched sine controls and declares the byte caps and reuse counts. The run produces [612 per-seed fits](../examples/poisson_2d_coefficient_ports_fits.csv), a [102-row noisy-case summary](../examples/poisson_2d_coefficient_ports_summary.csv), the [12-row setup spectrum](../examples/poisson_2d_coefficient_ports_spectrum.csv) and a [21-row total-byte comparison](../examples/poisson_2d_coefficient_ports_caps.csv). The repository test suite should pass. The optional timing prints separately from the deterministic CSVs.
 
 ## Construction and setup cost
 

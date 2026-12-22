@@ -13,7 +13,7 @@ python scripts/poisson_2d_adaptive.py --config configs/poisson_2d_modulated.json
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The checked run used Python 3.14.0 on Windows with NumPy 2.3.4 and SciPy 1.17.1. Use the virtual environment interpreter if appropriate. Expect [180 feasible adaptive fits](../examples/poisson_2d_adaptive_fits.csv), [1,308 decisions and stops](../examples/poisson_2d_adaptive_decisions.csv), a [96-row cap comparison](../examples/poisson_2d_adaptive_summary.csv), and 18 passing tests. Blank adaptive rows in the summary indicate that setup and the first checkpoint could not fit under the caps.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The checked run used Python 3.14.0 on Windows with NumPy 2.3.4 and SciPy 1.17.1. Use the virtual environment interpreter if appropriate. Expect [180 feasible adaptive fits](../examples/poisson_2d_adaptive_fits.csv), [1,308 decisions and stops](../examples/poisson_2d_adaptive_decisions.csv), a [96-row cap comparison](../examples/poisson_2d_adaptive_summary.csv), and 21 passing tests. Blank adaptive rows in the summary indicate that setup and the first checkpoint could not fit under the caps.
 
 ## Controller
 
@@ -47,4 +47,4 @@ Both variants acted on the scores: 495 scored decisions advanced local work and 
 
 At the 13,440-byte cap the adaptive coefficient controller stops at two modes and 64 steps in all five fits, using 13,048 bytes including setup. Each fit spends 288 bytes on probes plus the cost of repeated solves. The fixed rank-five control uses 13,360 bytes including setup and sends a larger port once. At the 46,920-byte cap adaptation reaches rank six and 128 steps and uses 43,808 bytes. The fixed direct rank-six policy already reaches roundoff at 15,888 bytes over five fits. The six-dimensional source space and three-variable local blocks make the direct fixed policy strong.
 
-The experiment supplies a negative result for this checkpoint policy. It separates local and interface errors, but its decisions and retransmissions consume resources that the fixed policies spend on a wider single exchange or a direct solve. A follow-up can test reuse of already transmitted blocks and a setting where local solves are materially more expensive. Preserve the charged probe and setup counts so any improvement can be attributed to the change.
+The experiment supplies a negative result for this checkpoint policy. It separates local and interface errors, but its decisions and retransmissions consume resources that the fixed policies spend on a wider single exchange or a direct solve. The [block reuse experiment](ADAPTIVE_INTERFACE_REUSE.md) measures how much traffic and error can be reduced by retaining unchanged entries, with the same setup and probe accounting.

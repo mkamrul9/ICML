@@ -6,9 +6,11 @@ import numpy as np
 
 from poisson_2d import local_system, make_sensors, prepare_case
 from poisson_2d_adaptive import (
-    CONTROL, Cost, Family, LocalState, checkpoint_cost, choose_action, online_bytes, run_adaptive,
+    CONTROL, Cost, Family, LocalState, checkpoint_cost, choose_action, make_checkpoint,
+    online_bytes, run_adaptive,
 )
 from poisson_2d_fixed_budgets import sine_basis
+from poisson_2d_interface_cache import InterfaceCache
 
 
 CONFIG = Path(__file__).resolve().parents[1] / "configs" / "poisson_2d_modulated.json"
@@ -66,6 +68,25 @@ class AdaptiveBudgetTest(unittest.TestCase):
         scores = {"local": 1.0, "port": 1.0}
         self.assertEqual(choose_action([local, port], scores, Cost(1000, 10000)), local)
         self.assertEqual(choose_action([local, port], scores, Cost(10000, 1000)), port)
+
+    def test_reuse_matches_full_checkpoints_and_charges_only_new_uploads(self):
+        snapshots = [LocalState(region, system, self.basis)
+                     for region, system in zip(self.problem.regions, self.systems, strict=True)]
+        incremental = [LocalState(region, system, self.basis)
+                       for region, system in zip(self.problem.regions, self.systems, strict=True)]
+        cache = InterfaceCache()
+        previous_rank, previous_steps = 0, 0
+        # Both expansions grow the mode groups without moving to the same matrix indices.
+        for rank, steps, avoided in ((1, 1, 0), (2, 1, 80), (2, 4, 0), (4, 4, 224)):
+            with self.subTest(rank=rank, steps=steps):
+                ref, full_cost = make_checkpoint(snapshots, rank, steps, previous_rank, previous_steps)
+                cached, cached_cost = make_checkpoint(incremental, rank, steps,
+                                                       previous_rank, previous_steps, cache)
+                np.testing.assert_allclose(cached.z, ref.z, rtol=1e-10, atol=1e-12)
+                np.testing.assert_allclose(cached.sources, ref.sources, rtol=1e-10, atol=1e-12)
+                self.assertEqual(full_cost.bytes - cached_cost.bytes, avoided)
+                self.assertEqual(full_cost.products, cached_cost.products)
+                previous_rank, previous_steps = rank, steps
 
 
 if __name__ == "__main__":

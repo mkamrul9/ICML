@@ -14,7 +14,7 @@ python scripts/poisson_2d_fixed_budgets.py --config configs/poisson_2d_modulated
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The [case config](../configs/poisson_2d_modulated.json) records the meshes, material profiles, source modes, sensor counts, seeds, noise and ridge. It uses the original [budget config](../configs/poisson_2d_fixed_budgets.json). Expect [18 inverse-fit rows](../examples/poisson_2d_modulated.csv), [three refinement rows](../examples/poisson_2d_modulated_refinement.csv), [324 per-seed budget rows](../examples/poisson_2d_modulated_budgets.csv), a [54-row budget summary](../examples/poisson_2d_modulated_budgets_summary.csv), and 18 passing tests. The summary covers the five noisy seeds. Roundoff can differ across numerical libraries and hardware.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The [case config](../configs/poisson_2d_modulated.json) records the meshes, material profiles, source modes, sensor counts, seeds, noise and ridge. It uses the original [budget config](../configs/poisson_2d_fixed_budgets.json). Expect [18 inverse-fit rows](../examples/poisson_2d_modulated.csv), [three refinement rows](../examples/poisson_2d_modulated_refinement.csv), [324 per-seed budget rows](../examples/poisson_2d_modulated_budgets.csv), a [54-row budget summary](../examples/poisson_2d_modulated_budgets_summary.csv), and a passing repository test suite. The summary covers the five noisy seeds. Roundoff can differ across numerical libraries and hardware.
 
 ## Benchmark design
 
