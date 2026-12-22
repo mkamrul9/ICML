@@ -2,6 +2,8 @@
 
 Diagonally preconditioned conjugate gradient (PCG) reduced the hard-case field error in all 42 feasible paired comparisons against the Jacobi controller. The adaptive PCG runs matched or trailed the best fixed PCG choices, and direct Cholesky was more accurate whenever the budget admitted it. Improving the local solver helped more than changing when the interface widens.
 
+The [flux balance follow-up](CONSERVATIVE_PCG_2D.md) reruns this benchmark with a budgeted trace correction and measures how enforcing conservation affects field error.
+
 ## Reproduce the CPU run
 
 Use the [pinned 2D environment](../requirements-poisson-2d.txt) from the repository root. The checked run used Python 3.14.0, NumPy 2.3.4 and SciPy 1.17.1 on Windows with one BLAS thread.
@@ -14,7 +16,7 @@ python scripts/profile_poisson_2d_local.py --case configs/poisson_2d_hard.json h
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. Use the virtual environment interpreter if applicable. Expect 32 passing tests. The sweep reruns the matching Jacobi controller to build the paired output. The optional profile prints wall time separately from the checked CSVs.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. Use the virtual environment interpreter if applicable. The sweep reruns the matching Jacobi controller to build the paired output. The optional profile prints wall time separately from the checked CSVs.
 
 | Checked output | Contents |
 | --- | --- |

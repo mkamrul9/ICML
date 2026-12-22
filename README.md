@@ -2,7 +2,7 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
-The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi, and the best fixed policies still match or beat the adaptive runs under the tested caps.
+The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi. A final trace correction balances flux to roundoff where the budget permits, with higher adaptive field error when the sources are held fixed. Fixed Cholesky with the same correction is more accurate when affordable.
 
 | Start here | What it answers |
 | --- | --- |
@@ -20,6 +20,7 @@ The project has reproducible numerical references for 1D and 2D inverse Poisson,
 | [Harder 2D benchmark](docs/POISSON_2D_HARD.md) | A larger inverse block, CPU solve timing and equal-budget comparisons including setup |
 | [Local-first widening guard](docs/ADAPTIVE_LOCAL_FIRST.md) | The corrected fallback, hard-case regression checks and matched fixed controls |
 | [Preconditioned CG comparison](docs/ADAPTIVE_PCG_2D.md) | Symmetric interface updates, adaptive reuse, and fixed Jacobi, CG and direct controls |
+| [PCG flux balance](docs/CONSERVATIVE_PCG_2D.md) | Full and projected flux correction with matched setup, field error and flux comparisons |
 | [Step log](docs/STEP_LOG.md) | What we did at each step, how, why, and the result |
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the references and diagnostic, interpret outputs, and log later experiments |
 
@@ -32,7 +33,7 @@ python scripts/interface_diagnostic.py --config configs/interface_diagnostic.jso
 python scripts/poisson_1d.py --config configs/poisson_1d.json --output runs/poisson_1d.csv
 ```
 
-The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies and run the 2D experiment. The [reproduction guide](docs/REPRODUCIBILITY.md) links to each sweep, the 32-test command and the checked outputs.
+The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies and run the 2D experiment. The [reproduction guide](docs/REPRODUCIBILITY.md) links to each sweep, the test command and the checked outputs.
 
 ## Collaborating
 

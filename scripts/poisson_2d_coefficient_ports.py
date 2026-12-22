@@ -42,8 +42,8 @@ def encode_response(region):
     return np.concatenate((G[upper], F.ravel())).astype(WIRE).tobytes()
 
 
-def trace_responses(messages, q, source_count):
-    """Recover the global source-to-trace map from setup uploads alone."""
+def decode_response_maps(messages, q, source_count):
+    """Assemble the trace stiffness and source loads from the setup uploads."""
     upper = np.triu_indices(q)
     size = len(upper[0])
     stiffness = np.zeros((q, q))
@@ -57,8 +57,13 @@ def trace_responses(messages, q, source_count):
         G[upper[1], upper[0]] = record[:size]
         stiffness += G
         columns.append(record[size:].reshape(q, source_count))
-    factor = cho_factor(stiffness, lower=True)
-    return cho_solve(factor, -np.column_stack(columns))
+    return stiffness, np.column_stack(columns)
+
+
+def trace_responses(messages, q, source_count):
+    """Recover the global source-to-trace map from setup uploads alone."""
+    stiffness, sources = decode_response_maps(messages, q, source_count)
+    return cho_solve(cho_factor(stiffness, lower=True), -sources)
 
 
 @dataclass(frozen=True)
@@ -67,6 +72,7 @@ class PortSetup:
     singular_values: np.ndarray
     upload_bytes: int
     sites: int
+    stiffness: np.ndarray
 
     def send_basis(self, rank):
         """Encode an agreed leading basis and count one download per client."""
@@ -79,12 +85,13 @@ class PortSetup:
 
 def coefficient_setup(regions, q, source_count):
     uploads = [encode_response(region) for region in regions]
-    traces = trace_responses(uploads, q, source_count)
+    stiffness, sources = decode_response_maps(uploads, q, source_count)
+    traces = cho_solve(cho_factor(stiffness, lower=True), -sources)
     basis, singular_values, _ = np.linalg.svd(traces, full_matrices=False)
     # Fix the sign of the largest entry in each column for a stable wire convention.
     largest = np.argmax(np.abs(basis), axis=0)
     basis *= np.sign(basis[largest, np.arange(basis.shape[1])])
-    return PortSetup(basis, singular_values, sum(map(len, uploads)), len(uploads))
+    return PortSetup(basis, singular_values, sum(map(len, uploads)), len(uploads), stiffness)
 
 
 def benchmark_case(case, modes, ranks, steps):

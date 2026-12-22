@@ -65,6 +65,9 @@ class Cost:
     def __add__(self, other):
         return Cost(self.bytes + other.bytes, self.products + other.products)
 
+    def __sub__(self, other):
+        return Cost(self.bytes - other.bytes, self.products - other.products)
+
     def fits(self, cap):
         return self.bytes <= cap.bytes and self.products <= cap.products
 
@@ -289,11 +292,13 @@ def choose_local_first(states, point, actions, spent, cap):
 
 
 def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False,
-                 local_first=False, local_solver="jacobi"):
+                 local_first=False, local_solver="jacobi", reserve=None):
     """Run one fit. Decisions see local probes and caps, never a pooled solution."""
     q, m = family.basis.shape[0], len(systems[0].d)
     rank, iterations = family.ranks[0], steps[0]
-    if not checkpoint_cost(rank, iterations, 0, 0, q, m, reuse_blocks, local_solver).fits(cap):
+    hold = Cost(0, 0) if reserve is None else reserve(rank)
+    initial = checkpoint_cost(rank, iterations, 0, 0, q, m, reuse_blocks, local_solver)
+    if not (initial + hold).fits(cap):
         return None
     states = [LocalState(region, system, family.basis, local_solver)
               for region, system in zip(regions, systems, strict=True)]
@@ -302,13 +307,16 @@ def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False,
     history = [Decision("initial", rank, iterations, spent, Cost(0, 0), None, None, "start")]
     while True:
         r, s = point.rank, point.steps
+        committed = spent + hold
         next_rank = next((rank for rank in family.ranks if rank > r), None)
         next_steps = next((count for count in steps if count > s), None)
         actions = []
         for label, target_r, target_s in (("local", r, next_steps), ("port", next_rank, s)):
             if target_r is not None and target_s is not None:
                 price = checkpoint_cost(target_r, target_s, r, s, q, m, reuse_blocks, local_solver)
-                if (spent + price).fits(cap):
+                if reserve is not None:
+                    price += reserve(target_r) - hold
+                if (committed + price).fits(cap):
                     actions.append((label, target_r, target_s, price))
         if not actions:
             terminal = "caps_or_maximum"
@@ -318,32 +326,34 @@ def run_adaptive(regions, systems, family, steps, cap, reuse_blocks=False,
         probe = Cost(0, 0)
         decision = "one_affordable"
         if local_first:
-            selected, local_score, port_score, probe, decision = choose_local_first(states, point, actions, spent, cap)
+            selected, local_score, port_score, probe, decision = choose_local_first(states, point, actions,
+                                                                                    committed, cap)
             spent += probe
             if selected is None:
                 history.append(Decision("stop", r, s, spent, probe, local_score, port_score, decision))
                 return point, spent, history
         elif len(actions) == 2:
             price = probe_cost(states, r, next_rank)
-            if all((spent + price + action[3]).fits(cap) for action in actions):
+            if all((committed + price + action[3]).fits(cap) for action in actions):
                 local_score, port_score, probe = probe_scores(states, point, next_rank)
                 spent += probe
                 if max(local_score, port_score) <= 1e-12:
                     history.append(Decision("stop", r, s, spent, probe, local_score, port_score, "small_proxies"))
                     return point, spent, history
-                remaining = Cost(cap.bytes - spent.bytes, cap.products - spent.products)
+                remaining = cap - spent - hold
                 selected = choose_action(actions, {"local": local_score, "port": port_score}, remaining)
                 decision = "score_per_budget"
             else:
-                selected = choose_action(actions, {"local": 1.0, "port": 1.0},
-                                         Cost(cap.bytes - spent.bytes, cap.products - spent.products))
+                selected = choose_action(actions, {"local": 1.0, "port": 1.0}, cap - committed)
                 decision = "probe_too_expensive"
         else:
             selected = actions[0]
         label, rank, iterations, _ = selected
         point, actual = make_checkpoint(states, rank, iterations, r, s, cache)
         spent += actual
-        if not spent.fits(cap):
+        if reserve is not None:
+            hold = reserve(rank)
+        if not (spent + hold).fits(cap):
             raise ArithmeticError("Adaptive fit exceeded its budget.")
         avoided = online_bytes(rank) + SITES * CONTROL.size - actual.bytes
         history.append(Decision(label, rank, iterations, spent, probe, local_score, port_score, decision, avoided))
@@ -357,9 +367,10 @@ def setup_products(problem):
                for region in problem.regions)
 
 
-def build_policies(problem, modes, ranks):
+def build_policies(problem, modes, ranks, setup=None):
     q = problem.grid.ny - 1
-    setup = coefficient_setup(problem.regions, q, problem.truth_sources.shape[1])
+    if setup is None:
+        setup = coefficient_setup(problem.regions, q, problem.truth_sources.shape[1])
     products = setup_products(problem)
     coefficient_ranks = tuple(rank for rank in ranks if rank <= setup.basis.shape[1])
     basis, downloads = setup.send_basis(max(coefficient_ranks))
