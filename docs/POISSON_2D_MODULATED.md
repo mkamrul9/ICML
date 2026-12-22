@@ -14,7 +14,7 @@ python scripts/poisson_2d_fixed_budgets.py --config configs/poisson_2d_modulated
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The [case config](../configs/poisson_2d_modulated.json) records the meshes, material profiles, source modes, sensor counts, seeds, noise and ridge. It uses the original [budget config](../configs/poisson_2d_fixed_budgets.json). Expect [18 inverse-fit rows](../examples/poisson_2d_modulated.csv), [three refinement rows](../examples/poisson_2d_modulated_refinement.csv), [324 per-seed budget rows](../examples/poisson_2d_modulated_budgets.csv), a [54-row budget summary](../examples/poisson_2d_modulated_budgets_summary.csv), and 12 passing tests. The summary covers the five noisy seeds. Roundoff can differ across numerical libraries and hardware.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. The [case config](../configs/poisson_2d_modulated.json) records the meshes, material profiles, source modes, sensor counts, seeds, noise and ridge. It uses the original [budget config](../configs/poisson_2d_fixed_budgets.json). Expect [18 inverse-fit rows](../examples/poisson_2d_modulated.csv), [three refinement rows](../examples/poisson_2d_modulated_refinement.csv), [324 per-seed budget rows](../examples/poisson_2d_modulated_budgets.csv), a [54-row budget summary](../examples/poisson_2d_modulated_budgets_summary.csv), and 15 passing tests. The summary covers the five noisy seeds. Roundoff can differ across numerical libraries and hardware.
 
 ## Benchmark design
 
@@ -25,7 +25,7 @@ a_L(y)=1+0.55\cos(5\pi y)+0.20\cos(9\pi y),\qquad
 a_R(y)=8[1-0.45\cos(3\pi y)+0.25\cos(7\pi y)] .
 $$
 
-The coefficient sums give positive lower bounds of 0.25 and 2.4, respectively. The y variation couples sine modes. As a check, the sampled fine-reference trace has 3.46% relative Euclidean residual after orthogonal projection onto the three source modes. The unit test requires leakage greater than 3%. The forward source space still has six coefficients, so a fixed basis constructed from forward response traces could exploit that low-dimensional prior if its construction and information cost are accounted for.
+The coefficient sums give positive lower bounds of 0.25 and 2.4, respectively. The y variation couples sine modes. As a check, the sampled fine-reference trace has 3.46% relative Euclidean residual after orthogonal projection onto the three source modes. The unit test requires leakage greater than 3%. The [coefficient-informed basis comparison](COEFFICIENT_PORTS_2D.md) uses the six-dimensional forward source space to construct a fixed port and charges its setup traffic.
 
 The Q1 stiffness is the sum of two regional contributions. With $\chi_i$ a strip indicator and the x direction stored fastest, contribution $i$ is $M_y(a_i)\otimes K_x(\chi_i)+K_y(a_i)\otimes M_x(\chi_i)$. The weighted y integrals use eight-point Gauss quadrature per cell. The pooled method assembles both contributions on the global grid. The regional solve assembles each strip independently and sends the same condensed interface system as in the constant-material case. Flux error is the infinity norm of the assembled weak nodal reactions.
 

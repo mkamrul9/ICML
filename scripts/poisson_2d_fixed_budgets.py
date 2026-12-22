@@ -82,6 +82,12 @@ def exchange(messages, port_size, dtype):
 
 def evaluate_case(case, source_modes, low_counts, budgets):
     problem = prepare_case(case, source_modes)
+    policies = tuple(interface_policies(problem.grid.ny - 1, source_modes, low_counts))
+    yield from evaluate_policies(case, problem, policies, budgets)
+
+
+def evaluate_policies(case, problem, policies, budgets):
+    """Compare supplied fixed interface bases on an identical prepared inverse problem."""
     grid, truth = problem.grid, problem.truth
     q = grid.ny - 1
     regions = problem.regions
@@ -90,7 +96,7 @@ def evaluate_case(case, source_modes, low_counts, budgets):
         pooled_sources, pooled_field = pooled_fit(problem.response, grid, sensors, case["ridge"])
         systems = [local_system(region, site, case["ridge"])
                    for region, site in zip(regions, sensors, strict=True)]
-        for label, lift, dtype in interface_policies(q, source_modes, low_counts):
+        for label, lift, dtype in policies:
             retained = lift.shape[1] // 2
             local = [local_experiments(system, lift, dtype, budgets) for system in systems]
             for step in (0, *budgets):

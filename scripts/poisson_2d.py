@@ -166,6 +166,12 @@ class Region:
     def reaction(self, field, source):
         return self.reaction_rows @ field.ravel() - self.reaction_loads @ source
 
+    def interface_maps(self):
+        """Return source and trace maps for the outward nodal reactions."""
+        source = self.source_field.reshape(-1, self.source_field.shape[-1])
+        trace = self.trace_field.reshape(-1, self.trace_field.shape[-1])
+        return self.reaction_rows @ source - self.reaction_loads, self.reaction_rows @ trace
+
 
 def regional_response(nx, width, conductivity, y_load, modulation=None):
     """Solve a region with all internal interface values retained as degrees of freedom."""
@@ -237,8 +243,7 @@ def local_system(region, sensors, ridge):
     """Assemble the uncondensed inverse KKT blocks from one site's sensors."""
     U = region.source_field[sensors.y, sensors.x]
     H = region.trace_field[sensors.y, sensors.x]
-    F = region.reaction_rows @ region.source_field.reshape(-1, U.shape[1]) - region.reaction_loads
-    G = region.reaction_rows @ region.trace_field.reshape(-1, H.shape[1])
+    F, G = region.interface_maps()
     A = U.T @ U + ridge * np.eye(U.shape[1])
     B = np.column_stack((U.T @ H, F.T))
     C = np.block([[H.T @ H, G.T], [G, np.zeros_like(G)]])
