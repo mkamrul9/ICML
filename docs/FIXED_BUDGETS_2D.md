@@ -12,7 +12,7 @@ python scripts/poisson_2d_fixed_budgets.py --config configs/poisson_2d.json --bu
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. Use the virtual environment interpreter if installed in one. The run produces [378 per-seed rows](../examples/poisson_2d_fixed_budgets.csv) and a [54-row noisy-case summary](../examples/poisson_2d_fixed_budgets_summary.csv). The summary reports medians for errors and maxima for residuals over five seeds. Expect 15 passing repository tests. Results near roundoff can vary with BLAS and platform.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. Use the virtual environment interpreter if installed in one. The run produces [378 per-seed rows](../examples/poisson_2d_fixed_budgets.csv) and a [54-row noisy-case summary](../examples/poisson_2d_fixed_budgets_summary.csv). The summary reports medians for errors and maxima for residuals over five seeds. Expect 18 passing repository tests. Results near roundoff can vary with BLAS and platform.
 
 ## Design and accounting
 

@@ -1,0 +1,6 @@
+{
+  "case": "modulated_noisy",
+  "reuse_counts": [1, 5],
+  "byte_caps_per_fit": [528, 1632, 2688, 5568, 9384, 18768],
+  "local_product_caps_per_fit": [180000, 700000]
+}

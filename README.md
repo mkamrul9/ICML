@@ -2,7 +2,7 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
-The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, and a coefficient-informed interface basis with measured setup traffic. It also includes a literature review, a comparison of the closest equations and a two-strip interface encoding diagnostic. The proposed allocation method and neural experiments are future work.
+The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and a first adaptive controller. The controller chooses local work or interface width using residual probes. Fixed policies performed better under the tested caps.
 
 | Start here | What it answers |
 | --- | --- |
@@ -15,6 +15,7 @@ The project has reproducible numerical references for 1D and 2D inverse Poisson,
 | [Fixed budget sweep](docs/FIXED_BUDGETS_2D.md) | How message precision, mode selection and local solve work change error |
 | [Variable conductivity benchmark](docs/POISSON_2D_MODULATED.md) | A 2D test where conductivity couples interface modes, with pooled verification and matched budgets |
 | [Coefficient-informed basis](docs/COEFFICIENT_PORTS_2D.md) | A fixed basis derived from regional PDEs, compared before and after charging setup |
+| [Adaptive budget experiment](docs/ADAPTIVE_2D.md) | The controller, decision log, setup accounting and comparison with the fixed controls |
 | [Step log](docs/STEP_LOG.md) | What we did at each step, how, why, and the result |
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the references and diagnostic, interpret outputs, and log later experiments |
 
@@ -27,7 +28,7 @@ python scripts/interface_diagnostic.py --config configs/interface_diagnostic.jso
 python scripts/poisson_1d.py --config configs/poisson_1d.json --output runs/poisson_1d.csv
 ```
 
-The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies and run the 2D experiment. The [reproduction guide](docs/REPRODUCIBILITY.md) links to each sweep, the 15-test command and the checked outputs.
+The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies and run the 2D experiment. The [reproduction guide](docs/REPRODUCIBILITY.md) links to each sweep, the 18-test command and the checked outputs.
 
 ## Collaborating
 
