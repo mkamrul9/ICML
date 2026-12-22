@@ -2,13 +2,15 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
-The project is at the research design stage. The repository includes a literature review, criteria for deciding whether to pursue the proposed gap, an experiment protocol, and a small executable numerical diagnostic. The diagnostic uses exact harmonic extensions on two strips. It establishes a check for the interface error metric and has no neural training or private data.
+The project has reproducible numerical references for 1D inverse Poisson. It also includes a literature review, a comparison of the closest equations and a two-strip interface encoding diagnostic. The proposed allocation method and neural experiments are future work.
 
 | Start here | What it answers |
 | --- | --- |
 | [Literature review](docs/LITERATURE.md) | Which ideas already exist, which papers are closest, and how the search was done |
+| [Equation comparison](docs/EQUATION_COMPARISON.md) | Which claims overlap prior work and why the remaining hypothesis warrants a prototype |
 | [Problem and gap](docs/RESEARCH_GAP.md) | Who holds what, the proposed contribution, and which findings would rule it out |
 | [Roadmap](docs/ROADMAP.md) | The sequence of work, expected outputs, decision criteria, and venue timing |
+| [Poisson baselines](docs/POISSON_BASELINES.md) | The pooled, full-interface and local solvers, their equations and verified results |
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the diagnostic, interpret its output, and log later experiments |
 
 ## Run the numerical diagnostic
@@ -17,6 +19,7 @@ From this directory, run the following with Python 3.11 or later. The standard l
 
 ```sh
 python scripts/interface_diagnostic.py --config configs/interface_diagnostic.json --output runs/interface_diagnostic.csv
+python scripts/poisson_1d.py --config configs/poisson_1d.json --output runs/poisson_1d.csv
 python -m unittest discover -s scripts -p "test_*.py"
 ```
 

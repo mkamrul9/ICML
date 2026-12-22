@@ -1,0 +1,35 @@
+{
+  "elements": 100,
+  "cases": [
+    {
+      "name": "uniform_exact",
+      "interface_node": 50,
+      "conductivity": [1.0, 1.0],
+      "true_sources": [1.0, 1.0],
+      "sensor_counts": [8, 8],
+      "noise_std": [0.0, 0.0],
+      "ridge": 0.0,
+      "seeds": [0]
+    },
+    {
+      "name": "contrast_noiseless",
+      "interface_node": 40,
+      "conductivity": [1.0, 8.0],
+      "true_sources": [1.0, 2.0],
+      "sensor_counts": [8, 4],
+      "noise_std": [0.0, 0.0],
+      "ridge": 0.0,
+      "seeds": [0]
+    },
+    {
+      "name": "contrast_noisy",
+      "interface_node": 40,
+      "conductivity": [1.0, 8.0],
+      "true_sources": [1.0, 2.0],
+      "sensor_counts": [12, 3],
+      "noise_std": [0.0005, 0.0015],
+      "ridge": 0.00001,
+      "seeds": [11, 23, 37, 41, 53]
+    }
+  ]
+}
