@@ -1,0 +1,35 @@
+{
+  "modes": [1, 2, 4],
+  "cases": [
+    {
+      "name": "modulated_noiseless",
+      "mesh": [30, 24, 12],
+      "conductivity": [1.0, 8.0],
+      "conductivity_modulation": [[[5, 0.55], [9, 0.20]], [[3, -0.45], [7, 0.25]]],
+      "reference_factor": 8,
+      "true_sources": [[1.0, -0.4, 0.6], [1.4, 0.7, -0.35]],
+      "sensor_counts": [32, 16],
+      "sensor_seed": 73,
+      "noise_std": [0.0, 0.0],
+      "ridge": 0.0,
+      "seeds": [0]
+    },
+    {
+      "name": "modulated_noisy",
+      "mesh": [30, 24, 12],
+      "conductivity": [1.0, 8.0],
+      "conductivity_modulation": [[[5, 0.55], [9, 0.20]], [[3, -0.45], [7, 0.25]]],
+      "reference_factor": 8,
+      "true_sources": [[1.0, -0.4, 0.6], [1.4, 0.7, -0.35]],
+      "sensor_counts": [40, 12],
+      "sensor_seed": 97,
+      "noise_std": [0.0001, 0.0002],
+      "ridge": 0.000001,
+      "seeds": [11, 23, 37, 41, 53]
+    }
+  ],
+  "refinement": {
+    "case": "modulated_noiseless",
+    "meshes": [[30, 24, 12], [60, 48, 24], [120, 96, 48]]
+  }
+}

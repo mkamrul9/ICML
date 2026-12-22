@@ -68,13 +68,47 @@ def assemble_q1(length, conductivity, source_support, y_load):
     kx, mx = line_matrices(length, conductivity)
     ky, my = line_matrices(1.0, np.ones(ny))
     stiffness = (kron(my, kx, format="csc") + kron(ky, mx, format="csc")).tocsc()
+    return stiffness, assemble_loads(length, source_support, y_load)
+
+
+def assemble_loads(length, source_support, y_load):
+    nx = source_support.shape[0]
     x_load = np.zeros((nx + 1, source_support.shape[1]))
     x_load[:-1] += source_support * (length / (2 * nx))
     x_load[1:] += source_support * (length / (2 * nx))
-    loads = np.column_stack([
+    return np.column_stack([
         np.kron(y_load, x_load[:, i:i + 1]) for i in range(x_load.shape[1])
     ])
-    return stiffness, loads
+
+
+def modulated_line_matrices(ny, base, terms):
+    """Integrate the P1 stiffness and mass with a positive cosine conductivity."""
+    points, weights = np.polynomial.legendre.leggauss(8)
+    xi = (points + 1) / 2
+    y = (np.arange(ny)[:, None] + xi) / ny
+    profile = np.ones_like(y)
+    for mode, amplitude in terms:
+        profile += amplitude * np.cos(mode * np.pi * y)
+    values = base * profile * weights / 2
+    edge = ny * values.sum(axis=1)
+    diagonal = np.pad(edge, (0, 1)) + np.pad(edge, (1, 0))
+    stiffness = diags((-edge, diagonal, -edge), (-1, 0, 1), format="csc")
+    left = values @ (1 - xi)**2 / ny
+    right = values @ xi**2 / ny
+    cross = values @ (xi * (1 - xi)) / ny
+    mass = diags((cross, np.pad(left, (0, 1)) + np.pad(right, (1, 0)), cross),
+                 (-1, 0, 1), format="csc")
+    return stiffness, mass
+
+
+def assemble_modulated_q1(length, conductivity, support, y_load, modulation):
+    """Assemble x-strip indicators times y-dependent material profiles."""
+    terms = []
+    for indicator, base, profile in zip(support.T, conductivity, modulation, strict=True):
+        kx, mx = line_matrices(length, indicator.astype(float))
+        ky, my = modulated_line_matrices(y_load.shape[0] - 1, base, profile)
+        terms.append(kron(my, kx, format="csc") + kron(ky, mx, format="csc"))
+    return sum(terms).tocsc(), assemble_loads(length, support, y_load)
 
 
 def exact_field(grid, conductivity, modes, sources):
@@ -104,11 +138,14 @@ def join_regions(regions):
     return np.column_stack((regions[0], regions[1][:, -2::-1]))
 
 
-def global_responses(grid, conductivity, y_load):
+def global_responses(grid, conductivity, y_load, modulation=None):
     """Solve globally assembled Dirichlet PDEs for each unit source."""
     support = np.arange(grid.nx) >= grid.split
-    operator, loads = assemble_q1(1.0, conductivity[support.astype(int)],
-                                  np.column_stack((~support, support)), y_load)
+    source_support = np.column_stack((~support, support))
+    if modulation is None:
+        operator, loads = assemble_q1(1.0, conductivity[support.astype(int)], source_support, y_load)
+    else:
+        operator, loads = assemble_modulated_q1(1.0, conductivity, source_support, y_load, modulation)
     nodes = np.arange((grid.ny + 1) * (grid.nx + 1)).reshape(grid.ny + 1, grid.nx + 1)
     interior = nodes[1:-1, 1:-1].ravel()
     response = np.zeros_like(loads)
@@ -130,10 +167,14 @@ class Region:
         return self.reaction_rows @ field.ravel() - self.reaction_loads @ source
 
 
-def regional_response(nx, width, conductivity, y_load):
+def regional_response(nx, width, conductivity, y_load, modulation=None):
     """Solve a region with all internal interface values retained as degrees of freedom."""
     ny = y_load.shape[0] - 1
-    operator, loads = assemble_q1(width, np.full(nx, conductivity), np.ones((nx, 1)), y_load)
+    support = np.ones((nx, 1))
+    if modulation is None:
+        operator, loads = assemble_q1(width, np.full(nx, conductivity), support, y_load)
+    else:
+        operator, loads = assemble_modulated_q1(width, [conductivity], support, y_load, [modulation])
     nodes = np.arange((ny + 1) * (nx + 1)).reshape(ny + 1, nx + 1)
     interior = nodes[1:-1, 1:-1].ravel()
     interface = nodes[1:-1, -1]
@@ -247,7 +288,49 @@ def check_equivalence(pooled, full, pooled_objective, full_objective, fluxes):
         raise ArithmeticError(f"Pooled or full-interface nodal flux residual exceeds {ATOL:g}.")
 
 
-def evaluate_case(case, modes):
+def read_modulation(case):
+    profiles = case.get("conductivity_modulation")
+    if profiles is None:
+        return None
+    if len(profiles) != 2:
+        raise ValueError("Conductivity modulation needs one profile per site.")
+    for terms in profiles:
+        for mode, amplitude in terms:
+            if type(mode) is not int or mode <= 0 or not np.isfinite(amplitude):
+                raise ValueError("Conductivity harmonics need positive integer modes and finite amplitudes.")
+        if sum(abs(amplitude) for _, amplitude in terms) >= 1:
+            raise ValueError("The sum of absolute modulation amplitudes must be below one.")
+    return profiles
+
+
+def fine_reference(case, conductivity, modes, sources, modulation):
+    """Solve the forward problem at the true sources on a nested fine Q1 mesh."""
+    factor = case["reference_factor"]
+    if type(factor) is not int or factor < 2:
+        raise ValueError("The fine reference factor must be an integer of at least two.")
+    grid = Grid(*(factor * cells for cells in case["mesh"]))
+    field = global_responses(grid, conductivity, sine_loads(grid.ny, modes), modulation) @ sources.ravel()
+    return grid, field
+
+
+def sample_reference(grid, fine_grid, field):
+    if (fine_grid.nx % grid.nx or fine_grid.ny % grid.ny
+            or grid.split * fine_grid.nx != fine_grid.split * grid.nx):
+        raise ValueError("The grid and interface must be nested in the fine reference.")
+    return field[::fine_grid.ny // grid.ny, ::fine_grid.nx // grid.nx]
+
+
+@dataclass(frozen=True)
+class PreparedCase:
+    grid: Grid
+    truth_sources: np.ndarray
+    truth: np.ndarray
+    response: np.ndarray
+    regions: list[Region]
+
+
+def prepare_case(case, modes):
+    """Use the same discrete problem and sensor reference for both 2D entry points."""
     grid = Grid(*case["mesh"])
     conductivity = np.array(case["conductivity"], dtype=float)
     truth_sources = np.array(case["true_sources"], dtype=float)
@@ -257,11 +340,24 @@ def evaluate_case(case, modes):
             or truth_sources.shape != (2, len(modes)) or not np.all(np.isfinite(truth_sources))
             or not np.any(truth_sources)):
         raise ValueError("Require positive conductivities, nonnegative ridge, and two nonzero-source profiles.")
-    truth = exact_field(grid, conductivity, modes, truth_sources)
+    modulation = read_modulation(case)
+    if modulation is None:
+        truth = exact_field(grid, conductivity, modes, truth_sources)
+    else:
+        truth = sample_reference(grid, *fine_reference(case, conductivity, modes, truth_sources, modulation))
     y_load = sine_loads(grid.ny, modes)
-    response = global_responses(grid, conductivity, y_load)
-    regions = [regional_response(nx, width, a, y_load) for nx, width, a in
-               zip((grid.split, grid.nx - grid.split), grid.widths, conductivity, strict=True)]
+    response = global_responses(grid, conductivity, y_load, modulation)
+    profiles = (None, None) if modulation is None else modulation
+    regions = [regional_response(nx, width, a, y_load, profile) for nx, width, a, profile in
+               zip((grid.split, grid.nx - grid.split), grid.widths, conductivity, profiles, strict=True)]
+    return PreparedCase(grid, truth_sources, truth, response, regions)
+
+
+def evaluate_case(case, modes):
+    problem = prepare_case(case, modes)
+    grid, truth_sources, truth = problem.grid, problem.truth_sources, problem.truth
+    response, regions = problem.response, problem.regions
+    ridge = case["ridge"]
     q = grid.ny - 1
     for seed in case["seeds"]:
         sensors = make_sensors(grid, case, truth, seed)
@@ -313,10 +409,15 @@ def refine(case, meshes, modes):
     previous = None
     conductivity = np.array(case["conductivity"])
     sources = np.array(case["true_sources"])
+    modulation = read_modulation(case)
+    reference = None if modulation is None else fine_reference(case, conductivity, modes, sources, modulation)
     for mesh in meshes:
         grid = Grid(*mesh)
-        truth = exact_field(grid, conductivity, modes, sources)
-        field = global_responses(grid, conductivity, sine_loads(grid.ny, modes)) @ sources.ravel()
+        if reference is not None and (grid.nx >= reference[0].nx or grid.ny >= reference[0].ny):
+            raise ValueError("Refinement grids must be coarser than the fine reference.")
+        truth = (exact_field(grid, conductivity, modes, sources)
+                 if reference is None else sample_reference(grid, *reference))
+        field = global_responses(grid, conductivity, sine_loads(grid.ny, modes), modulation) @ sources.ravel()
         error = np.linalg.norm(field - truth) / np.linalg.norm(truth)
         h = max(1 / grid.nx, 1 / grid.ny)
         rate = None if previous is None else np.log(previous[1] / error) / np.log(previous[0] / h)

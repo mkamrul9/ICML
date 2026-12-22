@@ -12,7 +12,7 @@ python scripts/poisson_2d_fixed_budgets.py --config configs/poisson_2d.json --bu
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
-On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. Use the virtual environment interpreter if installed in one. The run produces [378 per-seed rows](../examples/poisson_2d_fixed_budgets.csv) and a [54-row noisy-case summary](../examples/poisson_2d_fixed_budgets_summary.csv). The summary reports medians for errors and maxima for residuals over five seeds. Expect nine passing tests. Results near roundoff can vary with BLAS and platform.
+On Linux or macOS set the variable with export OPENBLAS_NUM_THREADS=1. Use the virtual environment interpreter if installed in one. The run produces [378 per-seed rows](../examples/poisson_2d_fixed_budgets.csv) and a [54-row noisy-case summary](../examples/poisson_2d_fixed_budgets_summary.csv). The summary reports medians for errors and maxima for residuals over five seeds. Expect 12 passing repository tests. Results near roundoff can vary with BLAS and platform.
 
 ## Design and accounting
 
@@ -45,4 +45,4 @@ The field error is the median relative difference to the pooled fit over the fiv
 
 At the same 528-byte payload, the first three modes omit mode 4 while the source-informed basis retains it. The latter agrees with the pooled solution because the manufactured problem has separable physics and known source modes. With one Jacobi step, both the complete and source-informed interfaces balance flux. Their median field error to pooled is still 20.54%, and the largest local stationarity residual is $7.12\times10^{-4}$. Increased message resolution cannot fix that local error. With a direct local solve, the first-three-mode run still leaves a measurable omitted flux residual.
 
-The noisy pooled fit itself has a median field error to manufactured truth of 1.14%. Agreement with the discrete inverse optimum and accuracy against truth answer different questions. The small inverse block can be solved directly. Jacobi here is an error stress test. Before evaluating an adaptive policy, keep these controls and add a case where known source modes no longer span the interface response, such as conductivity that varies along the interface. The FedPINN comparison remains a separate milestone in [the roadmap](ROADMAP.md).
+The noisy pooled fit itself has a median field error to manufactured truth of 1.14%. Agreement with the discrete inverse optimum and accuracy against truth answer different questions. The small inverse block can be solved directly. Jacobi here is an error stress test. The [variable conductivity benchmark](POISSON_2D_MODULATED.md) repeats the controls where known source modes no longer span the interface response. The FedPINN comparison remains a separate milestone in [the roadmap](ROADMAP.md).

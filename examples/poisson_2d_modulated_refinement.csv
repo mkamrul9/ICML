@@ -1,0 +1,4 @@
+case,nx,ny,relative_forward_l2,order_from_previous
+modulated_noiseless,30,24,0.00284815521294,
+modulated_noiseless,60,48,0.000601014288452,2.24455657455
+modulated_noiseless,120,96,0.000119985206979,2.32454274344

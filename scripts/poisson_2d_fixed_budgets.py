@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 
 from poisson_2d import (
-    Grid, coordinate, exact_field, global_responses, join_regions, local_system,
-    make_sensors, pack_summary, pooled_fit, regional_response, sine_loads, write_csv,
+    coordinate, join_regions, local_system, make_sensors, pack_summary, pooled_fit,
+    prepare_case, write_csv,
 )
 
 
@@ -81,21 +81,13 @@ def exchange(messages, port_size, dtype):
 
 
 def evaluate_case(case, source_modes, low_counts, budgets):
-    grid = Grid(*case["mesh"])
+    problem = prepare_case(case, source_modes)
+    grid, truth = problem.grid, problem.truth
     q = grid.ny - 1
-    conductivity = np.array(case["conductivity"])
-    truth = exact_field(grid, conductivity, source_modes, np.array(case["true_sources"]))
-    y_load = sine_loads(grid.ny, source_modes)
-    global_response = global_responses(grid, conductivity, y_load)
-    regions = [
-        regional_response(nx, width, coefficient, y_load)
-        for nx, width, coefficient in zip(
-            (grid.split, grid.nx - grid.split), grid.widths, conductivity, strict=True
-        )
-    ]
+    regions = problem.regions
     for seed in case["seeds"]:
         sensors = make_sensors(grid, case, truth, seed)
-        pooled_sources, pooled_field = pooled_fit(global_response, grid, sensors, case["ridge"])
+        pooled_sources, pooled_field = pooled_fit(problem.response, grid, sensors, case["ridge"])
         systems = [local_system(region, site, case["ridge"])
                    for region, site in zip(regions, sensors, strict=True)]
         for label, lift, dtype in interface_policies(q, source_modes, low_counts):
@@ -170,6 +162,7 @@ def main():
     parser.add_argument("--budgets", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--summary-output", type=Path, required=True)
+    parser.add_argument("--summary-case", help="Override the summary case from the budget file.")
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
     policy = json.loads(args.budgets.read_text(encoding="utf-8"))
@@ -183,7 +176,7 @@ def main():
     rows = [row for case in config["cases"]
             for row in evaluate_case(case, np.array(config["modes"]), low_counts, budgets)]
     write_csv(args.output, FIELDS, rows)
-    write_case_summary(args.summary_output, rows, policy["summary_case"])
+    write_case_summary(args.summary_output, rows, args.summary_case or policy["summary_case"])
 
 
 if __name__ == "__main__":
