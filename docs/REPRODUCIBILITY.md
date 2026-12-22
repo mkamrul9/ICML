@@ -2,6 +2,8 @@
 
 ## Current artifacts
 
+The [2D Poisson baseline guide](POISSON_2D.md) provides setup commands with pinned CPU dependencies, the mesh-refinement protocol, and expected pooled/full-interface agreement. The checked outputs are [inverse fits](../examples/poisson_2d.csv) and [forward refinement](../examples/poisson_2d_refinement.csv). Install the 2D dependencies to run the full repository test suite.
+
 The [1D Poisson baseline guide](POISSON_BASELINES.md) specifies the inverse problem, three reference solvers, byte accounting and expected results. It uses the same standard-library Python environment as the diagnostic below. Run the baseline from the repository root and compare with [its checked example](../examples/poisson_1d.csv).
 
 ~~~sh
@@ -16,10 +18,10 @@ From the repository root:
 
 ~~~sh
 python scripts/interface_diagnostic.py --config configs/interface_diagnostic.json --output runs/interface_diagnostic.csv
-python -m unittest discover -s scripts -p "test_*.py"
+python -m unittest discover -s scripts -p "test_interface_diagnostic.py"
 ~~~
 
-Expect 36 diagnostic data rows and five passing tests across the repository. Compare the diagnostic run against [the checked example](../examples/interface_diagnostic.csv). Numerical comparisons should allow floating-point rounding at the printed precision. The diagnostic tests cover independent quadrature of the field energy, the encoding and decoding of signed coefficients with mode indices, and the difference between trace and field error rankings.
+Expect 36 diagnostic data rows and three passing diagnostic tests. Compare the diagnostic run against [the checked example](../examples/interface_diagnostic.csv). Numerical comparisons should allow floating-point rounding at the printed precision. The diagnostic tests cover independent quadrature of the field energy, the encoding and decoding of signed coefficients with mode indices, and the difference between trace and field error rankings.
 
 ## What the diagnostic calculates
 

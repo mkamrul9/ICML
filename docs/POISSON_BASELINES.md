@@ -44,10 +44,10 @@ From the repository root, with Python 3.11 or later and only the standard librar
 
 ~~~sh
 python scripts/poisson_1d.py --config configs/poisson_1d.json --output runs/poisson_1d.csv
-python -m unittest discover -s scripts -p "test_*.py"
+python -m unittest discover -s scripts -p "test_poisson_1d.py"
 ~~~
 
-Expect 21 data rows (three methods over seven case/seed pairs) and five tests across the repository. The CLI also checks pooled and full-interface agreement on the recovered sources, interface value and every mesh node at relative tolerance $10^{-9}$ and absolute tolerance $10^{-10}$. Unit tests check an independent closed form on three meshes, case coverage, flux balance, and serialized message size. The [checked CSV](../examples/poisson_1d.csv) records the expected values. Near-roundoff residuals can vary across machines. Compare those with the documented absolute tolerance.
+Expect 21 data rows (three methods over seven case/seed pairs) and two passing 1D tests. The CLI also checks pooled and full-interface agreement on the recovered sources, interface value and every mesh node at relative tolerance $10^{-9}$ and absolute tolerance $10^{-10}$. Unit tests check an independent closed form on three meshes, case coverage, flux balance, and serialized message size. The [checked CSV](../examples/poisson_1d.csv) records the expected values. Near-roundoff residuals can vary across machines. Compare those with the documented absolute tolerance.
 
 | Case | Full-interface relative field error | Local-only relative field error |
 | --- | ---: | ---: |

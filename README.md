@@ -2,7 +2,7 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
-The project has reproducible numerical references for 1D inverse Poisson. It also includes a literature review, a comparison of the closest equations and a two-strip interface encoding diagnostic. The proposed allocation method and neural experiments are future work.
+The project has reproducible numerical references for 1D and 2D inverse Poisson. It also includes a literature review, a comparison of the closest equations and a two-strip interface encoding diagnostic. The proposed allocation method and neural experiments are future work.
 
 | Start here | What it answers |
 | --- | --- |
@@ -10,20 +10,20 @@ The project has reproducible numerical references for 1D inverse Poisson. It als
 | [Equation comparison](docs/EQUATION_COMPARISON.md) | Which claims overlap prior work and why the remaining hypothesis warrants a prototype |
 | [Problem and gap](docs/RESEARCH_GAP.md) | Who holds what, the proposed contribution, and which findings would rule it out |
 | [Roadmap](docs/ROADMAP.md) | The sequence of work, expected outputs, decision criteria, and venue timing |
-| [Poisson baselines](docs/POISSON_BASELINES.md) | The pooled, full-interface and local solvers, their equations and verified results |
-| [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the diagnostic, interpret its output, and log later experiments |
+| [1D Poisson baselines](docs/POISSON_BASELINES.md) | The pooled, full-interface and local solvers for two intervals |
+| [2D Poisson baselines](docs/POISSON_2D.md) | A multi-mode interface, pooled and decomposed agreement, mesh refinement, and CPU reproduction |
+| [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the references and diagnostic, interpret outputs, and log later experiments |
 
-## Run the numerical diagnostic
+## Run the references
 
-From this directory, run the following with Python 3.11 or later. The standard library is sufficient.
+From this directory, run the diagnostic and the 1D reference with Python 3.11 or later. These two runs use only the standard library.
 
 ```sh
 python scripts/interface_diagnostic.py --config configs/interface_diagnostic.json --output runs/interface_diagnostic.csv
 python scripts/poisson_1d.py --config configs/poisson_1d.json --output runs/poisson_1d.csv
-python -m unittest discover -s scripts -p "test_*.py"
 ```
 
-The [checked example](examples/interface_diagnostic.csv) records the expected results to the printed precision. The [reproduction guide](docs/REPRODUCIBILITY.md) explains the formula, payload model and scope of the findings.
+The [2D guide](docs/POISSON_2D.md) shows how to install the pinned CPU dependencies, run the 2D experiment, and run all seven tests. The [reproduction guide](docs/REPRODUCIBILITY.md) links to the checked outputs and explains the scope of the experiments.
 
 ## Collaborating
 

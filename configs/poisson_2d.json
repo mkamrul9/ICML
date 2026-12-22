@@ -1,0 +1,42 @@
+{
+  "modes": [1, 2, 4],
+  "cases": [
+    {
+      "name": "uniform_noiseless",
+      "mesh": [24, 24, 12],
+      "conductivity": [1.0, 1.0],
+      "true_sources": [[1.0, -0.4, 0.6], [0.6, 0.5, -0.2]],
+      "sensor_counts": [32, 32],
+      "sensor_seed": 73,
+      "noise_std": [0.0, 0.0],
+      "ridge": 0.0,
+      "seeds": [0]
+    },
+    {
+      "name": "contrast_noiseless",
+      "mesh": [30, 24, 12],
+      "conductivity": [1.0, 8.0],
+      "true_sources": [[1.0, -0.4, 0.6], [1.4, 0.7, -0.35]],
+      "sensor_counts": [32, 16],
+      "sensor_seed": 73,
+      "noise_std": [0.0, 0.0],
+      "ridge": 0.0,
+      "seeds": [0]
+    },
+    {
+      "name": "contrast_noisy",
+      "mesh": [30, 24, 12],
+      "conductivity": [1.0, 8.0],
+      "true_sources": [[1.0, -0.4, 0.6], [1.4, 0.7, -0.35]],
+      "sensor_counts": [40, 12],
+      "sensor_seed": 97,
+      "noise_std": [0.0001, 0.0002],
+      "ridge": 0.000001,
+      "seeds": [11, 23, 37, 41, 53]
+    }
+  ],
+  "refinement": {
+    "case": "contrast_noiseless",
+    "meshes": [[20, 20, 8], [40, 40, 16], [80, 80, 32]]
+  }
+}

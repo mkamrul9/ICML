@@ -1,0 +1,4 @@
+case,nx,ny,relative_forward_l2,order_from_previous
+contrast_noiseless,20,20,0.00340708087505,
+contrast_noiseless,40,40,0.000845914678629,2.00995213214
+contrast_noiseless,80,80,0.000211082373591,2.0027060447
