@@ -215,7 +215,7 @@ def row_probe_scores(states, point, end):
     return np.sqrt(total[0]), np.linalg.norm(flux/stiffness*np.sqrt(1+field_weight)), cost
 
 
-def choose_row_action(states, point, actions, spent, cap, terminal_expansion=True):
+def choose_row_action(states, point, actions, spent, cap, terminal_expansion=True, local_priority=1.0):
     choices = {a[0]:a for a in actions}
     local, port = choices.get("local"), choices.get("port")
     none = Cost(0, 0)
@@ -229,13 +229,15 @@ def choose_row_action(states, point, actions, spent, cap, terminal_expansion=Tru
     local_score, port_score, probe = row_probe_scores(states, point, port[1])
     if max(local_score, port_score) <= 1e-12:
         return None, local_score, port_score, probe, "small_proxies"
-    if local_score >= port_score:
+    if local_priority*local_score >= port_score:
         return local, local_score, port_score, probe, "local_dominates" if local is not None else "local_needed_unaffordable"
     remaining = cap-spent-probe
-    return choose_action(actions, {"local":local_score, "port":port_score}, remaining), local_score, port_score, probe, "score_per_budget"
+    return choose_action(actions, {"local":local_priority*local_score, "port":port_score}, remaining), local_score, port_score, probe, "score_per_budget"
 
 
-def run_rows(problem, systems, family, setup, steps, cap, terminal_expansion=True):
+def run_rows(problem, systems, family, setup, steps, cap, terminal_expansion=True, local_priority=1.0):
+    if not np.isfinite(local_priority) or local_priority <= 0:
+        raise ValueError("Local priority must be finite and positive.")
     states = [FactorRowState(region, system, family.basis)
               for region, system in zip(problem.regions, systems, strict=True)]
     cache = FactorRowCache(setup.matrix, len(systems[0].d))
@@ -256,7 +258,7 @@ def run_rows(problem, systems, family, setup, steps, cap, terminal_expansion=Tru
         if not actions:
             history.append(("stop", point.rank, point.steps, spent, Cost(0, 0), None, None, "caps_or_maximum"))
             break
-        chosen, local, port, probe, reason = choose_row_action(states, point, actions, spent, cap, terminal_expansion)
+        chosen, local, port, probe, reason = choose_row_action(states, point, actions, spent, cap, terminal_expansion, local_priority)
         spent += probe
         if chosen is None:
             history.append(("stop", point.rank, point.steps, spent, probe, local, port, reason))
