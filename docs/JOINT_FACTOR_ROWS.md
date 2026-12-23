@@ -8,9 +8,9 @@ Write the retained reduced Hessian with old basis $W$ and new columns $V$. If th
 
 $$Q=(L^{-1}W^TAV)^T,\quad S=V^TAV-QQ^T,\quad R=\operatorname{chol}(S),$$
 $$L_{new}=\begin{bmatrix}L&0\\Q&R\end{bmatrix},\quad
-P_{add}=R^{-1}(V^TB-QP),\quad h_{add}=R^{-1}(V^Td-Qh).$$
+P_{add}=R^{-1}(V^TB-QP),\quad h_{add}=R^{-1}(V^Td_i-Qh).$$
 
-The earlier $L$, $P$ and $h$ prefixes are copied unchanged. The coordinator retains them, applies $K\leftarrow K-P_{add}^TP_{add}$ and $b\leftarrow b-P_{add}^Th_{add}$, and solves the full trace/multiplier system. Its initial $K$ is the paid setup matrix; initial $b$ also receives each site's trace-data load. This is standard block factorization and low-rank updating. It is not a new mathematical principle.
+Here $A,B,d_i$ are the local unreduced KKT blocks. The earlier $L$, $P$ and $h$ prefixes are copied unchanged. The coordinator retains them, applies $K\leftarrow K-P_{add}^TP_{add}$ and $b\leftarrow b-P_{add}^Th_{add}$, and solves the full trace/multiplier system. Its initial $K$ is the paid setup matrix; initial $b$ also receives each site's trace-data load. This is standard block factorization and low-rank updating. It is not a new mathematical principle.
 
 Every fit starts with a fresh factor-row cache, even when setup is amortized over five fits. Sensor values change between noise realizations, so data-dependent factors are never reused across those fits. The coordinator still assembles a full dense interface KKT matrix, as in the preceding joint methods.
 
@@ -22,7 +22,7 @@ For $d$ added rows and $n=2q$, a site's checkpoint traffic is
 
 $$20+8n+8d(n+1)+8q\,\mathbf{1}_{sequence=0}.$$
 
-At $q=39$, the initial width-three checkpoint costs 5,704 bytes across two sites, 28 bytes more than the earlier full upload because of version bookkeeping. Later checkpoints send no old rows or repeated trace-data load. The cache validates sequence, width progression, site count, payload length and finite values before committing any update. Replies and probes check sequence as well. The modeled transport is synchronous and ordered; packet-loss recovery, reconnection and asynchronous execution are not implemented. These are functional consistency checks, not a privacy or security guarantee.
+At $q=39$, the initial width-three checkpoint costs 5,704 bytes across two sites, 28 bytes more than the earlier full upload because of version bookkeeping. Later checkpoints send no old rows or repeated trace-data load. The cache validates sequence, width progression, site count, payload length and finite values before committing any update. Replies and probes check sequence as well. Sites and fit context are identified by their modeled channels; the sequence checks apply within one fit. The modeled transport is synchronous and ordered; packet-loss recovery, reconnection and asynchronous execution are not implemented.
 
 The local arithmetic model retains all PCG and source-basis costs from the previous stage. For source size $m$, old width $a$, added width $d$ and $n=2q$, incremental factor formation costs
 
@@ -40,6 +40,7 @@ From the repository root in the [pinned CPU environment](../requirements-poisson
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS = '1'
 python scripts/poisson_2d_joint_rows.py --config configs/poisson_2d_hard.json --budgets configs/poisson_2d_hard_budgets.json --ports configs/poisson_2d_coefficient_ports.json --adaptive configs/poisson_2d_hard_joint_rows.json --output-dir runs/joint_rows
+python scripts/verify_joint_rows.py --output-dir runs/joint_rows
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
