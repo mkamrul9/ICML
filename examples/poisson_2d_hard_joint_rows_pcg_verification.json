@@ -1,0 +1,53 @@
+{
+  "fits_checked": 105,
+  "decisions_checked": 530,
+  "checkpoints_replayed": 425,
+  "updates": 320,
+  "unchanged_control_rows": 420,
+  "unchanged_fixed_candidates": 110,
+  "unchanged_retained_fixed_candidates": 110,
+  "incremental_fixed_candidates": 110,
+  "selected_fixed_policies_replayed": 6,
+  "comparisons": {
+    "previous_retained_ties": 7,
+    "previous_terminal_ties": 7,
+    "fixed_joint_pcg_ties": 1,
+    "fixed_retained_joint_pcg_ties": 4,
+    "fixed_incremental_joint_pcg_ties": 4,
+    "fixed_best_full_balance_losses": 21,
+    "previous_retained_wins": 12,
+    "previous_terminal_wins": 12,
+    "fixed_joint_pcg_losses": 15,
+    "fixed_retained_joint_pcg_losses": 10,
+    "fixed_incremental_joint_pcg_losses": 10,
+    "fixed_retained_joint_pcg_wins": 7,
+    "fixed_incremental_joint_pcg_wins": 7,
+    "previous_retained_losses": 2,
+    "previous_terminal_losses": 2,
+    "fixed_joint_pcg_wins": 5
+  },
+  "fit_comparisons": {
+    "tied": 35,
+    "improved": 61,
+    "worse": 9
+  },
+  "uploaded_factor_rows": 2170,
+  "cached_factor_rows_reused": 5160,
+  "same_path_bytes_saved": 3446660,
+  "same_path_products_saved": 283197360,
+  "same_path_full_cap_violations": 70,
+  "max_objective_increase": 0.0,
+  "worsening_field_updates": 23,
+  "max_flux": 2.3418766925686896e-16,
+  "max_stationarity": 1.6116665293997023e-16,
+  "max_nesting_error": 2.05466474823175e-15,
+  "max_full_upload_field_difference": 1.0680456409546938e-13,
+  "max_full_upload_source_difference": 3.3483899172964754e-12,
+  "verifier_sha256": "2bb586583c993c7399bc016300fecf4f34efd29856dd27ce07d5cbb9d5a843ef",
+  "benchmark_manifest_sha256": "94fd7a169a4283682ab1d0efc6c8ac8fd646be42289d3005a9a71a6d463eb975",
+  "derived_outputs_sha256": {
+    "poisson_2d_hard_joint_rows_pcg_comparison.csv": "f01f7ae838856ad2f889c1b7b5f83479f24a8c8ca0f067ed5e6561ba31392850",
+    "poisson_2d_hard_joint_rows_pcg_checkpoints.csv": "8ed176c317855af2e1552f934613934a1af66115754922a269bf0898089f4059",
+    "poisson_2d_hard_joint_rows_pcg_reuse.csv": "1cdec7c50c10e89de753c1c32393760dba2368e66bdde51205a57c3c2c8b65bb"
+  }
+}

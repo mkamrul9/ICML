@@ -1,5 +1,7 @@
 # Retaining source directions during local updates
 
+The subsequent [factor-row reuse experiment](JOINT_FACTOR_ROWS.md) implements incremental local factorization and transmits only newly appended rows. This full-upload retained stage remains its numerical and budget control.
+
 This experiment addresses the nonnested local progression found in [the action diagnostic](JOINT_ACTION_DIAGNOSTIC.md). Previously a later PCG approximation replaced the source response space. The new method preserves every accepted source-basis direction and adds numerically independent components from the next PCG responses. The terminal-expansion rule remains enabled. The objective, physical task, observations, noise seeds, interface families and original 30 budget scenarios are unchanged.
 
 ## Definition frozen before evaluation

@@ -6,7 +6,7 @@ The proposed paper title is **Flux-Constrained Inverse Learning under Communicat
 
 The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi. Joint source and interface fitting enforces full flux balance and reduces the large error from holding sources fixed during a trace correction. Fixed joint PCG and Cholesky remain stronger controls under the tested caps. The joint stopping guard now takes affordable terminal expansions. It improves 12 of 21 feasible family/cap comparisons, ties nine, and still trails the strongest fixed control.
 
-A separate retained-direction variant preserves earlier source spaces and restores decreasing fitted objectives during local updates. Its larger summaries increase communication cost: two feasible comparisons improve, seven tie and twelve worsen relative to the terminal-expansion controller. A fixed retained-direction control sends only its final summary; strong fixed methods remain ahead.
+A separate retained-direction variant preserves earlier source spaces and restores decreasing fitted objectives during local updates. Its larger summaries increase communication cost: two feasible comparisons improve, seven tie and twelve worsen relative to the terminal-expansion controller. A fixed retained-direction control sends only its final summary; strong fixed methods remain ahead. The latest factor-row cache sends only newly appended rows and reuses local block factors. Compared with full-upload retention it improves 12 of 21 feasible comparisons, ties seven and worsens two. It beats fixed joint PCG in five comparisons, while the strongest eligible balanced fixed control remains better in all 21.
 
 | Start here | What it answers |
 | --- | --- |
@@ -15,6 +15,7 @@ A separate retained-direction variant preserves earlier source spaces and restor
 | [Joint action diagnostic](docs/JOINT_ACTION_DIAGNOSTIC.md) | Replay of the controller with affordable counterfactual actions, isolated stopping failures and reproducible outputs |
 | [Joint stopping-guard fix](docs/JOINT_TERMINAL_EXPANSION.md) | Affordable terminal expansions, rerun fixed controls, original caps and remaining accuracy limits |
 | [Retained source directions](docs/JOINT_RETAINED_DIRECTIONS.md) | Nested local updates, paid basis growth, a single-upload fixed control and the measured cost trade-off |
+| [Cached factor rows](docs/JOINT_FACTOR_ROWS.md) | Versioned new-row uploads, incremental factors, full-upload equivalence and setup-inclusive fixed comparisons |
 | [Literature review](docs/LITERATURE.md) | Thirty published works with methods, findings, venue verification and implications for our claim |
 | [Paper scope and achievement checks](docs/PAPER_SCOPE.md) | Working title, identified problem, objectives and evidence required to establish success |
 | [Equation comparison](docs/EQUATION_COMPARISON.md) | Which claims overlap prior work and why the remaining hypothesis warrants a prototype |

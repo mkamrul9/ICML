@@ -40,3 +40,5 @@ The planned next validation data should first be independent generated physical 
 All experiments to date run locally on CPU. Kaggle is an optional GPU execution environment for later neural training. Dataset choice and training hardware are independent decisions.
 
 The [retained-direction experiment](JOINT_RETAINED_DIRECTIONS.md) reuses exactly this physical task, sensor layout and five noisy observation sets. Its additional fixed controls and checkpoint replay do not add independent test data or train a neural model.
+
+The [factor-row reuse experiment](JOINT_FACTOR_ROWS.md) also uses those same generated observations. Each noise fit starts a fresh data-dependent factor cache; only the unchanged geometric/material setup is amortized. No data-dependent factors are shared between different noisy fits, and no new dataset or neural training is introduced.
