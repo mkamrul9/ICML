@@ -1,0 +1,17 @@
+family,metric,scope,checkpoints,best,missed,tie,no_positive_gain
+adaptive_sine,field_gain,all_available,160,110,45,0,5
+adaptive_sine,field_gain,two_actions,110,110,0,0,0
+adaptive_sine,reference_gain,all_available,160,110,45,0,5
+adaptive_sine,reference_gain,two_actions,110,110,0,0,0
+adaptive_sine,field_gain_per_budget,all_available,160,110,45,0,5
+adaptive_sine,field_gain_per_budget,two_actions,110,110,0,0,0
+adaptive_sine,reference_gain_per_budget,all_available,160,110,45,0,5
+adaptive_sine,reference_gain_per_budget,two_actions,110,110,0,0,0
+adaptive_coefficient,field_gain,all_available,65,50,15,0,0
+adaptive_coefficient,field_gain,two_actions,50,50,0,0,0
+adaptive_coefficient,reference_gain,all_available,65,50,15,0,0
+adaptive_coefficient,reference_gain,two_actions,50,50,0,0,0
+adaptive_coefficient,field_gain_per_budget,all_available,65,50,15,0,0
+adaptive_coefficient,field_gain_per_budget,two_actions,50,50,0,0,0
+adaptive_coefficient,reference_gain_per_budget,all_available,65,50,15,0,0
+adaptive_coefficient,reference_gain_per_budget,two_actions,50,50,0,0,0

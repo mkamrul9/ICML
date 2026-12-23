@@ -69,3 +69,7 @@ Store versioned configurations and generation scripts in the repository, with tr
 | Evaluation | Per-seed field, sensor, source and interface errors, reference provenance and result aggregation command |
 
 Keep the tables and plots derivable from immutable run artifacts and scripts. For the final paper, rerun the documented command from a clean checkout and compare reported figures with outputs from a second machine or coworker.
+
+## Joint action diagnostic
+
+The [counterfactual diagnostic](JOINT_ACTION_DIAGNOSTIC.md) replays every original joint fit and decision, then evaluates affordable alternative actions using isolated caches. Run `python scripts/poisson_2d_joint_actions.py --config configs/poisson_2d_joint_action_diagnostic.json --output-dir runs/joint_actions` with the pinned environment and one OpenBLAS thread. Its three CSVs and manifest have checked copies in `examples/`. Reference-aware branch work is offline diagnostic overhead and is excluded from online performance claims. The complete suite now has 42 passing tests.

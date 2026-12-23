@@ -10,6 +10,7 @@ The project has reproducible numerical references for 1D and 2D inverse Poisson,
 | --- | --- |
 | [Plain-language project guide](docs/PLAIN_LANGUAGE.md) | The practical problem, what the program does, what works, and what remains unproven |
 | [Full-text joint-method review](docs/JOINT_METHOD_REVIEW.md) | Twelve close full texts, equation-level precedents, access limits and the exact remaining hypothesis |
+| [Joint action diagnostic](docs/JOINT_ACTION_DIAGNOSTIC.md) | Replay of the controller with affordable counterfactual actions, isolated stopping failures and reproducible outputs |
 | [Literature review](docs/LITERATURE.md) | Thirty published works with methods, findings, venue verification and implications for our claim |
 | [Paper scope and achievement checks](docs/PAPER_SCOPE.md) | Working title, identified problem, objectives and evidence required to establish success |
 | [Equation comparison](docs/EQUATION_COMPARISON.md) | Which claims overlap prior work and why the remaining hypothesis warrants a prototype |

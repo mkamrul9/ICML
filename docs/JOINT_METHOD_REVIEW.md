@@ -111,7 +111,7 @@ This is a research hypothesis, not an established absence in the literature. Den
 | --- | --- | --- |
 | Correct conservative reduced inverse solver | Demonstrated on current synthetic task | Preserve checks as task distribution changes |
 | New principle of joint fitting or conservation | Excluded as a standalone claim by the precedents above | Do not pursue this claim |
-| Controller identifies the better affordable action | Untested directly | Counterfactual branch diagnostic, including wrong choices and overhead |
+| Controller identifies the better affordable action | [Subsequent development diagnostic](JOINT_ACTION_DIAGNOSTIC.md): best immediate choice in 160/160 two-action decisions, but stops miss 60 helpful available expansions | Fix and evaluate stopping separately; test independent tasks and full-trajectory costs |
 | Controller beats strong fixed methods at matched caps | Unsupported: joint adaptive ties fixed joint in 4/21 feasible comparisons, trails in 17/21; trails best earlier balanced fixed in 21/21 | Validation-selected controls, independent task tests and paired uncertainty |
 | Works across heterogeneous sites and real applications | Not established | Sitewise resource tests, more regions and application measurements |
 | Meets original no-full-operator information model | Current joint implementation does not | Revise the model explicitly or change the algorithm |
