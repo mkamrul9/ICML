@@ -2,11 +2,14 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
+The proposed paper title is **Flux-Constrained Inverse Learning under Communication and Computation Budgets**. The [paper scope](docs/PAPER_SCOPE.md) records the title search, intended contribution, current evidence and proposed criteria for success.
+
 The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi. Joint source and interface fitting enforces full flux balance and reduces the large error from holding sources fixed during a trace correction. Fixed joint PCG and Cholesky remain stronger controls under the tested caps.
 
 | Start here | What it answers |
 | --- | --- |
-| [Literature review](docs/LITERATURE.md) | Which ideas already exist, which papers are closest, and how the search was done |
+| [Literature review](docs/LITERATURE.md) | Thirty published works with methods, findings, venue verification and implications for our claim |
+| [Paper scope and achievement checks](docs/PAPER_SCOPE.md) | Working title, identified problem, objectives and evidence required to establish success |
 | [Equation comparison](docs/EQUATION_COMPARISON.md) | Which claims overlap prior work and why the remaining hypothesis warrants a prototype |
 | [Problem and gap](docs/RESEARCH_GAP.md) | Who holds what, the proposed contribution, and which findings would rule it out |
 | [Roadmap](docs/ROADMAP.md) | The sequence of work, expected outputs, decision criteria, and venue timing |

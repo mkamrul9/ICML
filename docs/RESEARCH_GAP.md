@@ -31,3 +31,11 @@ The hypothesized gain comes from two regimes. A site with an inaccurate local fi
 5. Transfer to local PINNs only after the convex comparison is informative. Separate discretization/model approximation error from optimizer error. Show how any diagnostic is estimated in practice. A proof for convex fixed features should be stated for that model, with nonlinear training treated as empirical evidence unless a separate proof is established.
 
 The [equation comparison](EQUATION_COMPARISON.md) refines this target for a flux-constrained inverse problem. Its condensed KKT system is indefinite, so the SPD identity above is a reference for alternate parametrizations, outside the saddle system itself. The [1D Poisson baselines](POISSON_BASELINES.md) solve the first inverse case exactly. The two-strip diagnostic checks how energy weights change which modes to send when the exact trace is available. Estimation, budget allocation and PINNs remain research milestones in [the roadmap](ROADMAP.md).
+
+## Current evidence and scope
+
+The [30-work review](LITERATURE.md) confirms direct precedents for the component methods. Current experiments have verified pooled/full-interface agreement, charged setup and online traffic, and implemented both trace correction and joint source fitting. Joint fitting restores full flux balance while allowing source updates. The adaptive joint method still trails the strongest fully balanced fixed control in every feasible comparison in the current hard-case sweep.
+
+The joint numerical control assembles a full interface KKT operator at the coordinator from communicated factors. This differs from the original hypothesis's restriction on requiring an assembled dense interface operator. A final allocation claim must explicitly retain or revise that restriction and use comparators with the same access. Locally retained sensor records alone do not establish a formal privacy guarantee.
+
+The [paper scope](PAPER_SCOPE.md) gives the provisional title, measurable objectives, current achievements and proposed held-out evaluation criteria. The novel allocation estimate, performance advantage and neural transfer remain open research targets.

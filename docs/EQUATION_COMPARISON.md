@@ -54,3 +54,9 @@ The open experiment therefore has three controls:
 3. Require multi-mode 2D interfaces for a result on mode selection. The two-region 1D case can verify the reference and permit scalar precision tests. An exact direct exchange of a few scalars already solves that case, so it provides little reason to introduce an adaptive controller there. The [2D baseline](POISSON_2D.md) now supplies the complete interface against which to compare mode selection.
 
 Stop the allocation claim if an existing residual-budget method yields the same computable quantities at the same cost, or if the joint rule ties the strongest fixed and independently adaptive baselines at equal budgets. In that event, the reproducible comparison may still identify a useful limitation, such as when data conditioning swamps communication gains.
+
+## Scope after the joint fitting experiment
+
+The [joint method](JOINT_PCG_2D.md) sets $c_i=W_i a_i$ and solves the resulting reduced constrained quadratic problem. Substituting this source parametrization into the original KKT equations is a standard Galerkin reduction. The new experiment verifies conservation and simultaneous source updates. A publication contribution still needs a useful allocation result or a distinct failure characterization beyond that algebra.
+
+The [expanded review](LITERATURE.md) adds the published two-level PECANN method of Olson, Won and Tu, as well as randomized local reduction by Buhr and Smetana. The former strengthens the future neural scaling comparison. The latter strengthens the setup-cost comparison for reduced spaces. The new PECANN entry is verified at publisher-abstract level, and a detailed algorithm comparison remains a targeted full-text task. [Two-level PECANN](https://www.sciencedirect.com/science/article/pii/S0045782525007091), [randomized local reduction](https://doi.org/10.1137/17M1138480).
