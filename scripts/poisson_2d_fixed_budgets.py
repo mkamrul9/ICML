@@ -66,7 +66,7 @@ def local_experiments(system, lift, dtype, budgets, direct_spd=False, local_solv
     direct = (cho_solve(cho_factor(system.A, lower=True), rhs) if direct_spd
               else np.linalg.solve(system.A, rhs))
     iterate = pcg_eliminations if local_solver == "pcg" else jacobi_eliminations
-    candidates = {0: direct, **iterate(system.A, rhs, budgets)}
+    candidates = {0: direct, **(iterate(system.A, rhs, budgets) if budgets else {})}
     return {
         step: (
             (variational_summary(system, lift, B, eliminated, dtype) if step and local_solver == "pcg"

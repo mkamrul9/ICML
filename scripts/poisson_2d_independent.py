@@ -454,7 +454,7 @@ def typed_validation(path):
 
 
 def algorithm_hashes():
-    return {str(p):digest(p) for p in sorted(Path("scripts").glob("poisson_2d*.py"))}
+    return {p.as_posix():digest(p) for p in sorted(Path("scripts").glob("poisson_2d*.py"))}
 
 
 def validate_stage(protocol, tasks, out, selection_path, tasks_path):

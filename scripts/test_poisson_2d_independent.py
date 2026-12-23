@@ -8,7 +8,7 @@ import numpy as np
 from poisson_2d import make_sensors
 from poisson_2d_conservative import fixed_results
 from poisson_2d_independent import (
-    adaptive_spec, cap_key, context, evaluate_fixed, fit_upper, generate_tasks, metrics,
+    adaptive_spec, algorithm_hashes, cap_key, context, evaluate_fixed, fit_upper, generate_tasks, metrics,
     paired_statistics, read_json, reference_check, save_json, select, task_summary, validate_tasks,
 )
 
@@ -41,6 +41,7 @@ class IndependentTaskTest(unittest.TestCase):
             save_json(path, value)
             self.assertNotIn(b"\r", path.read_bytes())
             self.assertEqual(read_json(path), value)
+        self.assertTrue(all("\\" not in name for name in algorithm_hashes()))
 
     def test_reserved_sensor_locations_are_disjoint_and_full_reference_matches_pooled(self):
         ctx = self.ctx
@@ -71,6 +72,18 @@ class IndependentTaskTest(unittest.TestCase):
                 expected = next(r for r in expected if r.steps == 4)
                 self.assertEqual(cost, expected.fit)
                 self.assertAlmostEqual(value["physical_error"], expected.metrics[3], places=12)
+
+    def test_direct_only_evaluator_matches_validation_cholesky_without_iterations(self):
+        ctx = self.ctx
+        _, pooled, systems = ctx["fits"][0]
+        spec = dict(id="direct_only", group="classical", label="low_sine", solver="direct",
+                    repair="full", rank=1, steps=None)
+        sources, trace, cost = evaluate_fixed(spec, ctx, systems)
+        policy = [p for p in ctx["policies"] if p[0] == "low_sine" and p[1].shape[1] == 2]
+        reference = next(r for r in fixed_results(ctx["problem"], policy, [1, 4], ctx["fits"],
+                                                 ctx["fixed_setup"], ctx["repair_plans"]) if r.steps is None)
+        self.assertEqual(cost, reference.fit)
+        self.assertAlmostEqual(metrics(ctx, pooled, sources, trace)["physical_error"], reference.metrics[3], places=12)
 
     def test_selection_uses_validation_only_and_rejects_ineligible_or_duplicate_tasks(self):
         cap = (5, 30000, 6000000)

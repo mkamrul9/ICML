@@ -24,6 +24,20 @@ def main():
     args = parser.parse_args()
     out = args.output_dir
     protocol, tasks, selection = read_json(args.protocol), read_json(args.tasks), read_json(args.selection)
+    frozen = selection
+    patch = selection.get("evaluation_patch")
+    if patch:
+        frozen_bytes = subprocess.check_output(["git", "show", patch["frozen_revision"]+":"+args.selection.as_posix()])
+        if hashlib.sha256(frozen_bytes).hexdigest() != patch["frozen_sha256"]:
+            raise ArithmeticError("Original frozen selection hash differs.")
+        frozen = json.loads(frozen_bytes)
+        for name in ("registry", "selections", "tasks_sha256", "protocol_sha256", "validation_sha256"):
+            if frozen[name] != selection[name]:
+                raise ArithmeticError("An evaluator patch altered validation choices or evidence.")
+        old_hashes = {name.replace("\\", "/"):h for name,h in frozen["algorithm_sha256"].items()}
+        changed = [name for name,h in old_hashes.items() if selection["algorithm_sha256"][name] != h]
+        if changed != patch["changed_algorithm_files"]:
+            raise ArithmeticError("Unrecorded source changes after validation.")
     validate_tasks(tasks["cases"], protocol)
     generated = generate_tasks(protocol)
     generated["protocol_sha256"] = digest(args.protocol)
@@ -38,18 +52,21 @@ def main():
         if phase == "test" and manifest["dirty_at_start"]:
             raise ArithmeticError("The held-out run did not start from a clean committed selection.")
         for name, expected in manifest["inputs"].items():
-            if digest(name) != expected:
+            if digest(name.replace("\\", "/")) != expected:
                 raise ArithmeticError(f"Input hash differs: {name}")
-            committed_input = subprocess.check_output(["git", "show", manifest["code_revision"]+":"+Path(name).as_posix()])
+            committed_input = subprocess.check_output(["git", "show", manifest["code_revision"]+":"+name.replace("\\", "/")])
             if hashlib.sha256(committed_input).hexdigest() != expected:
                 raise ArithmeticError(f"An input differs from its recorded commit: {name}")
-        for name, expected in selection["algorithm_sha256"].items():
-            committed_code = subprocess.check_output(["git", "show", manifest["code_revision"]+":"+Path(name).as_posix()])
+        code_hashes = frozen["algorithm_sha256"] if phase != "test" else selection["algorithm_sha256"]
+        for name, expected in code_hashes.items():
+            committed_code = subprocess.check_output(["git", "show", manifest["code_revision"]+":"+name.replace("\\", "/")])
             if hashlib.sha256(committed_code).hexdigest() != expected:
                 raise ArithmeticError(f"Algorithm differs from its recorded commit: {name}")
         for name, expected in manifest["outputs"].items():
-            target = args.selection if Path(name).name == args.selection.name else out/Path(name).name
-            if digest(target) != expected:
+            basename = Path(name.replace("\\", "/")).name
+            target = args.selection if basename == args.selection.name else out/basename
+            actual_hash = patch["frozen_sha256"] if patch and phase == "validation" and target == args.selection else digest(target)
+            if actual_hash != expected:
                 raise ArithmeticError(f"Output hash differs: {name}")
         manifests[phase] = manifest
     # Demonstrate that the exact frozen choice was present in the test run's HEAD.
@@ -139,6 +156,8 @@ def main():
         test_task_records=len(summary), paired_statistics_records=len(stats), statuses=statuses,
         dirty_flags={phase:manifest["dirty_at_start"] for phase, manifest in manifests.items()},
         all_relevant_input_and_algorithm_bytes_match_recorded_commits=True,
+        evaluation_patch=patch,
+        validation_policy_registry_and_choices_unchanged_after_evaluator_patch=True,
         max_test_flux=max_flux, max_full_interface_pooled_error=max_reference_error, primary=primary,
         selection_sha256=digest(args.selection), verifier_sha256=digest(Path(__file__)),
         test_manifest_sha256=digest(out/f"{PREFIX}_test_manifest.json")))
