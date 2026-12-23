@@ -163,9 +163,9 @@ def main():
     result = dict(fits_checked=len(fits), decisions_checked=decisions_checked,
                   unchanged_control_summary_rows=unchanged, unchanged_fixed_candidates=len(load("fixed")),
                   terminal_expansions=len(expansion_rows),
-                  helpful_field_expansions=sum(row["field_after"] < row["field_before"]-1e-12 for row in expansion_rows),
-                  helpful_physical_expansions=sum(row["reference_after"] < row["reference_before"]-1e-12 for row in expansion_rows),
-                  max_nesting_error=max(row["source_space_nesting_frobenius"] for row in expansion_rows),
+                  helpful_field_expansions=int(sum(row["field_after"] < row["field_before"]-1e-12 for row in expansion_rows)),
+                  helpful_physical_expansions=int(sum(row["reference_after"] < row["reference_before"]-1e-12 for row in expansion_rows)),
+                  max_nesting_error=float(max(row["source_space_nesting_frobenius"] for row in expansion_rows)),
                   max_full_flux=max(float(row["full_flux_inf"]) for row in fits), comparisons=dict(counts))
     (out/f"{PREFIX}_verification.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
