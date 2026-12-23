@@ -200,6 +200,25 @@ def retained_fixed_sweep(problem, policies, fixed_setup, setup, steps, cases):
     return results
 
 
+def run_benchmark(case, modes, ranks, steps, settings, adaptive_runner=run_retained):
+    fits, fixed, summary, decisions = joint_benchmark(case, modes, ranks, steps, settings, adaptive_runner=adaptive_runner)
+    problem = prepare_case(case, modes)
+    port = coefficient_setup(problem.regions, problem.grid.ny-1, problem.truth_sources.shape[1])
+    _, policies, fixed_setup = build_policies(problem, modes, ranks, port)
+    cases = list(prepare_fits(case, problem))
+    setup = joint_setup(problem, cases[0][2], port.stiffness, case["sensor_counts"])
+    retained = retained_fixed_sweep(problem, policies, fixed_setup, setup, steps, cases)
+    for horizon in settings["reuse_counts"]:
+        for byte_cap in settings["byte_caps_per_fit"]:
+            for work_cap in settings["local_product_caps_per_fit"]:
+                cap = Cost(horizon*byte_cap, horizon*work_cap)
+                summary.append((horizon, byte_cap, work_cap, "fixed_retained_joint_pcg",
+                                *fixed_summary(retained, horizon, cap, "fixed_best_full_balance")))
+    retained_rows = [(r.policy, r.rank, r.steps, r.setup.bytes, r.setup.products, r.fit.bytes,
+                      r.fit.products, r.metrics[2], r.metrics[3], r.metrics[4]) for r in retained]
+    return fits, fixed, summary, decisions, retained_rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "budgets", "ports", "adaptive", "output-dir"):
@@ -216,21 +235,7 @@ def main():
     modes = np.array(config["modes"])
     ranks = sorted(set(budgets["low_mode_counts"]+ports["extra_matched_ranks"]))
     steps = sorted(budgets["local_jacobi_steps"])
-    fits, fixed, summary, decisions = joint_benchmark(case, modes, ranks, steps, settings, adaptive_runner=run_retained)
-    problem = prepare_case(case, modes)
-    port = coefficient_setup(problem.regions, problem.grid.ny-1, problem.truth_sources.shape[1])
-    _, policies, fixed_setup = build_policies(problem, modes, ranks, port)
-    cases = list(prepare_fits(case, problem))
-    setup = joint_setup(problem, cases[0][2], port.stiffness, case["sensor_counts"])
-    retained = retained_fixed_sweep(problem, policies, fixed_setup, setup, steps, cases)
-    for horizon in settings["reuse_counts"]:
-        for byte_cap in settings["byte_caps_per_fit"]:
-            for work_cap in settings["local_product_caps_per_fit"]:
-                cap = Cost(horizon*byte_cap, horizon*work_cap)
-                summary.append((horizon, byte_cap, work_cap, "fixed_retained_joint_pcg",
-                                *fixed_summary(retained, horizon, cap, "fixed_best_full_balance")))
-    retained_rows = [(r.policy, r.rank, r.steps, r.setup.bytes, r.setup.products, r.fit.bytes,
-                      r.fit.products, r.metrics[2], r.metrics[3], r.metrics[4]) for r in retained]
+    fits, fixed, summary, decisions, retained_rows = run_benchmark(case, modes, ranks, steps, settings)
     outputs = []
     for name, fields, rows in zip(("fits", "fixed", "summary", "decisions", "retained_fixed"),
                                   (FIT_FIELDS, FIXED_FIELDS, SUMMARY_FIELDS, DECISION_FIELDS, FIXED_FIELDS),
