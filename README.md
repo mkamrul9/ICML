@@ -1,5 +1,7 @@
 # Communication budgets for federated PDE reconstruction
 
+The independent evaluation now uses four development, eight validation and twenty held-out physical cases, with five noise realizations each. At the primary setup-inclusive cap, mean physical field error is 16.21% for adaptive versus 1.94% for the validation-selected fixed Cholesky control, which wins all twenty tasks. The current adaptive advantage is not supported. See the [frozen evaluation](docs/INDEPENDENT_CASES.md).
+
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
 The proposed paper title is **Flux-Constrained Inverse Learning under Communication and Computation Budgets**. The [paper scope](docs/PAPER_SCOPE.md) records the title search, intended contribution, current evidence and proposed criteria for success.
@@ -10,6 +12,7 @@ A separate retained-direction variant preserves earlier source spaces and restor
 
 | Start here | What it answers |
 | --- | --- |
+| [Independent cases and held-out evaluation](docs/INDEPENDENT_CASES.md) | Frozen validation choices, twenty test tasks, paired uncertainty and the negative primary result |
 | [Plain-language project guide](docs/PLAIN_LANGUAGE.md) | The practical problem, what the program does, what works, and what remains unproven |
 | [Full-text joint-method review](docs/JOINT_METHOD_REVIEW.md) | Thirteen close full texts, equation-level precedents, access limits and the exact remaining hypothesis |
 | [Joint action diagnostic](docs/JOINT_ACTION_DIAGNOSTIC.md) | Replay of the controller with affordable counterfactual actions, isolated stopping failures and reproducible outputs |

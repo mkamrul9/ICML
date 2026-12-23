@@ -1,0 +1,77 @@
+{
+  "physical_tasks": {
+    "development": 4,
+    "validation": 8,
+    "test": 20
+  },
+  "unique_noise_datasets": 160,
+  "validation_candidates": 590,
+  "validation_records": 6112,
+  "test_fit_records": 18000,
+  "test_task_records": 3600,
+  "paired_statistics_records": 150,
+  "statuses": {
+    "no_validation_feasible_candidate": 7800,
+    "ok": 10200
+  },
+  "dirty_flags": {
+    "development": true,
+    "validation": true,
+    "test": false
+  },
+  "all_relevant_input_and_algorithm_bytes_match_recorded_commits": true,
+  "evaluation_patch": {
+    "frozen_revision": "21c8cd30aeebd11dcf02d7508712cbd0ffb11b31",
+    "frozen_sha256": "313238dd8eb94e3e503eb991265eb831be823ecca9db02b67d0250edaffb48a4",
+    "validation_algorithm_sha256": {
+      "scripts\\poisson_2d.py": "9b333e160ab73860fe659232172bf5a480ac7d94a2a64de7ebe7b14e3870cbfc",
+      "scripts\\poisson_2d_adaptive.py": "b1cb4af7086a169ec646cca82f75b5d3beaa7afacbdd832d61405d8817b62e4e",
+      "scripts\\poisson_2d_coefficient_ports.py": "fea45eee289bf075c113b4cf436cf4e87e4331d26943e78a4112ebf46e7bc7f7",
+      "scripts\\poisson_2d_conservative.py": "0901c20f03158cf7c85f34d001258e29595af86f498ab6c8ca62d17ad4b9649e",
+      "scripts\\poisson_2d_fixed_budgets.py": "0050ece093759170fa82cba3765bb85d22b3d325cf85df301ae1862e0329a424",
+      "scripts\\poisson_2d_independent.py": "f113335b3eb07f9433bceee4b7df2e179e4e27566d87379e6834bf95b934d77f",
+      "scripts\\poisson_2d_interface_cache.py": "b408ea811501756e8348ce0c202792675d6005fc84b2ceaf0860684d70312ad5",
+      "scripts\\poisson_2d_joint.py": "dc3eff612b6441f78e88d589d7e9cc35a0aaca57c5031e9a0fb29236550470c4",
+      "scripts\\poisson_2d_joint_actions.py": "a35f03ae252ef387ff05e359f72beb5fa93f6c41e0a4f47317474188223f190f",
+      "scripts\\poisson_2d_joint_retained.py": "afbb460cb8d597d14e625b525b2c86fc6b7eb76a98f0d9f3b860116e4a03e7ac",
+      "scripts\\poisson_2d_joint_rows.py": "b71d8205c6ba0536ebf7762113e0b05aa71bd31a926f84278eaf78bc4a82274e",
+      "scripts\\poisson_2d_pcg.py": "47cdb4a96eadbda8b32ea1f059da16aed42f3a77598f99e5515f53173c727a67"
+    },
+    "changed_algorithm_files": [
+      "scripts/poisson_2d_fixed_budgets.py",
+      "scripts/poisson_2d_independent.py"
+    ],
+    "reason": "Direct-only local evaluation skips the unused empty iteration list; algorithm fingerprint path keys use portable forward slashes. Direct Cholesky, all nonempty-budget solver paths, tuning evidence, registry and choices are unchanged.",
+    "test_information_used_for_selection": "none; the failed evaluation emitted no task report or results CSV",
+    "policy_registry_and_choices_changed": false
+  },
+  "validation_policy_registry_and_choices_unchanged_after_evaluator_patch": true,
+  "max_test_flux": 2.870099991e-15,
+  "max_full_interface_pooled_error": 3.79396014961e-12,
+  "primary": {
+    "cap": "5:30000:6000000",
+    "fit_count": 5,
+    "bytes_cap_per_fit": 30000,
+    "products_cap_per_fit": 6000000,
+    "comparator": "fixed_overall",
+    "paired_tasks": 20,
+    "adaptive_coverage": 20,
+    "comparator_coverage": 20,
+    "adaptive_mean": 0.16214102040658,
+    "comparator_mean": 0.019372114435596003,
+    "adaptive_minus_fixed": 0.14276890597098402,
+    "delta_ci_low": 0.1081903780984851,
+    "delta_ci_high": 0.18361633578014694,
+    "relative_improvement": -7.369815331497733,
+    "relative_ci_low": -9.540951081480026,
+    "relative_ci_high": -5.951079027907342,
+    "task_wins": 0,
+    "task_ties": 0,
+    "task_losses": 20,
+    "primary": 1,
+    "passes_practical_threshold": 0
+  },
+  "selection_sha256": "5843c8b792ed1bbda85be5ce99d88f87445f70129caf83bcd2b7708ab4c007b3",
+  "verifier_sha256": "0fc4c5b399a69a68a5b2ba8a4678d693ed668391fe8e4b512b2fef5c37d148c5",
+  "test_manifest_sha256": "8191f9811a7da606238b1b03153fb412094464250b1a06081759cf6dd6176404"
+}

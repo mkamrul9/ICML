@@ -1,0 +1,38 @@
+{
+  "phase": "test",
+  "code_revision": "d54a2f12eafa3ae44ce1ef092b673310756b4125",
+  "dirty_at_start": false,
+  "command": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "scripts/poisson_2d_independent.py",
+    "--phase",
+    "test",
+    "--protocol",
+    "configs/poisson_2d_independent_protocol.json",
+    "--tasks",
+    "configs/poisson_2d_independent_tasks.json",
+    "--selection",
+    "configs/poisson_2d_independent_selected.json",
+    "--output-dir",
+    "runs/independent"
+  ],
+  "python": "3.14.0",
+  "numpy": "2.3.4",
+  "scipy": "1.17.1",
+  "elapsed_seconds": 51.19966059998842,
+  "inputs": {
+    "configs\\poisson_2d_independent_protocol.json": "812a2bfe9f5c05ba601d2b0cd0af19c987c65fb82fe4fc866a140e72376364e2",
+    "configs\\poisson_2d_independent_tasks.json": "dc7750485022508480148f7cf1baac0a9cc9441d01b33b984d593ed246de6b57",
+    "configs\\poisson_2d_hard.json": "6330378a683048f29230d08793ea373f4dae9d9e30c4c37b6ffbda8211a24332",
+    "configs\\poisson_2d_hard_budgets.json": "0e2f72e358bca2445b1b24458d736891856322d311ef694ef86f4b500b3f480c",
+    "configs\\poisson_2d_coefficient_ports.json": "c330db3707968c445d8f7a630b5012872bf254a057ccb0cec1c5c76ddbc5b816",
+    "configs\\poisson_2d_hard_joint_rows.json": "f09a2bc9193a3ffc76f7b7661dd9e30edb3c32f2a69cfdd4fd907991fa1fa6d2",
+    "configs\\poisson_2d_independent_selected.json": "5843c8b792ed1bbda85be5ce99d88f87445f70129caf83bcd2b7708ab4c007b3"
+  },
+  "outputs": {
+    "runs\\independent\\poisson_2d_independent_test_fits.csv": "f8574a9e20fe6706a5cb15bc9db78b8e8e6bdbba8c57286cb9e0c23b9d2a4626",
+    "runs\\independent\\poisson_2d_independent_test_tasks.csv": "62ad7dbca66bf8aba86ecb6b0d4c73f67669345b65c9657787b78bfd7116675d",
+    "runs\\independent\\poisson_2d_independent_test_pooled.csv": "6d31cd92c291acd6acb815b99e326e65a1eecc527d1fd23cf1ea06b4cdc922b5",
+    "runs\\independent\\poisson_2d_independent_test_statistics.csv": "63ac65f7a2d0d0cf3e630f748043429681f6cfbdf47e6ef87ae8b03f7ac5cd0c"
+  }
+}

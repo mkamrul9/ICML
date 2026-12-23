@@ -1,5 +1,7 @@
 # Problem and candidate research gap
 
+The subsequent [independent-task study](INDEPENDENT_CASES.md) freezes settings on eight validation tasks and evaluates twenty test tasks. Its primary result favors a fixed Cholesky control on all twenty tasks, with mean physical errors 1.94% fixed versus 16.21% adaptive at equal allowed caps including setup. The remaining allocation hypothesis is unsupported by this held-out assessment. Further changes must be developed outside the reported test set and assessed on fresh held-out cases.
+
 The [full-text joint-method review](JOINT_METHOD_REVIEW.md) supersedes any broader novelty interpretation below. Existing methods already connect boundary errors with inverse source errors, jointly estimate physical parameters and reduced boundary coordinates, and enforce conservation in reduced optimization. The remaining conditional gap concerns inexpensive locally available action ranking under paid byte/work caps, with full conservation and declared coordinator access. Its benefit is currently unproven.
 
 ## Setting
