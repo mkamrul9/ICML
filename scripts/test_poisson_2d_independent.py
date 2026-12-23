@@ -1,5 +1,6 @@
 import copy
 import unittest
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +9,7 @@ from poisson_2d import make_sensors
 from poisson_2d_conservative import fixed_results
 from poisson_2d_independent import (
     adaptive_spec, cap_key, context, evaluate_fixed, fit_upper, generate_tasks, metrics,
-    paired_statistics, read_json, reference_check, select, task_summary, validate_tasks,
+    paired_statistics, read_json, reference_check, save_json, select, task_summary, validate_tasks,
 )
 
 
@@ -32,6 +33,14 @@ class IndependentTaskTest(unittest.TestCase):
             validate_tasks(bad, self.protocol)
         for case in self.tasks["cases"]:
             self.assertTrue(all(sum(abs(a) for _, a in side) < 1 for side in case["conductivity_modulation"]))
+
+    def test_json_artifacts_use_checkout_stable_lf_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"artifact.json"
+            value = {"split":"validation", "seeds":[101, 102]}
+            save_json(path, value)
+            self.assertNotIn(b"\r", path.read_bytes())
+            self.assertEqual(read_json(path), value)
 
     def test_reserved_sensor_locations_are_disjoint_and_full_reference_matches_pooled(self):
         ctx = self.ctx
