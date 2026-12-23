@@ -1,0 +1,9 @@
+{
+  "case_config": "configs/poisson_2d_hard.json",
+  "budget_config": "configs/poisson_2d_hard_budgets.json",
+  "port_config": "configs/poisson_2d_coefficient_ports.json",
+  "adaptive_config": "configs/poisson_2d_hard_adaptive.json",
+  "reference_fits": "examples/poisson_2d_hard_joint_pcg_fits.csv",
+  "reference_decisions": "examples/poisson_2d_hard_joint_pcg_decisions.csv",
+  "gain_tolerance": 1e-12
+}
