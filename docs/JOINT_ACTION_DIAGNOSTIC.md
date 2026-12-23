@@ -1,5 +1,7 @@
 # Diagnostic of the joint controller's next action
 
+The subsequent [terminal-expansion experiment](JOINT_TERMINAL_EXPANSION.md) implements the identified stopping change, reruns the original budgets and fixed controls, and records both helpful and worsening individual expansions. The historical diagnostic below remains reproducible.
+
 This development experiment tests a specific hypothesis before changing the controller: at a visited checkpoint, do its local-work and next-direction scores rank the actual improvements from the two affordable next actions? It can distinguish poor rankings from an ineffective action set. It does not introduce a new online method or establish novelty.
 
 ## Frozen experiment definition

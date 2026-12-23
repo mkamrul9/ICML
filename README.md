@@ -4,13 +4,14 @@ This project studies how sites with regional measurements can reconstruct one ph
 
 The proposed paper title is **Flux-Constrained Inverse Learning under Communication and Computation Budgets**. The [paper scope](docs/PAPER_SCOPE.md) records the title search, intended contribution, current evidence and proposed criteria for success.
 
-The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi. Joint source and interface fitting enforces full flux balance and reduces the large error from holding sources fixed during a trace correction. Fixed joint PCG and Cholesky remain stronger controls under the tested caps.
+The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi. Joint source and interface fitting enforces full flux balance and reduces the large error from holding sources fixed during a trace correction. Fixed joint PCG and Cholesky remain stronger controls under the tested caps. The joint stopping guard now takes affordable terminal expansions. It improves 12 of 21 feasible family/cap comparisons, ties nine, and still trails the strongest fixed control.
 
 | Start here | What it answers |
 | --- | --- |
 | [Plain-language project guide](docs/PLAIN_LANGUAGE.md) | The practical problem, what the program does, what works, and what remains unproven |
 | [Full-text joint-method review](docs/JOINT_METHOD_REVIEW.md) | Thirteen close full texts, equation-level precedents, access limits and the exact remaining hypothesis |
 | [Joint action diagnostic](docs/JOINT_ACTION_DIAGNOSTIC.md) | Replay of the controller with affordable counterfactual actions, isolated stopping failures and reproducible outputs |
+| [Joint stopping-guard fix](docs/JOINT_TERMINAL_EXPANSION.md) | Affordable terminal expansions, rerun fixed controls, original caps and remaining accuracy limits |
 | [Literature review](docs/LITERATURE.md) | Thirty published works with methods, findings, venue verification and implications for our claim |
 | [Paper scope and achievement checks](docs/PAPER_SCOPE.md) | Working title, identified problem, objectives and evidence required to establish success |
 | [Equation comparison](docs/EQUATION_COMPARISON.md) | Which claims overlap prior work and why the remaining hypothesis warrants a prototype |

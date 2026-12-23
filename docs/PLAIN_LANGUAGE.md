@@ -32,7 +32,7 @@ We have not achieved our main performance goal. At a representative allowance, t
 
 The main building blocks already exist: regional inverse estimation, informative boundary spaces, conservation constraints and adaptive stopping. The [full-text review](JOINT_METHOD_REVIEW.md) identifies their equations and the differences from our implementation. We cannot honestly call the current combination a proven novel method.
 
-The possible contribution is a better rule for choosing the next calculation or message from information that the sites can afford to obtain. We need to show both why it works and when it improves the final estimate after charging all costs. The next diagnostic checks the current rule's choices directly. If the available actions themselves are ineffective, changing only the rule will be insufficient.
+The possible contribution is a better rule for choosing the next calculation or message from information that the sites can afford to obtain. We need to show both why it works and when it improves the final estimate after charging all costs. The action diagnostic checked the rule directly and found premature stopping. The revised guard now uses affordable final expansions and improves 12 of 21 development comparisons, but still trails strong fixed methods. Some individual expansions worsen physical accuracy despite fitting observations better. See [the stopping experiment](JOINT_TERMINAL_EXPANSION.md). If the available actions themselves are ineffective, changing only the rule will be insufficient.
 
 ## What data and hardware are involved?
 

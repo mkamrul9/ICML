@@ -1,0 +1,35 @@
+{
+  "code_revision": "6fff699dcedcd594efb899ddbe85abed5b7f654b",
+  "dirty_at_start": false,
+  "command": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "scripts/poisson_2d_joint.py",
+    "--config",
+    "configs/poisson_2d_hard.json",
+    "--budgets",
+    "configs/poisson_2d_hard_budgets.json",
+    "--ports",
+    "configs/poisson_2d_coefficient_ports.json",
+    "--adaptive",
+    "configs/poisson_2d_hard_joint_terminal.json",
+    "--output-dir",
+    "runs/joint_terminal"
+  ],
+  "python": "3.14.0",
+  "numpy": "2.3.4",
+  "scipy": "1.17.1",
+  "elapsed_seconds": 39.92093379999278,
+  "terminal_expansion": true,
+  "inputs": {
+    "configs\\poisson_2d_hard.json": "6330378a683048f29230d08793ea373f4dae9d9e30c4c37b6ffbda8211a24332",
+    "configs\\poisson_2d_hard_budgets.json": "0e2f72e358bca2445b1b24458d736891856322d311ef694ef86f4b500b3f480c",
+    "configs\\poisson_2d_coefficient_ports.json": "c330db3707968c445d8f7a630b5012872bf254a057ccb0cec1c5c76ddbc5b816",
+    "configs\\poisson_2d_hard_joint_terminal.json": "6e4229ba4f64e4f84b43aed7b61cba1f6e3b338450f0dd94e756db1c46504513"
+  },
+  "outputs": {
+    "poisson_2d_hard_joint_terminal_pcg_fits.csv": "c3a38a3d5c8b6d9f7d1487915de68b3398862c24824e4a0174c052d056874364",
+    "poisson_2d_hard_joint_terminal_pcg_fixed.csv": "1fab1c230a7a2eec2719bedbad22643384b40036e6dfc20064f08dcf8b42f67f",
+    "poisson_2d_hard_joint_terminal_pcg_summary.csv": "8336d09b8fe93eeba1abb6ce71d49ad7701d6217a374b34bb685619e0e5a2d38",
+    "poisson_2d_hard_joint_terminal_pcg_decisions.csv": "755a754189e25d60826512301e23f349691a497d01ecccb05951a3be9271bd56"
+  }
+}

@@ -1,5 +1,7 @@
 # Paper scope, working title and achievement checks
 
+The [terminal-expansion guard](JOINT_TERMINAL_EXPANSION.md) improves 12 of 21 feasible development family/cap medians with no worsening final comparisons. Strong fixed controls remain better; this is a stopping correction, not evidence of a novel adaptive advantage.
+
 The [full-text joint-method review](JOINT_METHOD_REVIEW.md) narrows the candidate contribution further: inverse boundary-error analysis, joint parameter/boundary estimation and conservation-constrained reduction already exist. Our present joint solver is a correctness reference. An original allocation result remains unestablished. The [plain-language guide](PLAIN_LANGUAGE.md) explains the application, current synthetic evidence and target.
 
 Proposed working title is **Flux-Constrained Inverse Learning under Communication and Computation Budgets**.

@@ -1,0 +1,26 @@
+{
+  "fits_checked": 105,
+  "decisions_checked": 470,
+  "unchanged_control_summary_rows": 390,
+  "unchanged_fixed_candidates": 110,
+  "terminal_expansions": 95,
+  "helpful_field_expansions": 85,
+  "helpful_physical_expansions": 85,
+  "worsened_field_expansions": 10,
+  "worsened_physical_expansions": 10,
+  "max_nesting_error": 3.634937605764152e-15,
+  "max_full_flux": 6.96491475605e-16,
+  "comparisons": {
+    "tied": 9,
+    "fixed_joint_pcg_ties": 4,
+    "fixed_best_full_balance_losses": 21,
+    "improved": 12,
+    "fixed_joint_pcg_losses": 17
+  },
+  "verifier_sha256": "f8b7a34e6b95b5aaf920c1a145cfebffe1c195362c2ac334c2573c20166223dd",
+  "benchmark_manifest_sha256": "1872c5b6b031f7601e8e6861575613b944992365c13b0204d54fb26f27b1edad",
+  "derived_outputs_sha256": {
+    "poisson_2d_hard_joint_terminal_pcg_comparison.csv": "d508c93dc1c2d5d06e769fe1ae878676346c57651dd9b36138b8d75251ccb86a",
+    "poisson_2d_hard_joint_terminal_pcg_expansions.csv": "cba119bf266fb307dcbb54af0b354c13f552fe4a9110f09010ce9cbf3af08d15"
+  }
+}

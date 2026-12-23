@@ -1,5 +1,7 @@
 # Joint source and interface fitting with flux balance
 
+The later [terminal-expansion experiment](JOINT_TERMINAL_EXPANSION.md) fixes premature stopping in the joint controller. Use its new configuration for the revised rule. The original configuration and outputs below remain the legacy control.
+
 The joint update treats the source coordinates as optimization variables while enforcing the original full-interface flux constraint. On the representative five-fit cap, adaptive public PCG reached 4.72% field error to pooled with roundoff flux imbalance. The previous trace-only correction reached 19.05%. Fixed PCG with the same joint update matched 4.72% with fewer bytes, and corrected fixed Cholesky reached 0.03497%.
 
 ## Reproduce the CPU experiment

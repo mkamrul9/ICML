@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -39,6 +40,14 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     out = args.output_dir
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest = json.loads((out/f"{PREFIX}_manifest.json").read_text())
+    for name, expected in manifest["inputs"].items():
+        if digest(Path(name)) != expected:
+            raise ArithmeticError(f"Benchmark input changed: {name}")
+    for name, expected in manifest["outputs"].items():
+        if digest(out/name) != expected:
+            raise ArithmeticError(f"Benchmark output changed: {name}")
     previous = Path("examples")
     load = lambda name: read(out / f"{PREFIX}_{name}.csv")
     old = {key(row, ("comparison",)): row for row in read(previous / "poisson_2d_hard_joint_pcg_summary.csv")}
@@ -165,8 +174,14 @@ def main():
                   terminal_expansions=len(expansion_rows),
                   helpful_field_expansions=int(sum(row["field_after"] < row["field_before"]-1e-12 for row in expansion_rows)),
                   helpful_physical_expansions=int(sum(row["reference_after"] < row["reference_before"]-1e-12 for row in expansion_rows)),
+                  worsened_field_expansions=int(sum(row["field_after"] > row["field_before"]+1e-12 for row in expansion_rows)),
+                  worsened_physical_expansions=int(sum(row["reference_after"] > row["reference_before"]+1e-12 for row in expansion_rows)),
                   max_nesting_error=float(max(row["source_space_nesting_frobenius"] for row in expansion_rows)),
-                  max_full_flux=max(float(row["full_flux_inf"]) for row in fits), comparisons=dict(counts))
+                  max_full_flux=max(float(row["full_flux_inf"]) for row in fits), comparisons=dict(counts),
+                  verifier_sha256=digest(Path(__file__)),
+                  benchmark_manifest_sha256=digest(out/f"{PREFIX}_manifest.json"),
+                  derived_outputs_sha256={f"{PREFIX}_{name}.csv":digest(out/f"{PREFIX}_{name}.csv")
+                                          for name in ("comparison", "expansions")})
     (out/f"{PREFIX}_verification.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
