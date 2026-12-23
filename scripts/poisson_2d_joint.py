@@ -118,6 +118,14 @@ def source_packet(system, columns):
     basis, singular, _ = np.linalg.svd(columns, full_matrices=False)
     width = 0 if not singular.size else int(np.count_nonzero(singular > 1e-12 * singular[0]))
     basis = basis[:, :width]
+    return packet_from_basis(system, basis)
+
+
+def packet_from_basis(system, basis):
+    """Encode a constrained inverse factor for an already orthonormal source basis."""
+    n = system.B.shape[1]
+    q = n // 2
+    width = basis.shape[1]
     if width:
         gram = basis.T @ system.A @ basis
         factor = cholesky((gram + gram.T) * 0.5, lower=True)
@@ -275,7 +283,7 @@ def fixed_sweep(problem, policies, fixed_setup, setup, steps, cases):
     return results
 
 
-def run_benchmark(case, modes, ranks, steps, settings):
+def run_benchmark(case, modes, ranks, steps, settings, adaptive_runner=run_joint):
     # Recompute the existing fixed and adaptive controls from the same configurations.
     _, _, reference_summary = conservative_benchmark(case, modes, ranks, steps, settings)
     summary = list(reference_summary)
@@ -305,7 +313,7 @@ def run_benchmark(case, modes, ranks, steps, settings):
                                    (cap.products - startup.products) // horizon)
                     history, prices = [], []
                     for seed, pooled, systems in cases:
-                        result = run_joint(problem, systems, family, setup, steps, per_fit,
+                        result = adaptive_runner(problem, systems, family, setup, steps, per_fit,
                                            terminal_expansion=settings.get("terminal_expansion", False))
                         if result is None:
                             break
