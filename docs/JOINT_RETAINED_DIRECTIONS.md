@@ -12,6 +12,17 @@ For a local-iteration update, at most $2r+1$ new directions can be added. For an
 
 The arithmetic model charges the original RHS projection and requested cached PCG updates, two residual projections, Frobenius scaling, a residual SVD allowance, two projections of the new vectors, QR, and factor/recovery work for the enlarged source basis. QR and factor work use the actual new width; prospective decisions use a conservative width bound. Each checkpoint uploads the full refreshed whitened factor and load for that width. Storage of the retained $m\times k$ basis is local; memory copies and peak resident memory are not priced by the existing arithmetic model. Setup and probes retain their original costs. Coordinator arithmetic, common finite-element preparation and network framing retain the previously declared exclusions.
 
+For explicit reproduction, put $n=2q$, $p=2r+1$, $s=\min(m,p)$, old width $k_0$, added width $d$ and final width $k=k_0+d$. For $u$ requested new PCG column iterations, RHS/PCG work is $2mqr+2mqr+2mp+u(m^2+6m)$. Initial SVD work is $4ms^2+8s^3$. With $0<k_0<m$, extra basis work is
+
+$$mp+4mk_0p+4mps+8s^3+4mk_0d+4md^2.$$
+
+At $k_0=m$ no basis construction is needed. Factor and recovery work is
+
+$$m^2k+mk^2+mkn+mk+\frac{k(k-1)(k+1)}6+
+\frac{k(k-1)(n+1)}2+kn+\frac{k(k-1)}2+mk.$$
+
+These are modeled arithmetic allowances, not measured FLOPs. Per-site checkpoint traffic is $4+2+8\{k(2q+1)+q\}+16q$ bytes. See `basis_products`, `factor_products` and `retained_price` in [the implementation](../scripts/poisson_2d_joint_retained.py). Only old widths, requested actions and declared bounds enter planning; no unperformed SVD or reference error is available for free.
+
 The earlier fixed PCG, Jacobi, Cholesky, correction and fixed joint controls are recomputed unchanged. An additional fixed retained-direction control follows the same prescribed iteration levels at one fixed interface rank. It builds the retained source space locally and sends only the final packet. Its candidate price includes every local basis update, one final factor/recovery and one command/upload/reply, plus setup. Intermediate packets and coordinator fits used to enumerate candidates in the benchmark are not prerequisites of that fixed policy and are not charged to it. Maximum byte and work prices across the five noise seeds are used for eligibility. Selection is retrospective on development errors, as for the earlier fixed sweep. This control distinguishes retaining directions from adaptively choosing the update schedule.
 
 ## Reproduce on CPU
@@ -21,6 +32,7 @@ From the repository root with the [pinned dependencies](../requirements-poisson-
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS = '1'
 python scripts/poisson_2d_joint_retained.py --config configs/poisson_2d_hard.json --budgets configs/poisson_2d_hard_budgets.json --ports configs/poisson_2d_coefficient_ports.json --adaptive configs/poisson_2d_hard_joint_retained.json --output-dir runs/joint_retained
+python scripts/verify_joint_retained.py --output-dir runs/joint_retained
 python -m unittest discover -s scripts -p "test_*.py"
 ~~~
 
