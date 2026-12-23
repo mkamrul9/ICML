@@ -1,0 +1,8 @@
+{
+  "case": "hard_modulated_noisy",
+  "direct_spd": true,
+  "reuse_counts": [1, 5],
+  "byte_caps_per_fit": [1632, 9384, 30000, 64000, 160000],
+  "local_product_caps_per_fit": [1800000, 6000000, 24000000],
+  "terminal_expansion": true
+}

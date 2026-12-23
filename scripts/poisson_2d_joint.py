@@ -1,12 +1,18 @@
 """Fit sources and the full trace jointly in local PCG response spaces."""
 
 import argparse
+import hashlib
 import json
+import platform
 import struct
+import subprocess
+import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+import scipy
 from scipy.linalg import cholesky, solve_triangular
 
 from poisson_2d import prepare_case, write_csv
@@ -175,7 +181,17 @@ def make_checkpoint(states, matrix, rank, steps, previous_rank=0, previous_steps
     return Checkpoint(rank, steps, sources, z), spent
 
 
-def run_joint(problem, systems, family, setup, steps, cap):
+def choose_joint_action(states, point, actions, spent, cap, terminal_expansion=False):
+    """Use an affordable terminal expansion when no local action remains."""
+    choices = {action[0]: action for action in actions}
+    port = choices.get("port")
+    if (terminal_expansion and "local" not in choices and port is not None
+            and (spent + port[3]).fits(cap)):
+        return port, None, None, Cost(0, 0), "terminal_expansion"
+    return choose_local_first(states, point, actions, spent, cap)
+
+
+def run_joint(problem, systems, family, setup, steps, cap, terminal_expansion=False):
     states = [JointState(region, system, family.basis)
               for region, system in zip(problem.regions, systems, strict=True)]
     q, m = family.basis.shape[0], len(systems[0].d)
@@ -197,7 +213,8 @@ def run_joint(problem, systems, family, setup, steps, cap):
             history.append(("stop", point.rank, point.steps, spent, Cost(0, 0),
                             None, None, "caps_or_maximum"))
             break
-        chosen, local, port, probe, reason = choose_local_first(states, point, actions, spent, cap)
+        chosen, local, port, probe, reason = choose_joint_action(
+            states, point, actions, spent, cap, terminal_expansion)
         spent += probe
         if chosen is None:
             history.append(("stop", point.rank, point.steps, spent, probe, local, port, reason))
@@ -288,7 +305,8 @@ def run_benchmark(case, modes, ranks, steps, settings):
                                    (cap.products - startup.products) // horizon)
                     history, prices = [], []
                     for seed, pooled, systems in cases:
-                        result = run_joint(problem, systems, family, setup, steps, per_fit)
+                        result = run_joint(problem, systems, family, setup, steps, per_fit,
+                                           terminal_expansion=settings.get("terminal_expansion", False))
                         if result is None:
                             break
                         point, spent, states, trace = result
@@ -327,15 +345,33 @@ def main():
     for name in ("config", "budgets", "ports", "adaptive", "output-dir"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args()
+    started = time.perf_counter()
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())
     config, budgets, ports, settings = [
         json.loads(path.read_text(encoding="utf-8"))
         for path in (args.config, args.budgets, args.ports, args.adaptive)]
     case = next(c for c in config["cases"] if c["name"] == settings["case"])
     ranks = sorted(set(budgets["low_mode_counts"] + ports["extra_matched_ranks"]))
     rows = run_benchmark(case, np.array(config["modes"]), ranks, sorted(budgets["local_jacobi_steps"]), settings)
+    prefix = "poisson_2d_hard_joint_terminal_pcg" if settings.get("terminal_expansion", False) else "poisson_2d_hard_joint_pcg"
+    outputs = []
     for name, fields, values in zip(("fits", "fixed", "summary", "decisions"),
                                    (FIT_FIELDS, FIXED_FIELDS, SUMMARY_FIELDS, DECISION_FIELDS), rows, strict=True):
-        write_csv(args.output_dir / f"poisson_2d_hard_joint_pcg_{name}.csv", fields, values)
+        path = args.output_dir / f"{prefix}_{name}.csv"
+        write_csv(path, fields, values)
+        outputs.append(path)
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    inputs = [args.config, args.budgets, args.ports, args.adaptive]
+    manifest = dict(code_revision=revision, dirty_at_start=dirty,
+                    command=[sys.executable, *sys.argv], python=platform.python_version(),
+                    numpy=np.__version__, scipy=scipy.__version__,
+                    elapsed_seconds=time.perf_counter()-started,
+                    terminal_expansion=settings.get("terminal_expansion", False),
+                    inputs={str(path):digest(path) for path in inputs},
+                    outputs={path.name:digest(path) for path in outputs})
+    (args.output_dir / f"{prefix}_manifest.json").write_text(
+        json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

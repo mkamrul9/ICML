@@ -1,16 +1,17 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from scipy.linalg import block_diag
 
 from poisson_2d import LocalSystem, prepare_case
-from poisson_2d_adaptive import Cost, build_policies, prepare_fits
+from poisson_2d_adaptive import Checkpoint, Cost, build_policies, prepare_fits
 from poisson_2d_coefficient_ports import coefficient_setup
 from poisson_2d_conservative import FLUX_TOL, measure
 from poisson_2d_joint import (
-    JointState, checkpoint_price, coordinate, joint_setup, make_checkpoint,
+    JointState, checkpoint_price, choose_joint_action, coordinate, joint_setup, make_checkpoint,
     run_joint, source_packet, stationarity,
 )
 
@@ -119,6 +120,68 @@ class JointPCGTest(unittest.TestCase):
         np.testing.assert_allclose(cached.sources, direct.sources, rtol=1e-10, atol=1e-12)
         np.testing.assert_allclose(cached.z, direct.z, rtol=1e-10, atol=1e-12)
         self.assertLess(cached_cost.products, direct_cost.products)
+
+    def test_terminal_guard_repairs_paid_and_unaffordable_probe_stops(self):
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / "configs/poisson_2d_hard.json").read_text(encoding="utf-8"))
+        case = {**config["cases"][0], "reference_factor": 2, "seeds": [11]}
+        modes = np.array(config["modes"])
+        problem = prepare_case(case, modes)
+        _, pooled, systems = next(prepare_fits(case, problem))
+        q, m = problem.grid.ny - 1, problem.truth_sources.shape[1]
+        port = coefficient_setup(problem.regions, q, m)
+        family = build_policies(problem, modes, [1, 2, 4, 8, 12], port)[0][0]
+        setup = joint_setup(problem, systems, port.stiffness, case["sensor_counts"])
+        for horizon, total_bytes, total_work, stop in (
+            (1, 64000, 6000000, "local_needed_unaffordable"),
+            (5, 150000, 9000000, "widening_unverified"),
+        ):
+            with self.subTest(stop=stop):
+                cap = Cost((total_bytes-setup.public.bytes)//horizon,
+                           (total_work-setup.public.products)//horizon)
+                point, spent, states, old_history = run_joint(
+                    problem, systems, family, setup, [1, 4, 16, 64, 128], cap)
+                self.assertEqual(old_history[-1][-1], stop)
+                improved, used, new_states, history = run_joint(
+                    problem, systems, family, setup, [1, 4, 16, 64, 128], cap,
+                    terminal_expansion=True)
+                self.assertTrue(used.fits(cap))
+                self.assertGreater(improved.rank, point.rank)
+                self.assertEqual(improved.steps, point.steps)
+                before = measure(problem, pooled, point.sources, point.z[:q], family.basis[:, :point.rank])
+                after = measure(problem, pooled, improved.sources, improved.z[:q], family.basis[:, :improved.rank])
+                self.assertLess(after.field, before.field)
+                self.assertLess(after.flux, FLUX_TOL)
+                trace, projected, objective = stationarity(systems, improved.sources, improved.z, new_states)
+                self.assertLess(max(trace, projected), FLUX_TOL)
+                self.assertLess(objective, stationarity(systems, point.sources, point.z, states)[2])
+                self.assertTrue(any(row[-1] == "terminal_expansion" for row in history))
+                for action, _, _, _, probe, local, port_score, reason in history:
+                    if reason == "terminal_expansion":
+                        self.assertEqual(action, "port")
+                        self.assertEqual(probe, Cost(0, 0))
+                        self.assertEqual((local, port_score), (None, None))
+
+    def test_terminal_expansion_needs_no_probe_and_retains_legacy_choices(self):
+        point = Checkpoint(1, 16, np.zeros((2, 3)), np.zeros(4))
+        port = ("port", 2, 16, Cost(100, 1000))
+        spent, cap = Cost(50, 500), Cost(150, 1500)
+        with patch("poisson_2d_joint.choose_local_first", side_effect=AssertionError("Unexpected probe")):
+            selected, local, score, probe, reason = choose_joint_action(
+                [], point, [port], spent, cap, terminal_expansion=True)
+        self.assertEqual(selected, port)
+        self.assertEqual(probe, Cost(0, 0))
+        self.assertEqual(reason, "terminal_expansion")
+        self.assertEqual((local, score), (None, None))
+        sentinel = (None, 2., 1., Cost(8, 10), "local_needed_unaffordable")
+        for enabled, actions, allowance in (
+            (False, [port], cap),
+            (True, [("local", 1, 64, Cost(40, 100)), port], cap),
+            (True, [port], Cost(149, 1500)),
+        ):
+            with patch("poisson_2d_joint.choose_local_first", return_value=sentinel) as old:
+                self.assertEqual(choose_joint_action([], point, actions, spent, allowance, enabled), sentinel)
+                old.assert_called_once()
 
 
 if __name__ == "__main__":
