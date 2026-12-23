@@ -1,5 +1,7 @@
 # Paper scope, working title and achievement checks
 
+The [full-text joint-method review](JOINT_METHOD_REVIEW.md) narrows the candidate contribution further: inverse boundary-error analysis, joint parameter/boundary estimation and conservation-constrained reduction already exist. Our present joint solver is a correctness reference. An original allocation result remains unestablished. The [plain-language guide](PLAIN_LANGUAGE.md) explains the application, current synthetic evidence and target.
+
 Proposed working title is **Flux-Constrained Inverse Learning under Communication and Computation Budgets**.
 
 The original topic heading was *federated learning as domain decomposition*. The repository heading, *Communication budgets for federated PDE reconstruction*, names the project. The proposed paper title reflects the current inverse problem and measured budgets. The title remains provisional while the contribution is established.

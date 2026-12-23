@@ -1,5 +1,7 @@
 # Problem and candidate research gap
 
+The [full-text joint-method review](JOINT_METHOD_REVIEW.md) supersedes any broader novelty interpretation below. Existing methods already connect boundary errors with inverse source errors, jointly estimate physical parameters and reduced boundary coordinates, and enforce conservation in reduced optimization. The remaining conditional gap concerns inexpensive locally available action ranking under paid byte/work caps, with full conservation and declared coordinator access. Its benefit is currently unproven.
+
 ## Setting
 
 Reconstruct a steady temperature or concentration field from sparse interior observations. Neighboring organizations hold measurements for disjoint regions. Their shared interface locations and the external boundary condition are public. Site i knows its local positive diffusion coefficient a_i and its own sensor coordinates and measurements. It can evaluate local PDE residuals and compute outgoing normal fluxes, while its sensor records, source coefficients and model weights stay local for interface-only methods. Treat the allowed transmission of traces and derived scalar summaries as a data-handling assumption. Formal privacy is a separate research question.

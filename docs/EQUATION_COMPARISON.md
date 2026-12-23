@@ -1,5 +1,7 @@
 # Equation comparison and research decision
 
+The later [full-text joint-method audit](JOINT_METHOD_REVIEW.md) supersedes novelty interpretations below. Prior work already bounds inverse source error through artificial-boundary errors and jointly estimates physical parameters with reduced boundary coordinates. The joint constrained solve itself is standard reduced optimization. The remaining candidate concerns inexpensive action ranking and demonstrated improvement after charging its costs.
+
 **Decision:** Build the exact Poisson references and continue investigating the narrower gap. Generic local tolerances, compressed interfaces, and inverse reconstruction by domain decomposition all have direct precedents. The remaining research question is whether regional sites can estimate how *two controllable errors* affect the same regularized inverse solution, using only allowed messages, and use those estimates to trade bytes against local work. The comparison below supports a bounded prototype. It does not establish publication novelty.
 
 The notation here is normalized across papers. Equation and algorithm numbers refer to the linked versions.
