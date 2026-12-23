@@ -1,0 +1,43 @@
+{
+  "fits_checked": 105,
+  "decisions_checked": 415,
+  "checkpoints_replayed": 310,
+  "unchanged_control_rows": 390,
+  "unchanged_fixed_candidates": 110,
+  "fixed_retained_candidates": 110,
+  "selected_fixed_policies_replayed": 6,
+  "comparisons": {
+    "tied": 7,
+    "fixed_joint_pcg_ties": 1,
+    "fixed_retained_joint_pcg_ties": 1,
+    "fixed_best_full_balance_losses": 21,
+    "improved": 2,
+    "fixed_joint_pcg_losses": 20,
+    "fixed_retained_joint_pcg_losses": 17,
+    "worse": 12,
+    "fixed_retained_joint_pcg_wins": 3
+  },
+  "fit_comparisons": {
+    "tied": 35,
+    "improved": 11,
+    "worse": 59
+  },
+  "updates": 205,
+  "local_updates": 100,
+  "max_objective_increase": 0.0,
+  "min_objective_decrease": 9.932471270041043e-07,
+  "worsening_field_updates": 2,
+  "worsening_local_field_updates": 0,
+  "max_source_width": 15,
+  "max_flux": 2.8536201179818477e-16,
+  "max_trace_stationarity": 1.746107598787905e-16,
+  "max_projected_stationarity": 1.3348039009658959e-17,
+  "max_nesting_error": 1.9648512542221403e-15,
+  "max_orthogonality_error": 1.9511322753606773e-15,
+  "verifier_sha256": "ecefac0a6589cd7faff380e6a48161b27fb1e24da7d9a0279c16275e62c0e9ac",
+  "benchmark_manifest_sha256": "c5702b1d52293cb901c1b8fda992ba279ecf54200c56e69a956eab98b74f30b7",
+  "derived_outputs_sha256": {
+    "poisson_2d_hard_joint_retained_pcg_comparison.csv": "4fb6549e3352bba9cee347c77dc3de13641ba293565b32c27c1921b73552f68a",
+    "poisson_2d_hard_joint_retained_pcg_checkpoints.csv": "da6583f0b65593ba2492c0645d5e15704b5f66c17dfdc0f7003e6875af484a07"
+  }
+}

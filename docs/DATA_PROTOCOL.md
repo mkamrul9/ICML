@@ -38,3 +38,5 @@ A public scientific benchmark or measured dataset can be added once its PDE, unk
 The planned next validation data should first be independent generated physical tasks with new source, conductivity and sensor-layout seeds. A learned controller or neural model would use a development/training task set; validation tasks would choose hyperparameters and fixed controls, and untouched test tasks would assess the final claim. Repeating noise on the current task does not substitute for this separation. Adding a real measured or public dataset is a later application-validation decision and remains conditional on a suitable match and a supported method. No external dataset is scheduled or claimed as already used.
 
 All experiments to date run locally on CPU. Kaggle is an optional GPU execution environment for later neural training. Dataset choice and training hardware are independent decisions.
+
+The [retained-direction experiment](JOINT_RETAINED_DIRECTIONS.md) reuses exactly this physical task, sensor layout and five noisy observation sets. Its additional fixed controls and checkpoint replay do not add independent test data or train a neural model.

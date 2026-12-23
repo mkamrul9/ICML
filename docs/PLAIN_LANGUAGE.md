@@ -26,7 +26,7 @@ The pooled reference combines all sensor readings in one inverse fit. It tells u
 
 We have reproducible CPU experiments, fixed baselines, cost records and correctness checks. The complete source-space joint solve matches pooled to about $3\times10^{-13}$ relative field error on the checked hard case. Reduced joint fits enforce heat balance to numerical precision. Updating sources and the join together often improves on adjusting only the join while freezing the sources.
 
-We have not achieved our main performance goal. At a representative allowance, the current adaptive joint method has about 4.72% field error compared with pooled; a strong fixed method reaches about 0.035% while using fewer bytes. Across the feasible comparisons, the adaptive joint method never beats the strongest earlier fully balanced fixed control. We need to understand and improve this before claiming that adaptation helps.
+We have not achieved our main performance goal. At a representative allowance, the current adaptive joint method has about 4.72% field error compared with pooled; a strong fixed method reaches about 0.035% while using fewer bytes. Across the feasible comparisons, the adaptive joint method never beats the strongest earlier fully balanced fixed control. We need to understand and improve this before claiming that adaptation helps. The [retained-direction variant](JOINT_RETAINED_DIRECTIONS.md) now keeps earlier possible source patterns when local calculations advance. This makes the fitted objective improve steadily, but sending larger summaries consumes the allowance sooner and usually worsens the final estimate at the tested budgets. Keeping useful patterns and deciding when to communicate them are separate problems.
 
 ## Is this new and unique?
 

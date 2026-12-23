@@ -1,5 +1,7 @@
 # Affordable terminal expansion in the joint solver
 
+The subsequent [retained-direction experiment](JOINT_RETAINED_DIRECTIONS.md) preserves earlier local source spaces and separately charges their larger computation and messages. The original terminal-expansion configuration below remains available as its control.
+
 This experiment changes one stopping decision in the joint source/interface solver. The [action diagnostic](JOINT_ACTION_DIAGNOSTIC.md) found 60 premature stops with helpful affordable direction expansions. The new rule takes the next expansion when no next local-iteration level is affordable. It does not change local progression, response generation, basis families, observations, setup, cost formulas or fixed controls.
 
 ## Experiment defined before evaluation
