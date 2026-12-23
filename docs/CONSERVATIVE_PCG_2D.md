@@ -2,6 +2,8 @@
 
 A final full-interface correction balanced the weak flux on all 150 feasible adaptive fits. The largest residual was $9.89\times10^{-17}$. The correction holds the recovered sources fixed. It therefore restores physical balance for those sources while leaving the inverse fit approximate. In this sweep every corrected adaptive fit had higher field error to the pooled solution than its own pre-correction field.
 
+The [joint fitting follow-up](JOINT_PCG_2D.md) lets the sources change while enforcing the full flux constraint. It measures the resulting accuracy and extra communication at the same caps.
+
 ## Reproduce locally
 
 Run from the repository root with the [pinned CPU dependencies](../requirements-poisson-2d.txt). The checked run used Windows, Python 3.14.0, NumPy 2.3.4 and SciPy 1.17.1.

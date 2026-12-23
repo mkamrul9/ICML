@@ -2,6 +2,8 @@
 
 ## Current artifacts
 
+The [joint source and interface guide](JOINT_PCG_2D.md) reproduces simultaneous constrained fitting in local PCG source spaces. It links to per-fit results, fixed joint controls, matched-cap summaries and decision logs. The [data protocol](DATA_PROTOCOL.md) records the generated measurements, paired noise seeds and later training plan.
+
 The [PCG flux balance guide](CONSERVATIVE_PCG_2D.md) reproduces the full and projected trace corrections at the original hard-case caps. It describes how setup and correction are charged and links to per-fit, fixed-policy, and matched-cap CSVs with field error and flux residuals.
 
 The [preconditioned CG guide](ADAPTIVE_PCG_2D.md) reproduces the harder benchmark with the stronger local solver. It explains the symmetric interface equations, setup accounting, local CPU profiling and the paired comparisons against Jacobi, fixed CG and direct Cholesky.
@@ -16,7 +18,7 @@ The [adaptive budget guide](ADAPTIVE_2D.md) reproduces the local-work versus int
 
 The [coefficient-informed basis guide](COEFFICIENT_PORTS_2D.md) reproduces fixed port construction and compares the original policies at matched per-fit payloads and total byte caps. It links to the checked results, setup spectrum and cap comparison. Its optional timing flag reports local setup latency separately from the deterministic outputs.
 
-The [variable conductivity guide](POISSON_2D_MODULATED.md) runs the same 2D inverse solvers and fixed budgets with material properties varying along the interface. It documents the nested forward reference, pooled agreement checks, and four checked CSVs. Run the 35-test repository suite after installing the pinned 2D dependencies.
+The [variable conductivity guide](POISSON_2D_MODULATED.md) runs the same 2D inverse solvers and fixed budgets with material properties varying along the interface. It documents the nested forward reference, pooled agreement checks, and four checked CSVs. Run the 40-test repository suite after installing the pinned 2D dependencies.
 
 The [fixed budget guide](FIXED_BUDGETS_2D.md) gives the CPU commands, definitions of byte and local work counts, and the scope of the fixed-precision, fixed-mode and inexact-elimination controls. Compare the run with [all seeds](../examples/poisson_2d_fixed_budgets.csv) and the [noisy contrast summary](../examples/poisson_2d_fixed_budgets_summary.csv).
 

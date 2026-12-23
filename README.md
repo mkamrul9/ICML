@@ -2,7 +2,7 @@
 
 This project studies how sites with regional measurements can reconstruct one physical field while keeping the measurements at their source. The initial question is whether a site should spend its next unit of work on a more accurate local solve or on communicating a more accurate interface update. The proposed setting is elliptic source recovery across regions with different material properties and sensor coverage.
 
-The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi. A final trace correction balances flux to roundoff where the budget permits, with higher adaptive field error when the sources are held fixed. Fixed Cholesky with the same correction is more accurate when affordable.
+The project has reproducible numerical references for 1D and 2D inverse Poisson, fixed budget sweeps, a coefficient-informed basis with measured setup traffic, and an adaptive controller that reuses transmitted interface blocks. A local-first guard fixes premature widening. Preconditioned CG improves the harder 2D fits relative to Jacobi. Joint source and interface fitting enforces full flux balance and reduces the large error from holding sources fixed during a trace correction. Fixed joint PCG and Cholesky remain stronger controls under the tested caps.
 
 | Start here | What it answers |
 | --- | --- |
@@ -21,6 +21,8 @@ The project has reproducible numerical references for 1D and 2D inverse Poisson,
 | [Local-first widening guard](docs/ADAPTIVE_LOCAL_FIRST.md) | The corrected fallback, hard-case regression checks and matched fixed controls |
 | [Preconditioned CG comparison](docs/ADAPTIVE_PCG_2D.md) | Symmetric interface updates, adaptive reuse, and fixed Jacobi, CG and direct controls |
 | [PCG flux balance](docs/CONSERVATIVE_PCG_2D.md) | Full and projected flux correction with matched setup, field error and flux comparisons |
+| [Joint source and interface fit](docs/JOINT_PCG_2D.md) | Constrained source updates, full flux balance, original budget comparisons and CPU reproduction |
+| [Data protocol](docs/DATA_PROTOCOL.md) | Generated sensor measurements, reference solutions and the plan for later training data |
 | [Step log](docs/STEP_LOG.md) | What we did at each step, how, why, and the result |
 | [Reproduction guide](docs/REPRODUCIBILITY.md) | How to run the references and diagnostic, interpret outputs, and log later experiments |
 
