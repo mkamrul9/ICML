@@ -1,0 +1,5873 @@
+{
+  "protocol_sha256": "812a2bfe9f5c05ba601d2b0cd0af19c987c65fb82fe4fc866a140e72376364e2",
+  "tasks_sha256": "dc7750485022508480148f7cf1baac0a9cc9441d01b33b984d593ed246de6b57",
+  "validation_sha256": "803fb21603812850c53d85093b10fa4a22148e8a1107d50b552b989aff86c34f",
+  "validation_tasks": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "registry": {
+    "classical/full_direct/full/39/0": {
+      "group": "classical",
+      "label": "full",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 39,
+      "steps": null,
+      "id": "classical/full_direct/full/39/0"
+    },
+    "classical/full_pcg/full/39/1": {
+      "group": "classical",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 1,
+      "id": "classical/full_pcg/full/39/1"
+    },
+    "classical/full_pcg/full/39/4": {
+      "group": "classical",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 4,
+      "id": "classical/full_pcg/full/39/4"
+    },
+    "classical/full_pcg/full/39/16": {
+      "group": "classical",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 16,
+      "id": "classical/full_pcg/full/39/16"
+    },
+    "classical/full_pcg/full/39/64": {
+      "group": "classical",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 64,
+      "id": "classical/full_pcg/full/39/64"
+    },
+    "classical/full_pcg/full/39/128": {
+      "group": "classical",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 128,
+      "id": "classical/full_pcg/full/39/128"
+    },
+    "classical/full_float32_direct/full/39/0": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 39,
+      "steps": null,
+      "id": "classical/full_float32_direct/full/39/0"
+    },
+    "classical/full_float32_pcg/full/39/1": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 1,
+      "id": "classical/full_float32_pcg/full/39/1"
+    },
+    "classical/full_float32_pcg/full/39/4": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 4,
+      "id": "classical/full_float32_pcg/full/39/4"
+    },
+    "classical/full_float32_pcg/full/39/16": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 16,
+      "id": "classical/full_float32_pcg/full/39/16"
+    },
+    "classical/full_float32_pcg/full/39/64": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 64,
+      "id": "classical/full_float32_pcg/full/39/64"
+    },
+    "classical/full_float32_pcg/full/39/128": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 39,
+      "steps": 128,
+      "id": "classical/full_float32_pcg/full/39/128"
+    },
+    "classical/low_sine_direct/full/1/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 1,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/1/0"
+    },
+    "classical/low_sine_pcg/full/1/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/1/1"
+    },
+    "classical/low_sine_pcg/full/1/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/1/4"
+    },
+    "classical/low_sine_pcg/full/1/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/1/16"
+    },
+    "classical/low_sine_pcg/full/1/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/1/64"
+    },
+    "classical/low_sine_pcg/full/1/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/1/128"
+    },
+    "classical/low_sine_direct/full/2/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 2,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/2/0"
+    },
+    "classical/low_sine_pcg/full/2/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/2/1"
+    },
+    "classical/low_sine_pcg/full/2/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/2/4"
+    },
+    "classical/low_sine_pcg/full/2/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/2/16"
+    },
+    "classical/low_sine_pcg/full/2/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/2/64"
+    },
+    "classical/low_sine_pcg/full/2/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/2/128"
+    },
+    "classical/low_sine_direct/full/3/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 3,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/3/0"
+    },
+    "classical/low_sine_pcg/full/3/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/3/1"
+    },
+    "classical/low_sine_pcg/full/3/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/3/4"
+    },
+    "classical/low_sine_pcg/full/3/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/3/16"
+    },
+    "classical/low_sine_pcg/full/3/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/3/64"
+    },
+    "classical/low_sine_pcg/full/3/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/3/128"
+    },
+    "classical/low_sine_direct/full/4/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 4,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/4/0"
+    },
+    "classical/low_sine_pcg/full/4/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/4/1"
+    },
+    "classical/low_sine_pcg/full/4/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/4/4"
+    },
+    "classical/low_sine_pcg/full/4/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/4/16"
+    },
+    "classical/low_sine_pcg/full/4/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/4/64"
+    },
+    "classical/low_sine_pcg/full/4/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/4/128"
+    },
+    "classical/low_sine_direct/full/5/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 5,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/5/0"
+    },
+    "classical/low_sine_pcg/full/5/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/5/1"
+    },
+    "classical/low_sine_pcg/full/5/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/5/4"
+    },
+    "classical/low_sine_pcg/full/5/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/5/16"
+    },
+    "classical/low_sine_pcg/full/5/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/5/64"
+    },
+    "classical/low_sine_pcg/full/5/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/5/128"
+    },
+    "classical/low_sine_direct/full/6/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 6,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/6/0"
+    },
+    "classical/low_sine_pcg/full/6/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/6/1"
+    },
+    "classical/low_sine_pcg/full/6/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/6/4"
+    },
+    "classical/low_sine_pcg/full/6/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/6/16"
+    },
+    "classical/low_sine_pcg/full/6/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/6/64"
+    },
+    "classical/low_sine_pcg/full/6/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/6/128"
+    },
+    "classical/low_sine_direct/full/8/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 8,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/8/0"
+    },
+    "classical/low_sine_pcg/full/8/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/8/1"
+    },
+    "classical/low_sine_pcg/full/8/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/8/4"
+    },
+    "classical/low_sine_pcg/full/8/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/8/16"
+    },
+    "classical/low_sine_pcg/full/8/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/8/64"
+    },
+    "classical/low_sine_pcg/full/8/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/8/128"
+    },
+    "classical/low_sine_direct/full/12/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 12,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/12/0"
+    },
+    "classical/low_sine_pcg/full/12/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/12/1"
+    },
+    "classical/low_sine_pcg/full/12/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/12/4"
+    },
+    "classical/low_sine_pcg/full/12/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/12/16"
+    },
+    "classical/low_sine_pcg/full/12/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/12/64"
+    },
+    "classical/low_sine_pcg/full/12/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/12/128"
+    },
+    "classical/low_sine_direct/full/16/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 16,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/16/0"
+    },
+    "classical/low_sine_pcg/full/16/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/16/1"
+    },
+    "classical/low_sine_pcg/full/16/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/16/4"
+    },
+    "classical/low_sine_pcg/full/16/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/16/16"
+    },
+    "classical/low_sine_pcg/full/16/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/16/64"
+    },
+    "classical/low_sine_pcg/full/16/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/16/128"
+    },
+    "classical/low_sine_direct/full/24/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 24,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/24/0"
+    },
+    "classical/low_sine_pcg/full/24/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 1,
+      "id": "classical/low_sine_pcg/full/24/1"
+    },
+    "classical/low_sine_pcg/full/24/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/24/4"
+    },
+    "classical/low_sine_pcg/full/24/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 16,
+      "id": "classical/low_sine_pcg/full/24/16"
+    },
+    "classical/low_sine_pcg/full/24/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 64,
+      "id": "classical/low_sine_pcg/full/24/64"
+    },
+    "classical/low_sine_pcg/full/24/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 128,
+      "id": "classical/low_sine_pcg/full/24/128"
+    },
+    "classical/source_sine_direct/full/12/0": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 12,
+      "steps": null,
+      "id": "classical/source_sine_direct/full/12/0"
+    },
+    "classical/source_sine_pcg/full/12/1": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 1,
+      "id": "classical/source_sine_pcg/full/12/1"
+    },
+    "classical/source_sine_pcg/full/12/4": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 4,
+      "id": "classical/source_sine_pcg/full/12/4"
+    },
+    "classical/source_sine_pcg/full/12/16": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 16,
+      "id": "classical/source_sine_pcg/full/12/16"
+    },
+    "classical/source_sine_pcg/full/12/64": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 64,
+      "id": "classical/source_sine_pcg/full/12/64"
+    },
+    "classical/source_sine_pcg/full/12/128": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 128,
+      "id": "classical/source_sine_pcg/full/12/128"
+    },
+    "classical/coefficient_svd_direct/full/1/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 1,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/1/0"
+    },
+    "classical/coefficient_svd_pcg/full/1/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/1/1"
+    },
+    "classical/coefficient_svd_pcg/full/1/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/1/4"
+    },
+    "classical/coefficient_svd_pcg/full/1/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/1/16"
+    },
+    "classical/coefficient_svd_pcg/full/1/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/1/64"
+    },
+    "classical/coefficient_svd_pcg/full/1/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/1/128"
+    },
+    "classical/coefficient_svd_direct/full/2/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 2,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/2/0"
+    },
+    "classical/coefficient_svd_pcg/full/2/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/2/1"
+    },
+    "classical/coefficient_svd_pcg/full/2/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/2/4"
+    },
+    "classical/coefficient_svd_pcg/full/2/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/2/16"
+    },
+    "classical/coefficient_svd_pcg/full/2/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/2/64"
+    },
+    "classical/coefficient_svd_pcg/full/2/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 2,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/2/128"
+    },
+    "classical/coefficient_svd_direct/full/3/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 3,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/3/0"
+    },
+    "classical/coefficient_svd_pcg/full/3/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/3/1"
+    },
+    "classical/coefficient_svd_pcg/full/3/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/3/4"
+    },
+    "classical/coefficient_svd_pcg/full/3/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/3/16"
+    },
+    "classical/coefficient_svd_pcg/full/3/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/3/64"
+    },
+    "classical/coefficient_svd_pcg/full/3/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 3,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/3/128"
+    },
+    "classical/coefficient_svd_direct/full/4/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 4,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/4/0"
+    },
+    "classical/coefficient_svd_pcg/full/4/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/4/1"
+    },
+    "classical/coefficient_svd_pcg/full/4/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/4/4"
+    },
+    "classical/coefficient_svd_pcg/full/4/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/4/16"
+    },
+    "classical/coefficient_svd_pcg/full/4/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/4/64"
+    },
+    "classical/coefficient_svd_pcg/full/4/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 4,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/4/128"
+    },
+    "classical/coefficient_svd_direct/full/5/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 5,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/5/0"
+    },
+    "classical/coefficient_svd_pcg/full/5/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/5/1"
+    },
+    "classical/coefficient_svd_pcg/full/5/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/5/4"
+    },
+    "classical/coefficient_svd_pcg/full/5/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/5/16"
+    },
+    "classical/coefficient_svd_pcg/full/5/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/5/64"
+    },
+    "classical/coefficient_svd_pcg/full/5/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 5,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/5/128"
+    },
+    "classical/coefficient_svd_direct/full/6/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 6,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/6/0"
+    },
+    "classical/coefficient_svd_pcg/full/6/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/6/1"
+    },
+    "classical/coefficient_svd_pcg/full/6/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/6/4"
+    },
+    "classical/coefficient_svd_pcg/full/6/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/6/16"
+    },
+    "classical/coefficient_svd_pcg/full/6/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/6/64"
+    },
+    "classical/coefficient_svd_pcg/full/6/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 6,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/6/128"
+    },
+    "classical/coefficient_svd_direct/full/8/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 8,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/8/0"
+    },
+    "classical/coefficient_svd_pcg/full/8/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/8/1"
+    },
+    "classical/coefficient_svd_pcg/full/8/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/8/4"
+    },
+    "classical/coefficient_svd_pcg/full/8/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/8/16"
+    },
+    "classical/coefficient_svd_pcg/full/8/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/8/64"
+    },
+    "classical/coefficient_svd_pcg/full/8/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 8,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/8/128"
+    },
+    "classical/coefficient_svd_direct/full/12/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 12,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/12/0"
+    },
+    "classical/coefficient_svd_pcg/full/12/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/12/1"
+    },
+    "classical/coefficient_svd_pcg/full/12/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/12/4"
+    },
+    "classical/coefficient_svd_pcg/full/12/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/12/16"
+    },
+    "classical/coefficient_svd_pcg/full/12/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/12/64"
+    },
+    "classical/coefficient_svd_pcg/full/12/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 12,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/12/128"
+    },
+    "classical/coefficient_svd_direct/full/16/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 16,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/16/0"
+    },
+    "classical/coefficient_svd_pcg/full/16/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/16/1"
+    },
+    "classical/coefficient_svd_pcg/full/16/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/16/4"
+    },
+    "classical/coefficient_svd_pcg/full/16/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/16/16"
+    },
+    "classical/coefficient_svd_pcg/full/16/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/16/64"
+    },
+    "classical/coefficient_svd_pcg/full/16/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 16,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/16/128"
+    },
+    "classical/coefficient_svd_direct/full/24/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 24,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/24/0"
+    },
+    "classical/coefficient_svd_pcg/full/24/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 1,
+      "id": "classical/coefficient_svd_pcg/full/24/1"
+    },
+    "classical/coefficient_svd_pcg/full/24/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 4,
+      "id": "classical/coefficient_svd_pcg/full/24/4"
+    },
+    "classical/coefficient_svd_pcg/full/24/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 16,
+      "id": "classical/coefficient_svd_pcg/full/24/16"
+    },
+    "classical/coefficient_svd_pcg/full/24/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 64,
+      "id": "classical/coefficient_svd_pcg/full/24/64"
+    },
+    "classical/coefficient_svd_pcg/full/24/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 24,
+      "steps": 128,
+      "id": "classical/coefficient_svd_pcg/full/24/128"
+    },
+    "classical/full_jacobi/none/39/1": {
+      "group": "classical",
+      "label": "full",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 1,
+      "id": "classical/full_jacobi/none/39/1"
+    },
+    "classical/full_jacobi/none/39/4": {
+      "group": "classical",
+      "label": "full",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 4,
+      "id": "classical/full_jacobi/none/39/4"
+    },
+    "classical/full_jacobi/none/39/16": {
+      "group": "classical",
+      "label": "full",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 16,
+      "id": "classical/full_jacobi/none/39/16"
+    },
+    "classical/full_jacobi/none/39/64": {
+      "group": "classical",
+      "label": "full",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 64,
+      "id": "classical/full_jacobi/none/39/64"
+    },
+    "classical/full_jacobi/none/39/128": {
+      "group": "classical",
+      "label": "full",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 128,
+      "id": "classical/full_jacobi/none/39/128"
+    },
+    "classical/full_float32_jacobi/none/39/1": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 1,
+      "id": "classical/full_float32_jacobi/none/39/1"
+    },
+    "classical/full_float32_jacobi/none/39/4": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 4,
+      "id": "classical/full_float32_jacobi/none/39/4"
+    },
+    "classical/full_float32_jacobi/none/39/16": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 16,
+      "id": "classical/full_float32_jacobi/none/39/16"
+    },
+    "classical/full_float32_jacobi/none/39/64": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 64,
+      "id": "classical/full_float32_jacobi/none/39/64"
+    },
+    "classical/full_float32_jacobi/none/39/128": {
+      "group": "classical",
+      "label": "full_float32",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 39,
+      "steps": 128,
+      "id": "classical/full_float32_jacobi/none/39/128"
+    },
+    "classical/low_sine_jacobi/none/1/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/1/1"
+    },
+    "classical/low_sine_jacobi/none/1/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/1/4"
+    },
+    "classical/low_sine_jacobi/none/1/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/1/16"
+    },
+    "classical/low_sine_jacobi/none/1/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/1/64"
+    },
+    "classical/low_sine_jacobi/none/1/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/1/128"
+    },
+    "classical/low_sine_jacobi/none/2/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/2/1"
+    },
+    "classical/low_sine_jacobi/none/2/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/2/4"
+    },
+    "classical/low_sine_jacobi/none/2/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/2/16"
+    },
+    "classical/low_sine_jacobi/none/2/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/2/64"
+    },
+    "classical/low_sine_jacobi/none/2/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/2/128"
+    },
+    "classical/low_sine_jacobi/none/3/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/3/1"
+    },
+    "classical/low_sine_jacobi/none/3/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/3/4"
+    },
+    "classical/low_sine_jacobi/none/3/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/3/16"
+    },
+    "classical/low_sine_jacobi/none/3/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/3/64"
+    },
+    "classical/low_sine_jacobi/none/3/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/3/128"
+    },
+    "classical/low_sine_jacobi/none/4/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/4/1"
+    },
+    "classical/low_sine_jacobi/none/4/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/4/4"
+    },
+    "classical/low_sine_jacobi/none/4/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/4/16"
+    },
+    "classical/low_sine_jacobi/none/4/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/4/64"
+    },
+    "classical/low_sine_jacobi/none/4/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/4/128"
+    },
+    "classical/low_sine_jacobi/none/5/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/5/1"
+    },
+    "classical/low_sine_jacobi/none/5/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/5/4"
+    },
+    "classical/low_sine_jacobi/none/5/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/5/16"
+    },
+    "classical/low_sine_jacobi/none/5/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/5/64"
+    },
+    "classical/low_sine_jacobi/none/5/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/5/128"
+    },
+    "classical/low_sine_jacobi/none/6/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/6/1"
+    },
+    "classical/low_sine_jacobi/none/6/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/6/4"
+    },
+    "classical/low_sine_jacobi/none/6/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/6/16"
+    },
+    "classical/low_sine_jacobi/none/6/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/6/64"
+    },
+    "classical/low_sine_jacobi/none/6/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/6/128"
+    },
+    "classical/low_sine_jacobi/none/8/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/8/1"
+    },
+    "classical/low_sine_jacobi/none/8/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/8/4"
+    },
+    "classical/low_sine_jacobi/none/8/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/8/16"
+    },
+    "classical/low_sine_jacobi/none/8/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/8/64"
+    },
+    "classical/low_sine_jacobi/none/8/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/8/128"
+    },
+    "classical/low_sine_jacobi/none/12/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/12/1"
+    },
+    "classical/low_sine_jacobi/none/12/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/12/4"
+    },
+    "classical/low_sine_jacobi/none/12/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/12/16"
+    },
+    "classical/low_sine_jacobi/none/12/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/12/64"
+    },
+    "classical/low_sine_jacobi/none/12/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/12/128"
+    },
+    "classical/low_sine_jacobi/none/16/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/16/1"
+    },
+    "classical/low_sine_jacobi/none/16/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/16/4"
+    },
+    "classical/low_sine_jacobi/none/16/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/16/16"
+    },
+    "classical/low_sine_jacobi/none/16/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/16/64"
+    },
+    "classical/low_sine_jacobi/none/16/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/16/128"
+    },
+    "classical/low_sine_jacobi/none/24/1": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 1,
+      "id": "classical/low_sine_jacobi/none/24/1"
+    },
+    "classical/low_sine_jacobi/none/24/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 4,
+      "id": "classical/low_sine_jacobi/none/24/4"
+    },
+    "classical/low_sine_jacobi/none/24/16": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 16,
+      "id": "classical/low_sine_jacobi/none/24/16"
+    },
+    "classical/low_sine_jacobi/none/24/64": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 64,
+      "id": "classical/low_sine_jacobi/none/24/64"
+    },
+    "classical/low_sine_jacobi/none/24/128": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 128,
+      "id": "classical/low_sine_jacobi/none/24/128"
+    },
+    "classical/source_sine_jacobi/none/12/1": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 1,
+      "id": "classical/source_sine_jacobi/none/12/1"
+    },
+    "classical/source_sine_jacobi/none/12/4": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 4,
+      "id": "classical/source_sine_jacobi/none/12/4"
+    },
+    "classical/source_sine_jacobi/none/12/16": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 16,
+      "id": "classical/source_sine_jacobi/none/12/16"
+    },
+    "classical/source_sine_jacobi/none/12/64": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 64,
+      "id": "classical/source_sine_jacobi/none/12/64"
+    },
+    "classical/source_sine_jacobi/none/12/128": {
+      "group": "classical",
+      "label": "source_sine",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 128,
+      "id": "classical/source_sine_jacobi/none/12/128"
+    },
+    "classical/coefficient_svd_jacobi/none/1/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/1/1"
+    },
+    "classical/coefficient_svd_jacobi/none/1/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/1/4"
+    },
+    "classical/coefficient_svd_jacobi/none/1/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/1/16"
+    },
+    "classical/coefficient_svd_jacobi/none/1/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/1/64"
+    },
+    "classical/coefficient_svd_jacobi/none/1/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 1,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/1/128"
+    },
+    "classical/coefficient_svd_jacobi/none/2/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/2/1"
+    },
+    "classical/coefficient_svd_jacobi/none/2/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/2/4"
+    },
+    "classical/coefficient_svd_jacobi/none/2/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/2/16"
+    },
+    "classical/coefficient_svd_jacobi/none/2/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/2/64"
+    },
+    "classical/coefficient_svd_jacobi/none/2/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 2,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/2/128"
+    },
+    "classical/coefficient_svd_jacobi/none/3/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/3/1"
+    },
+    "classical/coefficient_svd_jacobi/none/3/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/3/4"
+    },
+    "classical/coefficient_svd_jacobi/none/3/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/3/16"
+    },
+    "classical/coefficient_svd_jacobi/none/3/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/3/64"
+    },
+    "classical/coefficient_svd_jacobi/none/3/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 3,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/3/128"
+    },
+    "classical/coefficient_svd_jacobi/none/4/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/4/1"
+    },
+    "classical/coefficient_svd_jacobi/none/4/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/4/4"
+    },
+    "classical/coefficient_svd_jacobi/none/4/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/4/16"
+    },
+    "classical/coefficient_svd_jacobi/none/4/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/4/64"
+    },
+    "classical/coefficient_svd_jacobi/none/4/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 4,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/4/128"
+    },
+    "classical/coefficient_svd_jacobi/none/5/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/5/1"
+    },
+    "classical/coefficient_svd_jacobi/none/5/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/5/4"
+    },
+    "classical/coefficient_svd_jacobi/none/5/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/5/16"
+    },
+    "classical/coefficient_svd_jacobi/none/5/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/5/64"
+    },
+    "classical/coefficient_svd_jacobi/none/5/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 5,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/5/128"
+    },
+    "classical/coefficient_svd_jacobi/none/6/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/6/1"
+    },
+    "classical/coefficient_svd_jacobi/none/6/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/6/4"
+    },
+    "classical/coefficient_svd_jacobi/none/6/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/6/16"
+    },
+    "classical/coefficient_svd_jacobi/none/6/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/6/64"
+    },
+    "classical/coefficient_svd_jacobi/none/6/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 6,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/6/128"
+    },
+    "classical/coefficient_svd_jacobi/none/8/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/8/1"
+    },
+    "classical/coefficient_svd_jacobi/none/8/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/8/4"
+    },
+    "classical/coefficient_svd_jacobi/none/8/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/8/16"
+    },
+    "classical/coefficient_svd_jacobi/none/8/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/8/64"
+    },
+    "classical/coefficient_svd_jacobi/none/8/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 8,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/8/128"
+    },
+    "classical/coefficient_svd_jacobi/none/12/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/12/1"
+    },
+    "classical/coefficient_svd_jacobi/none/12/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/12/4"
+    },
+    "classical/coefficient_svd_jacobi/none/12/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/12/16"
+    },
+    "classical/coefficient_svd_jacobi/none/12/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/12/64"
+    },
+    "classical/coefficient_svd_jacobi/none/12/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 12,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/12/128"
+    },
+    "classical/coefficient_svd_jacobi/none/16/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/16/1"
+    },
+    "classical/coefficient_svd_jacobi/none/16/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/16/4"
+    },
+    "classical/coefficient_svd_jacobi/none/16/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/16/16"
+    },
+    "classical/coefficient_svd_jacobi/none/16/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/16/64"
+    },
+    "classical/coefficient_svd_jacobi/none/16/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 16,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/16/128"
+    },
+    "classical/coefficient_svd_jacobi/none/24/1": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 1,
+      "id": "classical/coefficient_svd_jacobi/none/24/1"
+    },
+    "classical/coefficient_svd_jacobi/none/24/4": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 4,
+      "id": "classical/coefficient_svd_jacobi/none/24/4"
+    },
+    "classical/coefficient_svd_jacobi/none/24/16": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 16,
+      "id": "classical/coefficient_svd_jacobi/none/24/16"
+    },
+    "classical/coefficient_svd_jacobi/none/24/64": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 64,
+      "id": "classical/coefficient_svd_jacobi/none/24/64"
+    },
+    "classical/coefficient_svd_jacobi/none/24/128": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "jacobi",
+      "repair": "none",
+      "rank": 24,
+      "steps": 128,
+      "id": "classical/coefficient_svd_jacobi/none/24/128"
+    },
+    "classical/full_direct/none/39/0": {
+      "group": "classical",
+      "label": "full",
+      "solver": "direct",
+      "repair": "none",
+      "rank": 39,
+      "steps": null,
+      "id": "classical/full_direct/none/39/0"
+    },
+    "joint/full_joint_pcg/joint/39/1": {
+      "group": "joint",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 1,
+      "id": "joint/full_joint_pcg/joint/39/1"
+    },
+    "joint/full_joint_pcg/joint/39/4": {
+      "group": "joint",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 4,
+      "id": "joint/full_joint_pcg/joint/39/4"
+    },
+    "joint/full_joint_pcg/joint/39/16": {
+      "group": "joint",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 16,
+      "id": "joint/full_joint_pcg/joint/39/16"
+    },
+    "joint/full_joint_pcg/joint/39/64": {
+      "group": "joint",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 64,
+      "id": "joint/full_joint_pcg/joint/39/64"
+    },
+    "joint/full_joint_pcg/joint/39/128": {
+      "group": "joint",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 128,
+      "id": "joint/full_joint_pcg/joint/39/128"
+    },
+    "joint/low_sine_joint_pcg/joint/1/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/1/1"
+    },
+    "joint/low_sine_joint_pcg/joint/1/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/1/4"
+    },
+    "joint/low_sine_joint_pcg/joint/1/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/1/16"
+    },
+    "joint/low_sine_joint_pcg/joint/1/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/1/64"
+    },
+    "joint/low_sine_joint_pcg/joint/1/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/1/128"
+    },
+    "joint/low_sine_joint_pcg/joint/2/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/2/1"
+    },
+    "joint/low_sine_joint_pcg/joint/2/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/2/4"
+    },
+    "joint/low_sine_joint_pcg/joint/2/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/2/16"
+    },
+    "joint/low_sine_joint_pcg/joint/2/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/2/64"
+    },
+    "joint/low_sine_joint_pcg/joint/2/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/2/128"
+    },
+    "joint/low_sine_joint_pcg/joint/3/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/3/1"
+    },
+    "joint/low_sine_joint_pcg/joint/3/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/3/4"
+    },
+    "joint/low_sine_joint_pcg/joint/3/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/3/16"
+    },
+    "joint/low_sine_joint_pcg/joint/3/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/3/64"
+    },
+    "joint/low_sine_joint_pcg/joint/3/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/3/128"
+    },
+    "joint/low_sine_joint_pcg/joint/4/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/4/1"
+    },
+    "joint/low_sine_joint_pcg/joint/4/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/4/4"
+    },
+    "joint/low_sine_joint_pcg/joint/4/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/4/16"
+    },
+    "joint/low_sine_joint_pcg/joint/4/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/4/64"
+    },
+    "joint/low_sine_joint_pcg/joint/4/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/4/128"
+    },
+    "joint/low_sine_joint_pcg/joint/5/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/5/1"
+    },
+    "joint/low_sine_joint_pcg/joint/5/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/5/4"
+    },
+    "joint/low_sine_joint_pcg/joint/5/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/5/16"
+    },
+    "joint/low_sine_joint_pcg/joint/5/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/5/64"
+    },
+    "joint/low_sine_joint_pcg/joint/5/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/5/128"
+    },
+    "joint/low_sine_joint_pcg/joint/6/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/6/1"
+    },
+    "joint/low_sine_joint_pcg/joint/6/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/6/4"
+    },
+    "joint/low_sine_joint_pcg/joint/6/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/6/16"
+    },
+    "joint/low_sine_joint_pcg/joint/6/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/6/64"
+    },
+    "joint/low_sine_joint_pcg/joint/6/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/6/128"
+    },
+    "joint/low_sine_joint_pcg/joint/8/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/8/1"
+    },
+    "joint/low_sine_joint_pcg/joint/8/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/8/4"
+    },
+    "joint/low_sine_joint_pcg/joint/8/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/8/16"
+    },
+    "joint/low_sine_joint_pcg/joint/8/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/8/64"
+    },
+    "joint/low_sine_joint_pcg/joint/8/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/8/128"
+    },
+    "joint/low_sine_joint_pcg/joint/12/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/12/1"
+    },
+    "joint/low_sine_joint_pcg/joint/12/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/12/4"
+    },
+    "joint/low_sine_joint_pcg/joint/12/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/12/16"
+    },
+    "joint/low_sine_joint_pcg/joint/12/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/12/64"
+    },
+    "joint/low_sine_joint_pcg/joint/12/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/12/128"
+    },
+    "joint/low_sine_joint_pcg/joint/16/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/16/1"
+    },
+    "joint/low_sine_joint_pcg/joint/16/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/16/4"
+    },
+    "joint/low_sine_joint_pcg/joint/16/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/16/16"
+    },
+    "joint/low_sine_joint_pcg/joint/16/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/16/64"
+    },
+    "joint/low_sine_joint_pcg/joint/16/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/16/128"
+    },
+    "joint/low_sine_joint_pcg/joint/24/1": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 1,
+      "id": "joint/low_sine_joint_pcg/joint/24/1"
+    },
+    "joint/low_sine_joint_pcg/joint/24/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/24/4"
+    },
+    "joint/low_sine_joint_pcg/joint/24/16": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 16,
+      "id": "joint/low_sine_joint_pcg/joint/24/16"
+    },
+    "joint/low_sine_joint_pcg/joint/24/64": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 64,
+      "id": "joint/low_sine_joint_pcg/joint/24/64"
+    },
+    "joint/low_sine_joint_pcg/joint/24/128": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 128,
+      "id": "joint/low_sine_joint_pcg/joint/24/128"
+    },
+    "joint/source_sine_joint_pcg/joint/12/1": {
+      "group": "joint",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "joint/source_sine_joint_pcg/joint/12/1"
+    },
+    "joint/source_sine_joint_pcg/joint/12/4": {
+      "group": "joint",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "joint/source_sine_joint_pcg/joint/12/4"
+    },
+    "joint/source_sine_joint_pcg/joint/12/16": {
+      "group": "joint",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "joint/source_sine_joint_pcg/joint/12/16"
+    },
+    "joint/source_sine_joint_pcg/joint/12/64": {
+      "group": "joint",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "joint/source_sine_joint_pcg/joint/12/64"
+    },
+    "joint/source_sine_joint_pcg/joint/12/128": {
+      "group": "joint",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "joint/source_sine_joint_pcg/joint/12/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/1/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/1/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/1/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/1/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/1/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/1/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/1/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/1/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/1/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/1/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/2/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/2/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/2/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/2/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/2/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/2/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/2/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/2/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/2/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/2/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/3/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/3/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/3/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/3/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/3/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/3/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/3/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/3/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/3/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/3/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/4/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/4/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/4/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/4/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/4/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/4/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/4/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/4/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/4/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/4/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/5/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/5/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/5/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/5/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/5/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/5/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/5/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/5/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/5/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/5/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/6/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/6/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/6/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/6/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/6/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/6/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/6/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/6/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/6/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/6/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/8/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/8/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/8/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/8/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/8/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/8/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/8/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/8/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/8/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/8/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/12/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/12/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/12/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/12/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/12/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/12/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/12/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/12/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/12/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/12/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/16/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/16/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/16/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/16/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/16/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/16/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/16/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/16/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/16/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/16/128"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/24/1": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 1,
+      "id": "joint/coefficient_svd_joint_pcg/joint/24/1"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/24/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/24/4"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/24/16": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 16,
+      "id": "joint/coefficient_svd_joint_pcg/joint/24/16"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/24/64": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 64,
+      "id": "joint/coefficient_svd_joint_pcg/joint/24/64"
+    },
+    "joint/coefficient_svd_joint_pcg/joint/24/128": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 128,
+      "id": "joint/coefficient_svd_joint_pcg/joint/24/128"
+    },
+    "retained/full_retained_joint_pcg/joint/39/1": {
+      "group": "retained",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 1,
+      "id": "retained/full_retained_joint_pcg/joint/39/1"
+    },
+    "retained/full_retained_joint_pcg/joint/39/4": {
+      "group": "retained",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 4,
+      "id": "retained/full_retained_joint_pcg/joint/39/4"
+    },
+    "retained/full_retained_joint_pcg/joint/39/16": {
+      "group": "retained",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 16,
+      "id": "retained/full_retained_joint_pcg/joint/39/16"
+    },
+    "retained/full_retained_joint_pcg/joint/39/64": {
+      "group": "retained",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 64,
+      "id": "retained/full_retained_joint_pcg/joint/39/64"
+    },
+    "retained/full_retained_joint_pcg/joint/39/128": {
+      "group": "retained",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 128,
+      "id": "retained/full_retained_joint_pcg/joint/39/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/1/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/1/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/1/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/1/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/1/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/1/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/1/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/1/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/1/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/1/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/2/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/2/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/2/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/2/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/2/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/2/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/2/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/2/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/2/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/2/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/3/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/3/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/3/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/3/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/3/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/3/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/3/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/3/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/3/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/3/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/4/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/4/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/4/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/4/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/4/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/4/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/4/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/4/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/4/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/4/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/5/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/5/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/5/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/5/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/5/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/5/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/5/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/5/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/5/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/5/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/6/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/6/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/6/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/6/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/6/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/6/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/6/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/6/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/6/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/6/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/8/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/8/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/8/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/8/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/8/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/8/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/8/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/8/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/8/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/8/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/12/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/12/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/12/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/12/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/12/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/12/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/12/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/12/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/12/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/12/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/16/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/16/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/16/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/16/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/16/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/16/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/16/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/16/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/16/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/16/128"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/24/1": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 1,
+      "id": "retained/low_sine_retained_joint_pcg/joint/24/1"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/24/4": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 4,
+      "id": "retained/low_sine_retained_joint_pcg/joint/24/4"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/24/16": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 16,
+      "id": "retained/low_sine_retained_joint_pcg/joint/24/16"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/24/64": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 64,
+      "id": "retained/low_sine_retained_joint_pcg/joint/24/64"
+    },
+    "retained/low_sine_retained_joint_pcg/joint/24/128": {
+      "group": "retained",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 128,
+      "id": "retained/low_sine_retained_joint_pcg/joint/24/128"
+    },
+    "retained/source_sine_retained_joint_pcg/joint/12/1": {
+      "group": "retained",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "retained/source_sine_retained_joint_pcg/joint/12/1"
+    },
+    "retained/source_sine_retained_joint_pcg/joint/12/4": {
+      "group": "retained",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "retained/source_sine_retained_joint_pcg/joint/12/4"
+    },
+    "retained/source_sine_retained_joint_pcg/joint/12/16": {
+      "group": "retained",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "retained/source_sine_retained_joint_pcg/joint/12/16"
+    },
+    "retained/source_sine_retained_joint_pcg/joint/12/64": {
+      "group": "retained",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "retained/source_sine_retained_joint_pcg/joint/12/64"
+    },
+    "retained/source_sine_retained_joint_pcg/joint/12/128": {
+      "group": "retained",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "retained/source_sine_retained_joint_pcg/joint/12/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/1/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/1/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/1/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/1/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/1/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/1/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/1/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/1/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/1/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/1/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/2/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/2/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/2/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/2/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/2/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/2/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/2/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/2/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/2/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/2/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/3/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/3/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/3/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/3/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/3/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/3/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/3/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/3/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/3/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/3/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/4/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/4/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/4/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/4/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/4/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/4/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/4/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/4/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/4/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/4/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/5/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/5/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/5/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/5/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/5/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/5/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/5/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/5/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/5/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/5/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/6/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/6/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/6/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/6/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/6/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/6/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/6/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/6/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/6/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/6/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/8/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/8/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/8/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/8/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/8/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/8/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/8/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/8/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/8/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/8/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/12/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/12/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/12/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/12/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/12/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/12/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/12/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/12/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/12/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/12/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/16/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/16/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/16/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/16/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/16/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/16/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/16/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/16/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/16/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/16/128"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/24/1": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 1,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/24/1"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/24/4": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 4,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/24/4"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/24/16": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 16,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/24/16"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/24/64": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 64,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/24/64"
+    },
+    "retained/coefficient_svd_retained_joint_pcg/joint/24/128": {
+      "group": "retained",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 128,
+      "id": "retained/coefficient_svd_retained_joint_pcg/joint/24/128"
+    },
+    "incremental/full_incremental_joint_pcg/joint/39/1": {
+      "group": "incremental",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 1,
+      "id": "incremental/full_incremental_joint_pcg/joint/39/1"
+    },
+    "incremental/full_incremental_joint_pcg/joint/39/4": {
+      "group": "incremental",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 4,
+      "id": "incremental/full_incremental_joint_pcg/joint/39/4"
+    },
+    "incremental/full_incremental_joint_pcg/joint/39/16": {
+      "group": "incremental",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 16,
+      "id": "incremental/full_incremental_joint_pcg/joint/39/16"
+    },
+    "incremental/full_incremental_joint_pcg/joint/39/64": {
+      "group": "incremental",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 64,
+      "id": "incremental/full_incremental_joint_pcg/joint/39/64"
+    },
+    "incremental/full_incremental_joint_pcg/joint/39/128": {
+      "group": "incremental",
+      "label": "full",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 39,
+      "steps": 128,
+      "id": "incremental/full_incremental_joint_pcg/joint/39/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/1/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/1/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/1/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/1/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/1/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/1/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/1/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/1/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/1/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/1/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/2/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/2/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/2/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/2/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/2/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/2/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/2/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/2/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/2/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/2/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/3/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/3/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/3/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/3/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/3/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/3/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/3/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/3/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/3/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/3/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/4/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/4/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/4/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/4/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/4/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/4/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/4/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/4/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/4/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/4/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/5/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/5/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/5/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/5/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/5/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/5/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/5/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/5/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/5/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/5/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/6/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/6/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/6/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/6/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/6/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/6/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/6/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/6/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/6/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/6/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/8/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/8/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/8/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/8/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/8/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/8/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/8/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/8/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/8/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/8/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/12/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/12/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/12/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/12/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/12/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/12/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/12/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/12/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/12/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/12/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/16/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/16/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/16/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/16/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/16/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/16/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/16/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/16/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/16/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/16/128"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/24/1": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 1,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/24/1"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/24/4": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 4,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/24/4"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/24/16": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 16,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/24/16"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/24/64": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 64,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/24/64"
+    },
+    "incremental/low_sine_incremental_joint_pcg/joint/24/128": {
+      "group": "incremental",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 128,
+      "id": "incremental/low_sine_incremental_joint_pcg/joint/24/128"
+    },
+    "incremental/source_sine_incremental_joint_pcg/joint/12/1": {
+      "group": "incremental",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "incremental/source_sine_incremental_joint_pcg/joint/12/1"
+    },
+    "incremental/source_sine_incremental_joint_pcg/joint/12/4": {
+      "group": "incremental",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "incremental/source_sine_incremental_joint_pcg/joint/12/4"
+    },
+    "incremental/source_sine_incremental_joint_pcg/joint/12/16": {
+      "group": "incremental",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "incremental/source_sine_incremental_joint_pcg/joint/12/16"
+    },
+    "incremental/source_sine_incremental_joint_pcg/joint/12/64": {
+      "group": "incremental",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "incremental/source_sine_incremental_joint_pcg/joint/12/64"
+    },
+    "incremental/source_sine_incremental_joint_pcg/joint/12/128": {
+      "group": "incremental",
+      "label": "source_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "incremental/source_sine_incremental_joint_pcg/joint/12/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/1/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/1/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/1/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/1/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/1/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/2/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/2/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/2/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/2/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/2/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/2/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/2/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/2/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/2/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 2,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/2/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/3/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/3/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/3/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/3/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/3/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/3/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/3/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/3/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/3/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 3,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/3/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/4/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/4/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/4/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/4/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/4/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/4/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/4/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/4/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/4/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 4,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/4/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/5/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/5/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/5/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/5/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/5/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/5/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/5/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/5/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/5/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 5,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/5/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/6/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/6/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/6/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/6/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/6/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/6/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/6/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/6/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/6/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 6,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/6/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/8/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/8/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/8/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/8/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/8/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/8/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/8/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/8/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/8/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 8,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/8/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/12/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/12/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/12/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/12/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/12/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/12/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/12/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/12/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/12/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 12,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/12/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/16/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/16/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/16/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/16/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/16/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/16/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/16/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/16/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/16/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 16,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/16/128"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/24/1": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 1,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/24/1"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/24/4": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 4,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/24/4"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/24/16": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 16,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/24/16"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/24/64": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 64,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/24/64"
+    },
+    "incremental/coefficient_svd_incremental_joint_pcg/joint/24/128": {
+      "group": "incremental",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 24,
+      "steps": 128,
+      "id": "incremental/coefficient_svd_incremental_joint_pcg/joint/24/128"
+    },
+    "adaptive/adaptive_sine/0.5": {
+      "id": "adaptive/adaptive_sine/0.5",
+      "group": "adaptive",
+      "label": "adaptive_sine",
+      "priority": 0.5
+    },
+    "adaptive/adaptive_sine/1": {
+      "id": "adaptive/adaptive_sine/1",
+      "group": "adaptive",
+      "label": "adaptive_sine",
+      "priority": 1.0
+    },
+    "adaptive/adaptive_sine/2": {
+      "id": "adaptive/adaptive_sine/2",
+      "group": "adaptive",
+      "label": "adaptive_sine",
+      "priority": 2.0
+    },
+    "adaptive/adaptive_coefficient/0.5": {
+      "id": "adaptive/adaptive_coefficient/0.5",
+      "group": "adaptive",
+      "label": "adaptive_coefficient",
+      "priority": 0.5
+    },
+    "adaptive/adaptive_coefficient/1": {
+      "id": "adaptive/adaptive_coefficient/1",
+      "group": "adaptive",
+      "label": "adaptive_coefficient",
+      "priority": 1.0
+    },
+    "adaptive/adaptive_coefficient/2": {
+      "id": "adaptive/adaptive_coefficient/2",
+      "group": "adaptive",
+      "label": "adaptive_coefficient",
+      "priority": 2.0
+    }
+  },
+  "selections": {
+    "1:1632:1800000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:1632:6000000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:1632:24000000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:9384:1800000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:9384:6000000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:9384:24000000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:30000:1800000": {
+      "adaptive": null,
+      "fixed_overall": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "classical": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:30000:6000000": {
+      "adaptive": null,
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:30000:24000000": {
+      "adaptive": null,
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "1:64000:1800000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/1",
+        "validation_risk": 0.388070260426
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "classical": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/1/1",
+        "validation_risk": 0.388070260426
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/1/1",
+        "validation_risk": 0.388070260426
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/1/1",
+        "validation_risk": 0.388070260426
+      }
+    },
+    "1:64000:6000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/2",
+        "validation_risk": 0.22453000954975
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/1/16",
+        "validation_risk": 0.1611045015086
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/3/4",
+        "validation_risk": 0.22411310772475002
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/1/16",
+        "validation_risk": 0.15139665908605002
+      }
+    },
+    "1:64000:24000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/1",
+        "validation_risk": 0.1264647715857875
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/6/16",
+        "validation_risk": 0.12856755893573749
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/1/64",
+        "validation_risk": 0.1271532182692125
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/1/64",
+        "validation_risk": 0.127153218269075
+      }
+    },
+    "1:160000:1800000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/1",
+        "validation_risk": 0.388070260426
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "classical": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/1/1",
+        "validation_risk": 0.388070260426
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/1/1",
+        "validation_risk": 0.388070260426
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/1/1",
+        "validation_risk": 0.388070260426
+      }
+    },
+    "1:160000:6000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/2",
+        "validation_risk": 0.22453000954975
+      },
+      "fixed_overall": {
+        "candidate": "classical/coefficient_svd_direct/full/12/0",
+        "validation_risk": 0.023755456188205
+      },
+      "classical": {
+        "candidate": "classical/coefficient_svd_direct/full/12/0",
+        "validation_risk": 0.023755456188205
+      },
+      "joint": {
+        "candidate": "joint/coefficient_svd_joint_pcg/joint/1/16",
+        "validation_risk": 0.1575488193874
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/3/4",
+        "validation_risk": 0.22411310772475002
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/1/16",
+        "validation_risk": 0.15139665908605002
+      }
+    },
+    "1:160000:24000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/1",
+        "validation_risk": 0.1266376110440375
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/6/16",
+        "validation_risk": 0.12856755893573749
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/5/16",
+        "validation_risk": 0.1266777477743125
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/5/16",
+        "validation_risk": 0.126677747774325
+      }
+    },
+    "5:1632:1800000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "5:1632:6000000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "5:1632:24000000": {
+      "adaptive": null,
+      "fixed_overall": null,
+      "classical": null,
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "5:9384:1800000": {
+      "adaptive": null,
+      "fixed_overall": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "classical": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "5:9384:6000000": {
+      "adaptive": null,
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "5:9384:24000000": {
+      "adaptive": null,
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "joint": null,
+      "retained": null,
+      "incremental": null
+    },
+    "5:30000:1800000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/1",
+        "validation_risk": 0.384019066016125
+      },
+      "fixed_overall": {
+        "candidate": "joint/low_sine_joint_pcg/joint/1/4",
+        "validation_risk": 0.232339817352
+      },
+      "classical": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/1/4",
+        "validation_risk": 0.232339817352
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/3/1",
+        "validation_risk": 0.377388152112875
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/3/1",
+        "validation_risk": 0.377388152112875
+      }
+    },
+    "5:30000:6000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/2",
+        "validation_risk": 0.15139665908605002
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/12/0",
+        "validation_risk": 0.02388627834322875
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/1/16",
+        "validation_risk": 0.1611045015086
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/1/16",
+        "validation_risk": 0.15139665908605002
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/1/16",
+        "validation_risk": 0.15139665908605002
+      }
+    },
+    "5:30000:24000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/2",
+        "validation_risk": 0.1273289260561125
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/6/16",
+        "validation_risk": 0.12856755893573749
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/1/64",
+        "validation_risk": 0.1271532182692125
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/1/64",
+        "validation_risk": 0.127153218269075
+      }
+    },
+    "5:64000:1800000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/1",
+        "validation_risk": 0.384019066016125
+      },
+      "fixed_overall": {
+        "candidate": "joint/coefficient_svd_joint_pcg/joint/1/4",
+        "validation_risk": 0.231598829509375
+      },
+      "classical": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "joint": {
+        "candidate": "joint/coefficient_svd_joint_pcg/joint/1/4",
+        "validation_risk": 0.231598829509375
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/3/1",
+        "validation_risk": 0.377388152112875
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/3/1",
+        "validation_risk": 0.377388152112875
+      }
+    },
+    "5:64000:6000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/2",
+        "validation_risk": 0.15139665908605002
+      },
+      "fixed_overall": {
+        "candidate": "classical/coefficient_svd_direct/full/12/0",
+        "validation_risk": 0.023755456188205
+      },
+      "classical": {
+        "candidate": "classical/coefficient_svd_direct/full/12/0",
+        "validation_risk": 0.023755456188205
+      },
+      "joint": {
+        "candidate": "joint/coefficient_svd_joint_pcg/joint/1/16",
+        "validation_risk": 0.1575488193874
+      },
+      "retained": {
+        "candidate": "retained/coefficient_svd_retained_joint_pcg/joint/1/16",
+        "validation_risk": 0.14956443825333748
+      },
+      "incremental": {
+        "candidate": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/16",
+        "validation_risk": 0.14956443825333748
+      }
+    },
+    "5:64000:24000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_coefficient/2",
+        "validation_risk": 0.117315916342525
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/6/16",
+        "validation_risk": 0.12856755893573749
+      },
+      "retained": {
+        "candidate": "retained/coefficient_svd_retained_joint_pcg/joint/1/64",
+        "validation_risk": 0.1226122301763375
+      },
+      "incremental": {
+        "candidate": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/64",
+        "validation_risk": 0.122612230176325
+      }
+    },
+    "5:160000:1800000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/1",
+        "validation_risk": 0.384019066016125
+      },
+      "fixed_overall": {
+        "candidate": "joint/coefficient_svd_joint_pcg/joint/1/4",
+        "validation_risk": 0.231598829509375
+      },
+      "classical": {
+        "candidate": "classical/low_sine_pcg/full/1/4",
+        "validation_risk": 0.30000798488799996
+      },
+      "joint": {
+        "candidate": "joint/coefficient_svd_joint_pcg/joint/1/4",
+        "validation_risk": 0.231598829509375
+      },
+      "retained": {
+        "candidate": "retained/low_sine_retained_joint_pcg/joint/3/1",
+        "validation_risk": 0.377388152112875
+      },
+      "incremental": {
+        "candidate": "incremental/low_sine_incremental_joint_pcg/joint/3/1",
+        "validation_risk": 0.377388152112875
+      }
+    },
+    "5:160000:6000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_sine/2",
+        "validation_risk": 0.15139665908605002
+      },
+      "fixed_overall": {
+        "candidate": "classical/coefficient_svd_direct/full/12/0",
+        "validation_risk": 0.023755456188205
+      },
+      "classical": {
+        "candidate": "classical/coefficient_svd_direct/full/12/0",
+        "validation_risk": 0.023755456188205
+      },
+      "joint": {
+        "candidate": "joint/coefficient_svd_joint_pcg/joint/1/16",
+        "validation_risk": 0.1575488193874
+      },
+      "retained": {
+        "candidate": "retained/coefficient_svd_retained_joint_pcg/joint/1/16",
+        "validation_risk": 0.14956443825333748
+      },
+      "incremental": {
+        "candidate": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/16",
+        "validation_risk": 0.14956443825333748
+      }
+    },
+    "5:160000:24000000": {
+      "adaptive": {
+        "candidate": "adaptive/adaptive_coefficient/2",
+        "validation_risk": 0.11727196708115
+      },
+      "fixed_overall": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "classical": {
+        "candidate": "classical/low_sine_direct/full/16/0",
+        "validation_risk": 0.0237342171258675
+      },
+      "joint": {
+        "candidate": "joint/low_sine_joint_pcg/joint/6/16",
+        "validation_risk": 0.12856755893573749
+      },
+      "retained": {
+        "candidate": "retained/coefficient_svd_retained_joint_pcg/joint/1/64",
+        "validation_risk": 0.1226122301763375
+      },
+      "incremental": {
+        "candidate": "incremental/coefficient_svd_incremental_joint_pcg/joint/1/64",
+        "validation_risk": 0.122612230176325
+      }
+    }
+  },
+  "selection_metric": "mean_across_tasks_of_median_noise_relative_physical_field_error",
+  "algorithm_sha256": {
+    "scripts\\poisson_2d.py": "9b333e160ab73860fe659232172bf5a480ac7d94a2a64de7ebe7b14e3870cbfc",
+    "scripts\\poisson_2d_adaptive.py": "b1cb4af7086a169ec646cca82f75b5d3beaa7afacbdd832d61405d8817b62e4e",
+    "scripts\\poisson_2d_coefficient_ports.py": "fea45eee289bf075c113b4cf436cf4e87e4331d26943e78a4112ebf46e7bc7f7",
+    "scripts\\poisson_2d_conservative.py": "0901c20f03158cf7c85f34d001258e29595af86f498ab6c8ca62d17ad4b9649e",
+    "scripts\\poisson_2d_fixed_budgets.py": "0050ece093759170fa82cba3765bb85d22b3d325cf85df301ae1862e0329a424",
+    "scripts\\poisson_2d_independent.py": "f113335b3eb07f9433bceee4b7df2e179e4e27566d87379e6834bf95b934d77f",
+    "scripts\\poisson_2d_interface_cache.py": "b408ea811501756e8348ce0c202792675d6005fc84b2ceaf0860684d70312ad5",
+    "scripts\\poisson_2d_joint.py": "dc3eff612b6441f78e88d589d7e9cc35a0aaca57c5031e9a0fb29236550470c4",
+    "scripts\\poisson_2d_joint_actions.py": "a35f03ae252ef387ff05e359f72beb5fa93f6c41e0a4f47317474188223f190f",
+    "scripts\\poisson_2d_joint_retained.py": "afbb460cb8d597d14e625b525b2c86fc6b7eb76a98f0d9f3b860116e4a03e7ac",
+    "scripts\\poisson_2d_joint_rows.py": "b71d8205c6ba0536ebf7762113e0b05aa71bd31a926f84278eaf78bc4a82274e",
+    "scripts\\poisson_2d_pcg.py": "47cdb4a96eadbda8b32ea1f059da16aed42f3a77598f99e5515f53173c727a67"
+  },
+  "code_revision": "be55f495dcca3e3aeeca1495c4bae2b79a2cb59b"
+}

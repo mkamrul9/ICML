@@ -1,0 +1,34 @@
+{
+  "phase": "development",
+  "code_revision": "be55f495dcca3e3aeeca1495c4bae2b79a2cb59b",
+  "dirty_at_start": true,
+  "command": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "scripts/poisson_2d_independent.py",
+    "--phase",
+    "development",
+    "--protocol",
+    "configs/poisson_2d_independent_protocol.json",
+    "--tasks",
+    "configs/poisson_2d_independent_tasks.json",
+    "--output-dir",
+    "runs/independent"
+  ],
+  "python": "3.14.0",
+  "numpy": "2.3.4",
+  "scipy": "1.17.1",
+  "elapsed_seconds": 2.407579600054305,
+  "inputs": {
+    "configs\\poisson_2d_independent_protocol.json": "812a2bfe9f5c05ba601d2b0cd0af19c987c65fb82fe4fc866a140e72376364e2",
+    "configs\\poisson_2d_independent_tasks.json": "dc7750485022508480148f7cf1baac0a9cc9441d01b33b984d593ed246de6b57",
+    "configs\\poisson_2d_hard.json": "6330378a683048f29230d08793ea373f4dae9d9e30c4c37b6ffbda8211a24332",
+    "configs\\poisson_2d_hard_budgets.json": "0e2f72e358bca2445b1b24458d736891856322d311ef694ef86f4b500b3f480c",
+    "configs\\poisson_2d_coefficient_ports.json": "c330db3707968c445d8f7a630b5012872bf254a057ccb0cec1c5c76ddbc5b816",
+    "configs\\poisson_2d_hard_joint_rows.json": "f09a2bc9193a3ffc76f7b7661dd9e30edb3c32f2a69cfdd4fd907991fa1fa6d2"
+  },
+  "outputs": {
+    "runs\\independent\\poisson_2d_independent_development_fits.csv": "ddbf7cb375583bef045c68ecc68c884d9e687c08644cc2a463bc490e21ef2ce3",
+    "runs\\independent\\poisson_2d_independent_development_tasks.csv": "69e8464a74b7ee61d7d5f76add290745f6c4d9079a1c06ed0fce4dfdc0663847",
+    "runs\\independent\\poisson_2d_independent_development_pooled.csv": "2814920ac29cb2df04f586a3960e32e69532efbb4d135d8e9eca66797dd1f489"
+  }
+}
