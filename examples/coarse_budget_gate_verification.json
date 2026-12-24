@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "verifier_sha256": "1236d2f939cbe35461add77e77feb13366ae84976106a67fb345a15566526c96",
+  "physical_tasks": 12,
+  "noisy_datasets": 60,
+  "caps": 30,
+  "held_out_results_opened": false,
+  "fit_records": 16200,
+  "successful_records": 9900,
+  "gate_cap_routes": {
+    "unavailable": 9,
+    "coarse": 7,
+    "direct": 14
+  },
+  "gate_fit_routes": {
+    "unavailable": 540,
+    "coarse": 420,
+    "direct": 840
+  },
+  "max_metric_difference_to_fixed": {
+    "coarse": 0.0,
+    "direct": 0.0
+  },
+  "previous_gate_saved_fits_unchanged": 1800,
+  "previous_gate_fit_sha256": "ec18f67ca31efd3b31d94451732b5a04833d1554bf93bb8f26483323904611c1",
+  "diagnostic_controls_reproduced": 540,
+  "diagnostic_fit_sha256": "2b588840671d005d8e6b005b16cdeda3bb8a60cdaf5b1df45b2b27d8154b08dc",
+  "max_successful_flux": 3.26648430526e-15,
+  "max_gate_flux": 2.5890747879e-16,
+  "restricted_full_interface_max_pooled_error": 2.47902647614e-13,
+  "restricted_source_max_difference": 5.22783091526e-12,
+  "restricted_rank12_max_pooled_error": 0.00317542173502
+}

@@ -106,6 +106,8 @@ The 96/twelve-port control's zero-noise validation error is **2.0174%**, versus 
 
 ## Next fix to implement
 
+The proposed route is now implemented in the separate [version-three gate](COARSE_BUDGET_GATE.md). Its seven low-work caps reproduce the priced control at 2.6240% validation field error, retain the full-source route at fourteen higher-work caps, and include an identical fixed coarse comparator. The original diagnosis, its grids and its archived results remain unchanged.
+
 Add an **explicit source-coarsened direct route** to a new version of the budget gate: the 96-coefficient tensor model with twelve public ports is the concrete development/validation candidate. Keep the original full-source problem and solver as references. This diagnosis includes a working numerical control and complete cost forecast, but does not alter the installed gate, its frozen selection or earlier experiments.
 
 The implementation should:
