@@ -1,0 +1,466 @@
+{
+  "version": 3,
+  "rule": "Retain the frozen full-source direct route where affordable; otherwise try the explicit 96-coefficient/twelve-public-port direct route with its own complete setup/fit certificate including gate. Then retain certified PCG/joint/adaptive fallbacks, or report unavailable. No per-case reconstruction-error choice.",
+  "mesh": [
+    48,
+    40,
+    20
+  ],
+  "source_x_count": 16,
+  "source_y_count": 12,
+  "sensor_count_ranges": [
+    [
+      250,
+      400
+    ],
+    [
+      120,
+      270
+    ]
+  ],
+  "gate_setup": [
+    16,
+    0
+  ],
+  "plans": {
+    "1:1632:1800000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:1632:6000000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:1632:24000000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:9384:1800000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:9384:6000000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:9384:24000000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:30000:1800000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": "classical/low_sine_pcg/full/1/4",
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:30000:6000000": {
+      "direct": "classical/low_sine_direct/full/12/0",
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:30000:24000000": {
+      "direct": "classical/low_sine_direct/full/16/0",
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:64000:1800000": {
+      "direct": null,
+      "adaptive": "adaptive/adaptive_sine/1",
+      "pcg": "classical/low_sine_pcg/full/1/4",
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:64000:6000000": {
+      "direct": "classical/low_sine_direct/full/12/0",
+      "adaptive": "adaptive/adaptive_sine/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:64000:24000000": {
+      "direct": "classical/low_sine_direct/full/16/0",
+      "adaptive": "adaptive/adaptive_sine/1",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:160000:1800000": {
+      "direct": null,
+      "adaptive": "adaptive/adaptive_sine/1",
+      "pcg": "classical/low_sine_pcg/full/1/4",
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:160000:6000000": {
+      "direct": "classical/coefficient_svd_direct/full/12/0",
+      "adaptive": "adaptive/adaptive_sine/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "1:160000:24000000": {
+      "direct": "classical/low_sine_direct/full/16/0",
+      "adaptive": "adaptive/adaptive_sine/1",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:1632:1800000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:1632:6000000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:1632:24000000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:9384:1800000": {
+      "direct": null,
+      "adaptive": null,
+      "pcg": "classical/low_sine_pcg/full/1/4",
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:9384:6000000": {
+      "direct": "classical/low_sine_direct/full/12/0",
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:9384:24000000": {
+      "direct": "classical/low_sine_direct/full/12/0",
+      "adaptive": null,
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:30000:1800000": {
+      "direct": null,
+      "adaptive": "adaptive/adaptive_sine/1",
+      "pcg": null,
+      "joint": "joint/low_sine_joint_pcg/joint/1/4",
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:30000:6000000": {
+      "direct": "classical/low_sine_direct/full/12/0",
+      "adaptive": "adaptive/adaptive_sine/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:30000:24000000": {
+      "direct": "classical/low_sine_direct/full/16/0",
+      "adaptive": "adaptive/adaptive_sine/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:64000:1800000": {
+      "direct": null,
+      "adaptive": "adaptive/adaptive_sine/1",
+      "pcg": null,
+      "joint": "joint/coefficient_svd_joint_pcg/joint/1/4",
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:64000:6000000": {
+      "direct": "classical/coefficient_svd_direct/full/12/0",
+      "adaptive": "adaptive/adaptive_sine/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:64000:24000000": {
+      "direct": "classical/low_sine_direct/full/16/0",
+      "adaptive": "adaptive/adaptive_coefficient/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:160000:1800000": {
+      "direct": null,
+      "adaptive": "adaptive/adaptive_sine/1",
+      "pcg": null,
+      "joint": "joint/coefficient_svd_joint_pcg/joint/1/4",
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:160000:6000000": {
+      "direct": "classical/coefficient_svd_direct/full/12/0",
+      "adaptive": "adaptive/adaptive_sine/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    },
+    "5:160000:24000000": {
+      "direct": "classical/low_sine_direct/full/16/0",
+      "adaptive": "adaptive/adaptive_coefficient/2",
+      "pcg": null,
+      "joint": null,
+      "coarse": "coarse/x8_y12/low_sine_direct/full/12"
+    }
+  },
+  "registry": {
+    "adaptive/adaptive_coefficient/2": {
+      "id": "adaptive/adaptive_coefficient/2",
+      "group": "adaptive",
+      "label": "adaptive_coefficient",
+      "priority": 2.0
+    },
+    "adaptive/adaptive_sine/1": {
+      "id": "adaptive/adaptive_sine/1",
+      "group": "adaptive",
+      "label": "adaptive_sine",
+      "priority": 1.0
+    },
+    "adaptive/adaptive_sine/2": {
+      "id": "adaptive/adaptive_sine/2",
+      "group": "adaptive",
+      "label": "adaptive_sine",
+      "priority": 2.0
+    },
+    "classical/coefficient_svd_direct/full/12/0": {
+      "group": "classical",
+      "label": "coefficient_svd",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 12,
+      "steps": null,
+      "id": "classical/coefficient_svd_direct/full/12/0"
+    },
+    "classical/low_sine_direct/full/12/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 12,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/12/0"
+    },
+    "classical/low_sine_direct/full/16/0": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "rank": 16,
+      "steps": null,
+      "id": "classical/low_sine_direct/full/16/0"
+    },
+    "classical/low_sine_pcg/full/1/4": {
+      "group": "classical",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "full",
+      "rank": 1,
+      "steps": 4,
+      "id": "classical/low_sine_pcg/full/1/4"
+    },
+    "coarse/x8_y12/low_sine_direct/full/12": {
+      "id": "coarse/x8_y12/low_sine_direct/full/12",
+      "group": "coarse_direct",
+      "label": "low_sine",
+      "solver": "direct",
+      "repair": "full",
+      "steps": null,
+      "rank": 12,
+      "source_cutoff": [
+        8,
+        12
+      ],
+      "source_count": 96
+    },
+    "joint/coefficient_svd_joint_pcg/joint/1/4": {
+      "group": "joint",
+      "label": "coefficient_svd",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "joint/coefficient_svd_joint_pcg/joint/1/4"
+    },
+    "joint/low_sine_joint_pcg/joint/1/4": {
+      "group": "joint",
+      "label": "low_sine",
+      "solver": "pcg",
+      "repair": "joint",
+      "rank": 1,
+      "steps": 4,
+      "id": "joint/low_sine_joint_pcg/joint/1/4"
+    }
+  },
+  "quotes": {
+    "adaptive/adaptive_coefficient/2": {
+      "setup": [
+        159744,
+        1127178
+      ],
+      "fit": [
+        5704,
+        622316
+      ]
+    },
+    "adaptive/adaptive_sine/1": {
+      "setup": [
+        24960,
+        1037322
+      ],
+      "fit": [
+        5704,
+        622316
+      ]
+    },
+    "adaptive/adaptive_sine/2": {
+      "setup": [
+        24960,
+        1037322
+      ],
+      "fit": [
+        5704,
+        622316
+      ]
+    },
+    "classical/coefficient_svd_direct/full/12/0": {
+      "setup": [
+        139776,
+        108108
+      ],
+      "fit": [
+        6824,
+        5551904
+      ]
+    },
+    "classical/low_sine_direct/full/12/0": {
+      "setup": [
+        12480,
+        18252
+      ],
+      "fit": [
+        6824,
+        5551904
+      ]
+    },
+    "classical/low_sine_direct/full/16/0": {
+      "setup": [
+        12480,
+        18252
+      ],
+      "fit": [
+        10728,
+        6724928
+      ]
+    },
+    "classical/low_sine_pcg/full/1/4": {
+      "setup": [
+        12480,
+        18252
+      ],
+      "fit": [
+        1368,
+        1241408
+      ]
+    },
+    "coarse/x8_y12/low_sine_direct/full/12": {
+      "setup": [
+        12480,
+        18252
+      ],
+      "fit": [
+        6824,
+        1623232
+      ]
+    },
+    "joint/coefficient_svd_joint_pcg/joint/1/4": {
+      "setup": [
+        145392,
+        1127178
+      ],
+      "fit": [
+        5676,
+        1306604
+      ]
+    },
+    "joint/low_sine_joint_pcg/joint/1/4": {
+      "setup": [
+        24960,
+        1037322
+      ],
+      "fit": [
+        5676,
+        1306604
+      ]
+    }
+  },
+  "input_sha256": {
+    "configs/poisson_2d_independent_protocol.json": "812a2bfe9f5c05ba601d2b0cd0af19c987c65fb82fe4fc866a140e72376364e2",
+    "configs/poisson_2d_independent_tasks.json": "dc7750485022508480148f7cf1baac0a9cc9441d01b33b984d593ed246de6b57",
+    "configs/poisson_2d_independent_selected.json": "5843c8b792ed1bbda85be5ce99d88f87445f70129caf83bcd2b7708ab4c007b3",
+    "examples/poisson_2d_independent_validation.csv": "803fb21603812850c53d85093b10fa4a22148e8a1107d50b552b989aff86c34f"
+  },
+  "coarse_candidate": "coarse/x8_y12/low_sine_direct/full/12",
+  "supported_x_modes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "supported_y_modes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}
