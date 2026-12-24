@@ -66,6 +66,8 @@ There are 12,600 fit records across the gate and six comparator groups: **7,260 
 
 ## Interpretation and next gate
 
+The proposed low-work extension is now completed in the [balanced PCG/joint gate](BALANCED_BUDGET_GATE.md). It covers the same twenty-one caps as fixed overall, including the two PCG-only caps, and reproduces all fixed results plus sixteen setup bytes. Its low-work validation errors remain about 23–30%; routing equivalence does not establish high accuracy or an adaptive advantage. The direct-only results and their original reproduction files remain historical, unchanged artifacts.
+
 The requested practical regression fix works wherever the direct route is admitted. It **matches an existing fixed method**, spends sixteen extra bytes, and does not establish a new adaptive contribution. The gate uses the previous validation-selected choices and is evaluated on the same validation tasks; this is implementation/development evidence, not a new held-out finding. Test cases and test result files were neither run nor used, and their bytes remain unchanged.
 
 The remaining practical issue is the lowest-work regime and the two uncovered PCG caps. A separate next change could admit the already validated balanced fixed PCG/joint route as an additional fallback before experimenting with new enrichment. That would be a broader solver selector and must charge its own route setup, rather than silently borrowing the direct branch's certificate. Separately, any claimed allocation improvement needs a useful gain over these strong fixed routes, a separately frozen policy and a fresh held-out cohort. This stage adds no neural training or external dataset.

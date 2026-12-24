@@ -1,0 +1,112 @@
+{
+  "purpose": "Development/validation extension of the fixed-solver fallback; no new held-out or adaptive-superiority claim.",
+  "processed_tasks": [
+    {
+      "name": "development_000",
+      "split": "development",
+      "task_id": 0
+    },
+    {
+      "name": "development_001",
+      "split": "development",
+      "task_id": 1
+    },
+    {
+      "name": "development_002",
+      "split": "development",
+      "task_id": 2
+    },
+    {
+      "name": "development_003",
+      "split": "development",
+      "task_id": 3
+    },
+    {
+      "name": "validation_100",
+      "split": "validation",
+      "task_id": 100
+    },
+    {
+      "name": "validation_101",
+      "split": "validation",
+      "task_id": 101
+    },
+    {
+      "name": "validation_102",
+      "split": "validation",
+      "task_id": 102
+    },
+    {
+      "name": "validation_103",
+      "split": "validation",
+      "task_id": 103
+    },
+    {
+      "name": "validation_104",
+      "split": "validation",
+      "task_id": 104
+    },
+    {
+      "name": "validation_105",
+      "split": "validation",
+      "task_id": 105
+    },
+    {
+      "name": "validation_106",
+      "split": "validation",
+      "task_id": 106
+    },
+    {
+      "name": "validation_107",
+      "split": "validation",
+      "task_id": 107
+    }
+  ],
+  "held_out_contexts_prepared": 0,
+  "decisions_before_numerical_context": true,
+  "revision": "d10019cb0fc004510ac6580e14fcf80b401a7726",
+  "worktree_status": "",
+  "source_sha256": "b4ec8d79e4a174cbe5103e6892d2d75b9173b73355ed5f3a93aaa01c8f5fe307",
+  "support_sha256": {
+    "scripts/budget_gate.py": "26d6fc375c546c19e72bd763f75188adc7420add6222560d6d8e87052d0d6ef4",
+    "scripts/diagnose_adaptive_gap.py": "918e60cf8fbaa82cddca347714be407be06786bd5270e38989e3edf33f698477"
+  },
+  "algorithm_sha256": {
+    "scripts/poisson_2d.py": "9b333e160ab73860fe659232172bf5a480ac7d94a2a64de7ebe7b14e3870cbfc",
+    "scripts/poisson_2d_adaptive.py": "b1cb4af7086a169ec646cca82f75b5d3beaa7afacbdd832d61405d8817b62e4e",
+    "scripts/poisson_2d_coefficient_ports.py": "fea45eee289bf075c113b4cf436cf4e87e4331d26943e78a4112ebf46e7bc7f7",
+    "scripts/poisson_2d_conservative.py": "0901c20f03158cf7c85f34d001258e29595af86f498ab6c8ca62d17ad4b9649e",
+    "scripts/poisson_2d_fixed_budgets.py": "6831bf03c1c3fb355e41a6460e850cb4743c229242435d5a884eb4a25280f19e",
+    "scripts/poisson_2d_independent.py": "b02b2f3786a832482a564f300348dee501ef1c08a9cab4206a37692f6ffcefa4",
+    "scripts/poisson_2d_interface_cache.py": "b408ea811501756e8348ce0c202792675d6005fc84b2ceaf0860684d70312ad5",
+    "scripts/poisson_2d_joint.py": "dc3eff612b6441f78e88d589d7e9cc35a0aaca57c5031e9a0fb29236550470c4",
+    "scripts/poisson_2d_joint_actions.py": "a35f03ae252ef387ff05e359f72beb5fa93f6c41e0a4f47317474188223f190f",
+    "scripts/poisson_2d_joint_retained.py": "afbb460cb8d597d14e625b525b2c86fc6b7eb76a98f0d9f3b860116e4a03e7ac",
+    "scripts/poisson_2d_joint_rows.py": "b71d8205c6ba0536ebf7762113e0b05aa71bd31a926f84278eaf78bc4a82274e",
+    "scripts/poisson_2d_pcg.py": "47cdb4a96eadbda8b32ea1f059da16aed42f3a77598f99e5515f53173c727a67"
+  },
+  "input_sha256": {
+    "configs/balanced_budget_gate.json": "2315cc6a0614e041c5a10a3a79e25191b993239e2c1cad79cdcb31f3e93bc0d9",
+    "configs/balanced_budget_gate_policy.json": "a7e5330ff0c5a281f90aa28f220984017d92acb7bbd532d120f6d09b87d1b9c4",
+    "configs/budget_gate_policy.json": "e85ffedfb60039f37d4f7e9657a0f824684d84591b99fb8611652d7c2dcfefde",
+    "configs/poisson_2d_independent_protocol.json": "812a2bfe9f5c05ba601d2b0cd0af19c987c65fb82fe4fc866a140e72376364e2",
+    "configs/poisson_2d_independent_tasks.json": "dc7750485022508480148f7cf1baac0a9cc9441d01b33b984d593ed246de6b57",
+    "configs/poisson_2d_independent_selected.json": "5843c8b792ed1bbda85be5ce99d88f87445f70129caf83bcd2b7708ab4c007b3",
+    "examples/poisson_2d_independent_validation.csv": "803fb21603812850c53d85093b10fa4a22148e8a1107d50b552b989aff86c34f",
+    "configs/poisson_2d_hard_budgets.json": "0e2f72e358bca2445b1b24458d736891856322d311ef694ef86f4b500b3f480c",
+    "configs/poisson_2d_coefficient_ports.json": "c330db3707968c445d8f7a630b5012872bf254a057ccb0cec1c5c76ddbc5b816",
+    "configs/poisson_2d_hard_joint_rows.json": "f09a2bc9193a3ffc76f7b7661dd9e30edb3c32f2a69cfdd4fd907991fa1fa6d2"
+  },
+  "output_sha256": {
+    "balanced_budget_gate_fits.csv": "ec18f67ca31efd3b31d94451732b5a04833d1554bf93bb8f26483323904611c1",
+    "balanced_budget_gate_tasks.csv": "799d06907e81a2923955279a30cb5b38a414af82fe9361320296fdc8da231046",
+    "balanced_budget_gate_comparisons.csv": "556b9532ad727cfa8ed05d63e2379cbcd9f74c4e1e0185a3c08ba2ff54f70381",
+    "balanced_budget_gate_decisions.csv": "5107162497737e004921f334404073ac103f01771498771099dd2af67d9f7b90"
+  },
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.4",
+  "scipy": "1.17.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "openblas_threads": "1",
+  "elapsed_seconds": 47.68143669998972
+}
