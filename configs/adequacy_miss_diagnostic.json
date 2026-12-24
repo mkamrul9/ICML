@@ -1,0 +1,8 @@
+{
+  "stress_config": "configs/coarse_stress.json",
+  "cap": [5, 64000, 24000000],
+  "threshold": 2.0,
+  "holdout_fraction": 0.2,
+  "split_seed_offset": 880000,
+  "scope": "All four development stress parents and all three fixed stress levels. Offline diagnosis only; no production check or policy modification."
+}
