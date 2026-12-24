@@ -1,0 +1,6 @@
+{
+  "standardized_residual_threshold": 2.0,
+  "source_cutoffs": [[8, 12], [12, 12], [16, 12]],
+  "rank": 12,
+  "scope": "Development stress only; fixed threshold, no truth or stress label in the decision."
+}
