@@ -12,6 +12,7 @@ A separate retained-direction variant preserves earlier source spaces and restor
 
 | Start here | What it answers |
 | --- | --- |
+| [Maximum-site paid check](docs/SITE_ADEQUACY.md) | Latest adequacy entry point, same-cost regional warning, expansion results and fixed-baseline limits |
 | [Why the adequacy check misses cases](docs/ADEQUACY_MISSES.md) | Regional residual dilution, noise/holdout diagnostics and the next same-cost site-aware fix |
 | [Paid source-model check](docs/COARSE_ADEQUACY.md) | Sensor-residual warnings, affordable 144/192-mode expansion, fixed-baseline comparisons and missed stress cases |
 | [Omitted-mode development stress](docs/COARSE_STRESS.md) | Frozen-gate sensitivity to stronger omitted sources, paired fixed controls and approximation failure |

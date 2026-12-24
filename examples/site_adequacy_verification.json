@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "verifier_sha256": "0014722f48acefca326099dc54bea89aa8779cb8ab726ab9266df46642bff939",
+  "successful_fits": 12840,
+  "checked_decisions": 1260,
+  "validation_test_contexts": 0,
+  "max_flux": 1.23165366794e-15,
+  "actions": {
+    "adequate": 525,
+    "needs_expansion_unaffordable": 315,
+    "expanded": 420
+  }
+}

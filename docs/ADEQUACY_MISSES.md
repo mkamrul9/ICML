@@ -43,6 +43,8 @@ The six unflagged coarse physical errors range from 5.69% to 19.14%. Offline ful
 
 ## Next fix
 
+The switch is now implemented and evaluated in the [maximum-site stage](SITE_ADEQUACY.md), with the threshold and detector price unchanged. It flags all strong-stress fits in this cohort and improves expansion outcomes, but repeated-solve costs and unaffordable expansions remain. This diagnostic's earlier artifacts and the original pooled implementation remain unchanged.
+
 Retain the two site sums/counts already sent by the paid check and use **max(site standardized residual RMS) > 2** to flag local inadequacy. Keep the threshold, source-expansion affordability tests and explicit unaffordable status unchanged initially. Under the existing protocol this requires **no additional local prediction work or traffic**: the same two sixteen-byte replies already contain each site's squared sum and count; taking the maximum is coordinator arithmetic, excluded by the original model. Preserve separate per-site scores in the decision log instead of discarding them after summation.
 
 This is the next implementation, not a change made in this diagnosis. Verify its numerical/cost equivalence on the same development stress cohort, compare with fixed 96/144/192 and old gates, and report any original-spectrum warnings or worse decisions. It does not solve the duplicated-solve cost or expansion affordability problem. Five borderline scores near two and only four independent parents do not establish reliable calibration; broader development/noise/site-count checks and a separately frozen fresh held-out assessment remain necessary for future performance claims.
