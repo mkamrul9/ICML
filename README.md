@@ -12,6 +12,7 @@ A separate retained-direction variant preserves earlier source spaces and restor
 
 | Start here | What it answers |
 | --- | --- |
+| [Omitted-mode development stress](docs/COARSE_STRESS.md) | Frozen-gate sensitivity to stronger omitted sources, paired fixed controls and approximation failure |
 | [Explicit coarse-source gate](docs/COARSE_BUDGET_GATE.md) | Current version-three entry point, 96-coefficient/twelve-mode route, fixed-model controls and setup-inclusive results |
 | [Low-work error diagnosis](docs/LOW_WORK_DIAGNOSIS.md) | Why three response directions and four iterations fail; priced source-coarsening controls and the next model/solver fix |
 | [Balanced low-work fallbacks](docs/BALANCED_BUDGET_GATE.md) | PCG/joint routes, full setup charges, restored fixed-baseline coverage and remaining low-work errors |

@@ -1,0 +1,13 @@
+task,parent,multiplier,omitted_energy_fraction,source_norm
+development_000_omitted_x1,development_000,1,0.114083625803,4.21294447605
+development_000_omitted_x4,development_000,4,0.666766958622,4.21294447605
+development_000_omitted_x16,development_000,16,0.969274761842,4.21294447605
+development_001_omitted_x1,development_001,1,0.086957275473,5.18474226496
+development_001_omitted_x4,development_001,4,0.603561346696,5.18474226496
+development_001_omitted_x16,development_001,16,0.960542842809,5.18474226496
+development_002_omitted_x1,development_002,1,0.127660485037,5.3877802499
+development_002_omitted_x4,development_002,4,0.700557307815,5.3877802499
+development_002_omitted_x16,development_002,16,0.973970287467,5.3877802499
+development_003_omitted_x1,development_003,1,0.0792603949095,5.20365182657
+development_003_omitted_x4,development_003,4,0.578114332104,5.20365182657
+development_003_omitted_x16,development_003,16,0.956221882081,5.20365182657

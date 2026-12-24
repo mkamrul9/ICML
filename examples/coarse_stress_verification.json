@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "verifier_sha256": "b9cf8ca3ba527f37ad79892ed8d42a48ebb586166c54e8199bbe2788db068f3c",
+  "independent_development_parents": 4,
+  "paired_variants": 12,
+  "successful_fits": 9900,
+  "max_flux": 1.23165366794e-15,
+  "restricted_reference_max_error": 6.78550989441e-14,
+  "validation_test_contexts": 0
+}
