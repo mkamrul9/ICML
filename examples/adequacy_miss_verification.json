@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "verifier_sha256": "73d8ffc8fa9e805b57ebcce89a43f3e85d439a87d415c81a01de906a4ca0ef4f",
+  "development_parents": 4,
+  "paired_noisy_fits": 60,
+  "prior_scores_reproduced": 60,
+  "strong_misses": 6,
+  "misses_flagged_by_site_max": 6,
+  "old_decision_sha256": "865798ce0776c647aea78acbc25c7b6252f9a2b3dab41eaae067c94a491b7ee9",
+  "validation_test_contexts": 0
+}
