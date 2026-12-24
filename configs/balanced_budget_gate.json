@@ -1,0 +1,14 @@
+{
+  "protocol": "configs/poisson_2d_independent_protocol.json",
+  "tasks": "configs/poisson_2d_independent_tasks.json",
+  "selection": "configs/poisson_2d_independent_selected.json",
+  "validation_costs": "examples/poisson_2d_independent_validation.csv",
+  "policy": "configs/balanced_budget_gate_policy.json",
+  "previous_policy": "configs/budget_gate_policy.json",
+  "allowed_splits": ["development", "validation"],
+  "gate_bytes_per_site_per_horizon": 8,
+  "gate_local_products": 0,
+  "rule": "Prefer the frozen balanced overall fixed choice: full-source direct, full-source PCG with full flux correction, or joint PCG. Require its own setup and complete fit certificate including gate overhead. Otherwise admit the frozen adaptive initialization if affordable, or report unavailable. No reconstruction-error reselection.",
+  "comparators": ["previous_gate", "adaptive", "fixed_overall", "classical", "joint", "retained", "incremental"],
+  "primary_caps": [[5, 30000, 6000000], [5, 64000, 24000000]]
+}
