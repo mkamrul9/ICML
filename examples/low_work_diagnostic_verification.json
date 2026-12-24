@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "verifier_sha256": "5938a639357ef1b3ce987b5b715d0e6b54a97ea177e7979255134396be04bf55",
+  "physical_tasks": 12,
+  "noisy_datasets": 60,
+  "noise_free_interventions": 12,
+  "held_out_results_opened": false,
+  "frozen_noisy_fits_reproduced": 180,
+  "frozen_fit_artifact_sha256": "ec18f67ca31efd3b31d94451732b5a04833d1554bf93bb8f26483323904611c1",
+  "balanced_records": 2088,
+  "max_balanced_flux": 8.97025509428e-14,
+  "complete_source_max_pooled_error": 3.77225109611e-12,
+  "max_joint_projected_source_residual": 7.40152080038e-17,
+  "priced_control_cost_records": 4536,
+  "eligible_cost_records": 4536,
+  "recommendation": "coarse_8x12_r12",
+  "paired_task_comparisons": [
+    {
+      "split": "development",
+      "baseline": "frozen_pcg_low_sine",
+      "tasks": 4,
+      "coarse_mean": 0.0098884236226175,
+      "baseline_mean": 0.36491993541449996,
+      "wins": 4,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "baseline": "frozen_joint_low_sine",
+      "tasks": 4,
+      "coarse_mean": 0.0098884236226175,
+      "baseline_mean": 0.19218054068725002,
+      "wins": 4,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "baseline": "frozen_joint_coefficient_svd",
+      "tasks": 4,
+      "coarse_mean": 0.0098884236226175,
+      "baseline_mean": 0.19409771803624998,
+      "wins": 4,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "split": "validation",
+      "baseline": "frozen_pcg_low_sine",
+      "tasks": 8,
+      "coarse_mean": 0.026239657775175004,
+      "baseline_mean": 0.30000798488799996,
+      "wins": 8,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "split": "validation",
+      "baseline": "frozen_joint_low_sine",
+      "tasks": 8,
+      "coarse_mean": 0.026239657775175004,
+      "baseline_mean": 0.232339817352,
+      "wins": 8,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "split": "validation",
+      "baseline": "frozen_joint_coefficient_svd",
+      "tasks": 8,
+      "coarse_mean": 0.026239657775175004,
+      "baseline_mean": 0.231598829509375,
+      "wins": 8,
+      "ties": 0,
+      "losses": 0
+    }
+  ]
+}

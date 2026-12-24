@@ -12,6 +12,7 @@ A separate retained-direction variant preserves earlier source spaces and restor
 
 | Start here | What it answers |
 | --- | --- |
+| [Low-work error diagnosis](docs/LOW_WORK_DIAGNOSIS.md) | Why three response directions and four iterations fail; priced source-coarsening controls and the next model/solver fix |
 | [Balanced low-work fallbacks](docs/BALANCED_BUDGET_GATE.md) | PCG/joint routes, full setup charges, restored fixed-baseline coverage and remaining low-work errors |
 | [Budget gate and direct fallback](docs/BUDGET_GATE.md) | Setup-inclusive routing, batched full-source solves, development/validation results and low-work limitations |
 | [Why adaptive underperforms](docs/ADAPTIVE_GAP_DIAGNOSIS.md) | Development/validation-only capacity bounds, solve/proxy failures, cost audit and the next full-source solver fix |

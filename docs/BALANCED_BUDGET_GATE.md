@@ -73,6 +73,8 @@ The complete run contains 14,400 records across eight methods: **8,520 successfu
 
 ## What this establishes and what remains
 
+The follow-up [low-work diagnosis](LOW_WORK_DIAGNOSIS.md) now separates response-space capacity, local accuracy and noise. Its priced 96-coefficient/twelve-port source-model control reaches 2.6240% validation field error within the low-work cost forecast, while the original joint spaces have oracle floors near 22.7%. This is an explicit approximation and a proposed next gate route, not a change to the installed balanced gate or its historical results.
+
 The low-work coverage and baseline-equivalence regression are fixed. The complete selector now returns the already validated balanced fixed route at every fixed-eligible original cap, with a sixteen-byte routing charge. It does not demonstrate a performance advantage over fixed methods or a novel adaptive allocation rule.
 
 Low-work field errors remain **about 23–30% on validation**, despite full flux balance. Those budgets still do not provide an accurate reconstruction in these cases. The public/coefficient joint methods and classical PCG remain different approximation spaces and should not be treated as accuracy certificates merely because their flux is small. Per-task improvements are also not guaranteed, as the PCG comparison and development results show.
