@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "verifier_sha256": "33055fca293709bbb4a4ed94b6539c1ccba1ade4c076d8d67eac1cc160391d02",
+  "shared_split_guard_sha256": "918e60cf8fbaa82cddca347714be407be06786bd5270e38989e3edf33f698477",
+  "processed_physical_tasks": 12,
+  "noisy_datasets": 60,
+  "caps": 30,
+  "held_out_results_opened": false,
+  "fit_records": 12600,
+  "successful_records": 7260,
+  "gate_cap_routes": {
+    "unavailable": 11,
+    "direct": 14,
+    "adaptive": 5
+  },
+  "gate_fit_routes": {
+    "unavailable": 660,
+    "direct": 840,
+    "adaptive": 300
+  },
+  "direct_max_metric_difference_to_fixed": 0.0,
+  "adaptive_branch_changed_fits": 0,
+  "max_successful_flux": 3.26648430526e-15,
+  "primary_validation": [
+    {
+      "split": "validation",
+      "cap": "5:30000:6000000",
+      "comparator": "adaptive",
+      "paired_tasks": 8.0,
+      "gated_mean": 0.0238862783432,
+      "comparator_mean": 0.151396659086,
+      "difference_pp": -12.7510380743,
+      "wins": 8.0,
+      "ties": 0.0,
+      "losses": 0.0,
+      "gated_mean_total_bytes": 46616.0,
+      "comparator_mean_total_bytes": 104720.0,
+      "gated_mean_total_products": 27777772.0,
+      "comparator_mean_total_products": 28603842.125
+    },
+    {
+      "split": "validation",
+      "cap": "5:30000:6000000",
+      "comparator": "fixed_overall",
+      "paired_tasks": 8.0,
+      "gated_mean": 0.0238862783432,
+      "comparator_mean": 0.0238862783432,
+      "difference_pp": 0.0,
+      "wins": 0.0,
+      "ties": 8.0,
+      "losses": 0.0,
+      "gated_mean_total_bytes": 46616.0,
+      "comparator_mean_total_bytes": 46600.0,
+      "gated_mean_total_products": 27777772.0,
+      "comparator_mean_total_products": 27777772.0
+    },
+    {
+      "split": "validation",
+      "cap": "5:64000:24000000",
+      "comparator": "adaptive",
+      "paired_tasks": 8.0,
+      "gated_mean": 0.0237342171259,
+      "comparator_mean": 0.117315916343,
+      "difference_pp": -9.35816992167,
+      "wins": 8.0,
+      "ties": 0.0,
+      "losses": 0.0,
+      "gated_mean_total_bytes": 66136.0,
+      "comparator_mean_total_bytes": 278177.0,
+      "gated_mean_total_products": 33642892.0,
+      "comparator_mean_total_products": 90106228.875
+    },
+    {
+      "split": "validation",
+      "cap": "5:64000:24000000",
+      "comparator": "fixed_overall",
+      "paired_tasks": 8.0,
+      "gated_mean": 0.0237342171259,
+      "comparator_mean": 0.0237342171259,
+      "difference_pp": 0.0,
+      "wins": 0.0,
+      "ties": 8.0,
+      "losses": 0.0,
+      "gated_mean_total_bytes": 66136.0,
+      "comparator_mean_total_bytes": 66120.0,
+      "gated_mean_total_products": 33642892.0,
+      "comparator_mean_total_products": 33642892.0
+    }
+  ]
+}

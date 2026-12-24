@@ -97,6 +97,8 @@ The implementation gate is to reproduce the fixed branch numerically and within 
 
 ## Checked artifacts
 
+The proposed practical fix is now implemented in the [budget-gate stage](BUDGET_GATE.md). On development/validation only, direct fallback closes the gap where admitted and matches fixed direct with sixteen extra setup bytes. Five low-work caps still use adaptive and remain worse than the frozen fixed overall validation comparator; two additional PCG-only caps are not covered by either gated route. This follow-up does not turn the earlier diagnosis into evidence of adaptive superiority.
+
 | Artifact | Contents |
 | --- | --- |
 | [Configuration](../configs/adaptive_gap_diagnostic.json) | Splits, original caps and offline intervention definitions |

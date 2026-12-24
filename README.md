@@ -12,6 +12,7 @@ A separate retained-direction variant preserves earlier source spaces and restor
 
 | Start here | What it answers |
 | --- | --- |
+| [Budget gate and direct fallback](docs/BUDGET_GATE.md) | Setup-inclusive routing, batched full-source solves, development/validation results and low-work limitations |
 | [Why adaptive underperforms](docs/ADAPTIVE_GAP_DIAGNOSIS.md) | Development/validation-only capacity bounds, solve/proxy failures, cost audit and the next full-source solver fix |
 | [Independent cases and held-out evaluation](docs/INDEPENDENT_CASES.md) | Frozen validation choices, twenty test tasks, paired uncertainty and the negative primary result |
 | [Plain-language project guide](docs/PLAIN_LANGUAGE.md) | The practical problem, what the program does, what works, and what remains unproven |
