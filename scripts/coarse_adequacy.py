@@ -22,12 +22,13 @@ def residual_check(regions,sensors,sources,trace,sigmas,indices):
 
 def solve_checked(ctx,fit,sensors,cap,specs,threshold):
     h,b,w=cap
-    first=specs[0];use=gate.coarse_context(ctx,range(1,13),first)
-    initial=startup(gate.classical_spec(first),use)+gate.Cost(16,0)
+    first=specs[0]
+    initial=ctx['public_repair'].setup+gate.Cost(16,0)
     check_bound=gate.Cost(48,sum(len(s.values)*(96+ctx['q']+3) for s in sensors))
     first_price=gate.fit_quote(ctx['q'],96,12)
     available=gate.Cost((h*b-initial.bytes)//h,(h*w-initial.products)//h)
     if not (first_price+check_bound).fits(available):return None,None
+    use=gate.coarse_context(ctx,range(1,13),first)
     c,t,spent=gate.coarse_solve(first,use,fit[2])
     score,paid=residual_check(ctx['problem'].regions,sensors,c,t,ctx['case']['noise_std'],use['coarse_indices'])
     spent+=paid;selected=96;reason='adequate'
